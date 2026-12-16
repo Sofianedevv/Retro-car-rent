@@ -1,0 +1,77 @@
+{% extends 'base.html.twig' %}
+
+{# Mise en page commune des listes (voitures, motos, vans, disponibilités).
+   Blocs : listing_kicker, listing_title, listing_lede, listing_search, listing_count, listing_filters, listing_grid #}
+{% block content %}
+    <section id="{% block listing_id %}shop{% endblock %}">
+        <header class="rcr-pagehead">
+            <div class="rcr-wrap">
+                <a href="{{ path('app_collections') }}" class="inline-flex items-center gap-2 text-[13px] text-gray-500 hover:text-ink transition-colors">
+                    <i class="fas fa-arrow-left text-[11px]"></i>La collection
+                </a>
+                <div class="mt-8 grid lg:grid-cols-12 gap-8 items-end">
+                    <div class="lg:col-span-7">
+                        <p class="rcr-kicker">{% block listing_kicker %}Catalogue{% endblock %}</p>
+                        <h1 class="mt-4 text-ink">{% block listing_title %}{% endblock %}</h1>
+                        <p class="rcr-lede mt-6">{% block listing_lede %}{% endblock %}</p>
+                    </div>
+                    <div class="lg:col-span-5 rcr-listsearch">
+                        {% block listing_search %}{% endblock %}
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="rcr-wrap py-12">
+            {% if search %}
+                <p class="mb-8 text-[15px] text-gray-600">{% block listing_count %}{% endblock %}</p>
+            {% endif %}
+
+            <div class="md:hidden mb-6">
+                <button id="toggle-filters" type="button" class="rcr-btn rcr-btn--ghost rcr-btn--sm">
+                    <i class="fas fa-sliders text-[13px] text-gray-500"></i>Filtres
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-[260px_1fr] gap-8 lg:gap-12 items-start">
+                <aside id="filters" class="rcr-filters hidden md:block md:sticky md:top-24">
+                    {% block listing_filters %}{% endblock %}
+                </aside>
+                <div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
+                        {% block listing_grid %}{% endblock %}
+                    </div>
+                    <div class="mt-12">{% block listing_pagination %}{% endblock %}</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <style>
+        /* Recherche du bandeau : un champ et un bouton, sur la même ligne */
+        .rcr-listsearch form { display: flex; gap: 8px; }
+        .rcr-listsearch form > div { flex: 1; }
+        .rcr-listsearch button[type=submit] { height: 44px; padding: 0 20px; border-radius: 8px; background: var(--ink); color: var(--card); font-family: var(--font-ui); font-size: 15px; font-weight: 500; }
+        .rcr-listsearch button[type=submit]:hover { background: #3a332b; }
+        .rcr-listsearch button[type=submit] i { display: none; }
+        /* Filtres : colonne de catalogue, pas une carte */
+        .rcr-filters { font-size: 14px; }
+        .rcr-filters h2, .rcr-filters h3, .rcr-filters h4 { font-family: var(--font-ui) !important; font-size: 13px !important; font-weight: 500 !important; color: var(--ink) !important; margin-bottom: 12px !important; letter-spacing: 0; }
+        .rcr-filters form > div { margin-bottom: 0 !important; padding: 20px 0 !important; border-bottom: 1px solid var(--line); }
+        .rcr-filters form > div:first-child { padding-top: 0 !important; }
+        .rcr-filters form > div:last-child { border-bottom: 0; }
+        .rcr-filters label { font-weight: 400 !important; color: var(--ink-2); }
+        .rcr-filters button[type=submit] { width: 100%; height: 44px; border-radius: 8px; background: var(--cognac); color: #fff; font-weight: 500; }
+        .rcr-filters button[type=submit]:hover { background: var(--cognac-700); }
+    </style>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const toggleButton = document.getElementById('toggle-filters');
+            const filters = document.getElementById('filters');
+            if (toggleButton && filters) {
+                toggleButton.addEventListener('click', () => filters.classList.toggle('hidden'));
+            }
+        });
+    </script>
+{% endblock %}

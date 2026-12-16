@@ -1,15 +1,17 @@
 <!DOCTYPE html>
-<html>
+<html lang="fr">
     <head>
         <meta charset="UTF-8">
-        <title>{% block title %}Administration{% endblock %}</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>{% block title %}Administration{% endblock %} · Retro Car Rent</title>
         {% block stylesheets %}
-            <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+            {% include 'parts/_head_theme.html.twig' %}
             <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+            <link rel="stylesheet" href="{{ asset('template-html/assets/css/rcr.css') }}">
         {% endblock %}
     </head>
-    <body>
-        <div class="min-h-screen bg-gray-100">
+    <body class="font-sans bg-paper text-ink">
+        <div class="min-h-screen bg-paper">
             {% include 'admin/_sidebar.html.twig' %}
             
             <div class="md:pl-64 flex flex-col flex-1">

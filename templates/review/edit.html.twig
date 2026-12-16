@@ -3,10 +3,11 @@
 {% block title %}Modifier votre avis{% endblock %}
 
 {% block content %}
-<div class="max-w-2xl mx-auto p-6">
-    <h1 class="text-3xl font-semibold text-gray-800 mb-6">Modifier votre avis</h1>
+<div class="max-w-2xl mx-auto px-6 pt-32 pb-24">
+    <p class="rcr-kicker">Avis</p>
+    <h1 class="mt-4 mb-8 font-display text-[40px] leading-[1.1] tracking-[-0.02em] text-ink">Modifier votre avis</h1>
 
-    <div class="bg-white p-6 rounded-lg shadow-md">
+    <div class="bg-card p-6 lg:p-8 rounded-2xl border border-gray-900/10">
         <form action="{{ path('app_review_edit', {'id': review.id}) }}" method="POST" id="editReviewForm">
             <div class="space-y-4">
                 <div class="rating flex space-x-1 mb-4">

@@ -1,50 +1,48 @@
-<footer class="bg-gray-900 text-white py-8 font-playfair">
-    <div class="container mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-8">
-
-        <div class="flex flex-col items-center md:items-start">
-            <a href="{{ path('app') }}" class="flex items-center mb-4">
-                <img src="{{ asset('template-html/assets/images/logo.svg') }}" alt="Logo" class="h-16 w-auto">
-            </a>
-            <p class="text-gray-400 text-center md:text-left">
-                Location de voitures vintage et rétro authentiques. Élégance et charme pour toutes vos occasions !
-            </p>
-        </div>
-
-        <div class="flex flex-col items-center md:items-start">
-            <h3 class="text-lg font-semibold mb-3">Navigation</h3>
-            <ul class="space-y-2">
-                <li><a href="{{ path('app') }}" class="hover:text-gray-300 transition duration-300">Accueil</a></li>
-                <li><a href="{{ path('app_collections') }}" class="hover:text-gray-300 transition duration-300">Véhicules</a></li>
-                <li><a href="{{ path('app_contact') }}" class="hover:text-gray-300 transition duration-300">Contact</a></li>
-                {% if app.user %}
-                    <li><a href="{{ path('app_profile') }}" class="hover:text-gray-300 transition duration-300">Mon Profil</a></li>
-                {% else %}
-                    <li><a href="{{ path('app_login') }}" class="hover:text-gray-300 transition duration-300">Connexion</a></li>
-                {% endif %}
-            </ul>
-        </div>
-
-        <div class="flex flex-col items-center md:items-start">
-            <h3 class="text-lg font-semibold mb-3">Contact</h3>
-            <p class="text-gray-400">Email : contact@retro-car-rent.com</p>
-            <p class="text-gray-400">Téléphone : +33 (0)1 23 45 67 89</p>
-
-            <div class="flex space-x-4 mt-4">
-                <a href="#" class="text-gray-400 hover:text-white transition duration-300">
-                    <i class="fab fa-facebook text-2xl"></i>
+<footer class="bg-night text-[#efe9de] on-night">
+    <div class="rcr-wrap pt-20 pb-10">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-12">
+            <div class="md:col-span-5">
+                <a href="{{ path('app') }}" class="inline-flex items-center gap-3">
+                    <img src="{{ asset('template-html/assets/images/logo.svg') }}" alt="" class="h-10 w-auto">
+                    <span class="font-display text-[22px] leading-none">Retro Car Rent</span>
                 </a>
-                <a href="#" class="text-gray-400 hover:text-white transition duration-300">
-                    <i class="fab fa-instagram text-2xl"></i>
-                </a>
-                <a href="#" class="text-gray-400 hover:text-white transition duration-300">
-                    <i class="fab fa-twitter text-2xl"></i>
-                </a>
+                <p class="mt-6 text-[15px] leading-6 text-[#aaa398] max-w-sm">
+                    Voitures, motos et vans de collection à louer, pour un mariage, un tournage ou un dimanche sur les routes de campagne.
+                </p>
+            </div>
+
+            <div class="md:col-span-3">
+                <p class="rcr-kicker mb-4">Navigation</p>
+                <ul class="space-y-2 text-[15px]">
+                    <li><a href="{{ path('app') }}" class="text-[#efe9de] hover:text-white transition-colors">Accueil</a></li>
+                    <li><a href="{{ path('app_collections') }}" class="text-[#efe9de] hover:text-white transition-colors">La collection</a></li>
+                    <li><a href="{{ path('app_about') }}" class="text-[#efe9de] hover:text-white transition-colors">La maison</a></li>
+                    <li><a href="{{ path('app_contact') }}" class="text-[#efe9de] hover:text-white transition-colors">Contact</a></li>
+                    {% if app.user %}
+                        <li><a href="{{ path('app_profile') }}" class="text-[#efe9de] hover:text-white transition-colors">Mon profil</a></li>
+                    {% else %}
+                        <li><a href="{{ path('app_login') }}" class="text-[#efe9de] hover:text-white transition-colors">Connexion</a></li>
+                    {% endif %}
+                </ul>
+            </div>
+
+            <div class="md:col-span-4">
+                <p class="rcr-kicker mb-4">Nous écrire</p>
+                <ul class="space-y-2 text-[15px]">
+                    <li><a href="mailto:contact@retro-car-rent.com" class="text-[#efe9de] hover:text-white transition-colors">contact@retro-car-rent.com</a></li>
+                    <li class="font-mono text-[14px] text-[#aaa398] tabular-nums">+33 (0)1 23 45 67 89</li>
+                </ul>
+                <div class="flex gap-2 mt-6">
+                    <a href="#" class="h-9 w-9 flex items-center justify-center rounded-lg border border-white/10 text-[#aaa398] hover:text-white hover:border-white/20 transition-colors" aria-label="Facebook"><i class="fab fa-facebook-f text-[14px]"></i></a>
+                    <a href="#" class="h-9 w-9 flex items-center justify-center rounded-lg border border-white/10 text-[#aaa398] hover:text-white hover:border-white/20 transition-colors" aria-label="Instagram"><i class="fab fa-instagram text-[14px]"></i></a>
+                    <a href="#" class="h-9 w-9 flex items-center justify-center rounded-lg border border-white/10 text-[#aaa398] hover:text-white hover:border-white/20 transition-colors" aria-label="X"><i class="fab fa-x-twitter text-[14px]"></i></a>
+                </div>
             </div>
         </div>
 
-    </div>
-
-    <div class="border-t border-gray-700 mt-6 pt-4 text-center text-gray-400 text-sm">
-        &copy; {{ "now"|date("Y") }} Retro Car Rent - Tous droits réservés.
+        <div class="mt-16 pt-6 border-t border-white/10 flex flex-col sm:flex-row justify-between gap-2 text-[13px] text-[#8a847a]">
+            <span>&copy; {{ "now"|date("Y") }} Retro Car Rent</span>
+            <span class="font-mono">Paris, France</span>
+        </div>
     </div>
 </footer>

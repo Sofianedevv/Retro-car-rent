@@ -1,0 +1,171 @@
+/* Retro Car Rent — design system
+   Direction : catalogue de concours d'élégance. Papier ivoire, encre brune, cuir cognac.
+   Tokens ici, utilitaires Tailwind (CDN) configurés dans base.html.twig avec les mêmes valeurs. */
+
+:root {
+    --paper: #f7f4ee;        /* fond de page */
+    --card: #fdfbf7;         /* surfaces */
+    --raised: #efe9df;       /* champs, survols */
+    --ink: #1f1b16;          /* texte principal */
+    --ink-2: #5e554a;        /* texte secondaire */
+    --ink-3: #7b7266;        /* méta, icônes */
+    --line: rgba(31, 27, 22, .10);
+    --line-strong: rgba(31, 27, 22, .18);
+    --night: #161513;        /* sections sombres */
+    --night-2: #1c1a18;
+    --on-night: #efe9de;
+    --on-night-2: #aaa398;
+    --cognac: #8B4513;       /* accent unique (couleur de marque) */
+    --cognac-700: #74390f;
+    --cognac-50: #f6ece2;
+    --ease: cubic-bezier(.22, 1, .36, 1);
+    --font-ui: 'Instrument Sans', system-ui, sans-serif;
+    --font-display: 'Newsreader', Georgia, serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+}
+
+/* ---------- Base ---------- */
+html { scroll-behavior: smooth; }
+body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-ui);
+    font-size: 15px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+body h1, body h2, body h3, .font-display {
+    font-family: var(--font-display);
+    font-weight: 450;
+    letter-spacing: -0.01em;
+    font-optical-sizing: auto;
+}
+::selection { background: var(--cognac); color: #fff; }
+:focus-visible { outline: 2px solid var(--cognac); outline-offset: 2px; }
+img { image-rendering: auto; }
+
+.font-mono, .rcr-mono { font-family: var(--font-mono); font-feature-settings: "tnum"; }
+.tabular { font-variant-numeric: tabular-nums; }
+
+/* ---------- Layout ---------- */
+.rcr-wrap { width: 100%; max-width: 1280px; margin-inline: auto; padding-inline: 24px; }
+@media (min-width: 1024px) { .rcr-wrap { padding-inline: 32px; } }
+
+/* Petit intitulé au-dessus d'un titre */
+.rcr-kicker {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--font-mono); font-size: 12px; line-height: 16px;
+    color: var(--ink-3); letter-spacing: .02em;
+}
+.rcr-kicker::before { content: ""; width: 24px; height: 1px; background: currentColor; opacity: .6; }
+.on-night .rcr-kicker { color: var(--on-night-2); }
+
+.rcr-title { font-family: var(--font-display); font-weight: 400; font-size: clamp(32px, 4vw, 48px); line-height: 1.08; letter-spacing: -0.015em; color: var(--ink); }
+.rcr-lede { font-size: 17px; line-height: 28px; color: var(--ink-2); max-width: 36rem; }
+
+/* ---------- Signature : la plaque de lot ---------- */
+.rcr-lot {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--font-mono); font-size: 12px; line-height: 16px;
+    color: var(--ink-2); font-feature-settings: "tnum";
+}
+.rcr-lot b { font-weight: 500; color: var(--ink); }
+.rcr-lot i { width: 3px; height: 3px; border-radius: 50%; background: currentColor; opacity: .5; }
+.rcr-lot--plate { padding: 4px 8px; border: 1px solid var(--line-strong); border-radius: 4px; background: var(--card); }
+.rcr-lot--night { color: var(--on-night-2); border-color: rgba(239, 233, 222, .24); background: rgba(22, 21, 19, .55); }
+.rcr-lot--night b { color: var(--on-night); }
+
+/* ---------- Boutons ---------- */
+.rcr-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    height: 44px; padding: 0 20px; border-radius: 8px;
+    font-family: var(--font-ui); font-size: 15px; font-weight: 500; line-height: 1;
+    border: 1px solid transparent; cursor: pointer; white-space: nowrap;
+    transition: background-color .15s var(--ease), color .15s var(--ease), border-color .15s var(--ease), transform .12s var(--ease);
+}
+.rcr-btn:active { transform: scale(.98); }
+.rcr-btn--sm { height: 36px; padding: 0 16px; font-size: 14px; }
+.rcr-btn--primary { background: var(--cognac); color: #fff; }
+.rcr-btn--primary:hover { background: var(--cognac-700); color: #fff; }
+.rcr-btn--ink { background: var(--ink); color: var(--card); }
+.rcr-btn--ink:hover { background: #3a332b; color: var(--card); }
+.rcr-btn--ghost { background: var(--card); color: var(--ink); border-color: var(--line-strong); }
+.rcr-btn--ghost:hover { background: var(--raised); color: var(--ink); }
+.rcr-btn--light { background: var(--on-night); color: var(--ink); }
+.rcr-btn--light:hover { background: #fff; color: var(--ink); }
+.rcr-btn--block { width: 100%; }
+.rcr-link { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 4px; transition: text-decoration-color .15s var(--ease), color .15s var(--ease); }
+.rcr-link:hover { color: var(--cognac); text-decoration-color: currentColor; }
+
+/* ---------- Cartes véhicule ---------- */
+.rcr-card { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; height: 100%; transition: border-color .15s var(--ease); }
+.rcr-card:hover { border-color: var(--line-strong); }
+.rcr-card__media { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--raised); }
+.rcr-card__media img { width: 100%; height: 100%; object-fit: cover; transition: opacity .2s var(--ease); }
+.rcr-card:hover .rcr-card__media img { opacity: .94; }
+.rcr-card__badge { position: absolute; top: 12px; left: 12px; }
+.rcr-card__rating { position: absolute; top: 12px; right: 12px; display: inline-flex; align-items: center; gap: 4px; padding: 4px 8px; border-radius: 4px; background: rgba(253, 251, 247, .92); font-family: var(--font-mono); font-size: 12px; color: var(--ink); }
+.rcr-card__body { display: flex; flex-direction: column; gap: 16px; padding: 20px; flex: 1; }
+.rcr-card__title { font-family: var(--font-display); font-size: 24px; line-height: 1.15; font-weight: 450; color: var(--ink); }
+.rcr-card__model { font-size: 14px; color: var(--ink-2); margin-top: 4px; }
+.rcr-specs { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.rcr-specs > div { padding: 12px 0; display: flex; flex-direction: column; gap: 4px; }
+.rcr-specs > div + div { padding-left: 12px; border-left: 1px solid var(--line); }
+.rcr-specs dt { font-size: 12px; line-height: 16px; color: var(--ink-3); }
+.rcr-specs dd { font-size: 14px; line-height: 20px; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rcr-price { font-family: var(--font-ui); font-size: 20px; line-height: 1; font-weight: 500; color: var(--ink); font-variant-numeric: tabular-nums; }
+.rcr-price small { font-family: var(--font-ui); font-size: 13px; font-weight: 400; color: var(--ink-3); margin-left: 4px; }
+.rcr-card__foot { margin-top: auto; display: flex; flex-direction: column; gap: 16px; }
+.rcr-card__foot > .rcr-price { white-space: nowrap; }
+.rcr-card__actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+/* Étoiles : laiton discret, une seule teinte */
+.rcr-stars { display: inline-flex; gap: 2px; font-size: 12px; color: #b08a3e; }
+.rcr-stars .off { color: #d6cebf; }
+
+/* ---------- Champs de formulaire (toutes pages, y compris les types Symfony) ---------- */
+body input[type=text], body input[type=email], body input[type=password], body input[type=number],
+body input[type=tel], body input[type=date], body input[type=time], body input[type=datetime-local],
+body input[type=search], body input[type=url], body select, body textarea {
+    background-color: var(--card);
+    border: 1px solid var(--line-strong);
+    border-radius: 8px;
+    color: var(--ink);
+    font-family: var(--font-ui);
+    font-size: 15px;
+    min-height: 44px;
+    padding: 10px 12px;
+    box-shadow: none;
+    transition: border-color .15s var(--ease), box-shadow .15s var(--ease);
+}
+body textarea { min-height: 96px; }
+body input:focus, body select:focus, body textarea:focus {
+    outline: none; border-color: var(--cognac);
+    box-shadow: 0 0 0 3px rgba(139, 69, 19, .14);
+}
+body input::placeholder, body textarea::placeholder { color: var(--ink-3); }
+body input[type=checkbox], body input[type=radio] { accent-color: var(--cognac); }
+body form label { color: var(--ink-2); font-size: 14px; font-weight: 500; }
+body form .form-error-message, body form ul li { font-size: 13px; }
+
+/* ---------- Bandeau de page (catalogue, listes) ---------- */
+.rcr-pagehead { padding: 128px 0 48px; border-bottom: 1px solid var(--line); background: var(--paper); }
+.rcr-pagehead h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(36px, 5vw, 60px); line-height: 1.04; letter-spacing: -0.02em; }
+
+/* ---------- Swiper, flatpickr : alignés sur la palette ---------- */
+.swiper-slide { background: transparent; }
+.swiper-button-prev, .swiper-button-next { color: var(--ink) !important; }
+.swiper-pagination-bullet-active { background: var(--cognac) !important; }
+.flatpickr-day.selected, .flatpickr-day.startRange, .flatpickr-day.endRange,
+.flatpickr-day.selected:hover, .flatpickr-day.startRange:hover, .flatpickr-day.endRange:hover { background: var(--cognac); border-color: var(--cognac); }
+.flatpickr-day.inRange { background: var(--cognac-50); border-color: var(--cognac-50); box-shadow: -5px 0 0 var(--cognac-50), 5px 0 0 var(--cognac-50); }
+.flatpickr-calendar { font-family: var(--font-ui); box-shadow: 0 8px 24px rgba(31, 27, 22, .08); border: 1px solid var(--line); }
+
+/* ---------- Mouvement ---------- */
+@keyframes rcr-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.rcr-rise { animation: rcr-rise .45s var(--ease) both; }
+.rcr-rise-2 { animation: rcr-rise .45s var(--ease) .06s both; }
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

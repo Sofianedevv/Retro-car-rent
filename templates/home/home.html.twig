@@ -1,244 +1,192 @@
 {% extends 'base.html.twig' %}
-{% block title %}Accueil
-{% endblock %}
+{% block title %}Location de véhicules de collection{% endblock %}
 
 {% block content %}
-    <section id="banner" class="relative h-[600px] flex bg-gradient-to-tr from-gray-900/90 to-black/90 pt-20">
-        <div class="absolute inset-0 opacity-80">
-            <img src="{{ asset('template-html/assets/images/ban19.png') }}" alt="Background"
-                 class="w-full h-full object-cover">
+    {# ---------- Hero : la photo porte la couleur, le texte se pose sur le ciel calme ---------- #}
+    <section id="banner" class="relative min-h-[100svh] flex flex-col bg-night text-[#efe9de] on-night overflow-hidden">
+        <img src="{{ asset('template-html/assets/images/ban19.png') }}" alt=""
+             class="absolute inset-0 w-full h-full object-cover object-[70%_center]">
+        {# voile neutre, uniquement pour la lisibilité du titre #}
+        <div class="absolute inset-0 bg-gradient-to-r from-[#161513]/80 via-[#161513]/40 to-transparent"></div>
+        <div class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[#161513]/85 to-transparent"></div>
+
+        <div class="relative rcr-wrap flex-1 flex flex-col justify-center pt-32 pb-12">
+            <div class="max-w-2xl rcr-rise">
+                <p class="rcr-kicker">Location de véhicules de collection · Paris</p>
+                <h1 class="mt-6 font-display text-[44px] sm:text-[60px] lg:text-[72px] leading-[1.02] tracking-[-0.02em] text-[#efe9de]">
+                    Conduire une légende, le temps d'une journée
+                </h1>
+                <p class="mt-6 text-[17px] sm:text-[19px] leading-[1.55] text-[#d9d1c3] max-w-xl">
+                    Voitures, motos et vans d'époque, restaurés et entretenus, pour un mariage, un tournage ou une simple balade.
+                </p>
+            </div>
         </div>
 
-        <div class="container mx-auto flex items-center relative">
-            <div class="w-full max-w-sm mx-auto md:mx-0 md:ml-24">
-                {{ form_start(form, {'attr': {'class': 'w-full bg-white p-5 rounded-xl shadow-2xl'}}) }}
-                <div class="space-y-4">
-                    <div>
-                        {{ form_row(form.vehicle_type) }}
-                    </div>
-
-                    <div class="border-2 border-[#8B4513] rounded-lg p-4 space-y-4">
-                        <div class="flex items-center space-x-4">
-                            <div class="w-1/2">
-                                {{ form_row(form.start_date) }}
-                            </div>
-                            <div class="w-1/2">
-                                {{ form_row(form.start_time) }}
-                            </div>
-                        </div>
-
-                        <div class="border-t border-[#8B4513] my-3"></div>
-
-                        <div class="flex items-center space-x-4">
-                            <div class="w-1/2">
-                                {{ form_row(form.end_date) }}
-                            </div>
-                            <div class="w-1/2">
-                                {{ form_row(form.end_time) }}
-                            </div>
-                        </div>
-                    </div>
-
-                    <button type="submit"
-                            class="w-full py-2.5 bg-[#8B4513] text-white font-semibold rounded-lg hover:bg-[#a66321] transition-all duration-300"
-                            id="search_btn">
+        {# Recherche : la vraie fonction du site, posée sur le bas de la photo #}
+        <div class="relative rcr-wrap pb-10 rcr-rise-2">
+            {{ form_start(form, {'attr': {'class': 'rcr-search bg-card text-ink rounded-2xl border border-white/10 shadow-2xl p-2'}}) }}
+            <div class="grid grid-cols-1 lg:grid-cols-[1.1fr_1.6fr_1.6fr_auto] gap-2">
+                <div class="rcr-search__cell">
+                    {{ form_row(form.vehicle_type) }}
+                </div>
+                <div class="rcr-search__cell grid grid-cols-[1.3fr_1fr] gap-3">
+                    <div>{{ form_row(form.start_date) }}</div>
+                    <div>{{ form_row(form.start_time) }}</div>
+                </div>
+                <div class="rcr-search__cell grid grid-cols-[1.3fr_1fr] gap-3">
+                    <div>{{ form_row(form.end_date) }}</div>
+                    <div>{{ form_row(form.end_time) }}</div>
+                </div>
+                <div class="flex items-stretch">
+                    <button type="submit" id="search_btn"
+                            class="rcr-btn rcr-btn--primary w-full lg:w-auto h-auto min-h-[56px] px-8 rounded-xl disabled:opacity-50 disabled:cursor-not-allowed">
+                        <i class="fas fa-magnifying-glass text-[14px]"></i>
                         Rechercher
                     </button>
                 </div>
-                {{ form_end(form) }}
             </div>
+            {{ form_end(form) }}
         </div>
     </section>
 
-    <section class="py-6 pt-24">
-        <div class="mb-3 lg:mb-12 mx-6 lg:mx-12">
-            <h2 class="text-4xl font-bold text-center font-playfair">
-                Découvrez comment
-                <span class="text-[#b3a97d]">Louer</span>
-                votre voiture
-                <span class="text-[#b3a97d]">Rétro</span>
-                en quelques étapes simples
-            </h2>
-        </div>
-
-        <div class="relative items-center w-full px-3 py-3 mx-auto md:px-12 lg:px-24 max-w-7xl">
-            <div class="grid w-full grid-cols-1 gap-6 mx-auto lg:grid-cols-3">
-                {% include 'parts/_blog_card.html.twig' with {
-                    image_url : asset('template-html/assets/images/b5.jpg'),
-                    title: 'Réservez facilement votre véhicule vintage pour toute occasion spéciale.',
-                    desc: 'Notre processus de location est conçu pour être simple et agréable.',
-                    button_text: 'Réserver >'
-                } %}
-
-                {% include 'parts/_blog_card.html.twig' with {
-                    image_url : asset('template-html/assets/images/b7.jpg'),
-                    title: 'Choisissez parmi notre sélection de véhicules classiques et rétro.',
-                    desc: 'Chaque véhicule est soigneusement sélectionné pour garantir une expérience inoubliable.',
-                    button_text: 'Explorer >'
-                } %}
-
-                {% include 'parts/_blog_card.html.twig' with {
-                    image_url : asset('template-html/assets/images/b4.jpg'),
-                    title: 'Profitez d\'une expérience de conduite unique avec nos véhicules vintage.',
-                    desc: 'Vivez la nostalgie et le style en louant un véhicule rétro.',
-                    button_text: 'Découvrir >'
-                } %}
-            </div>
-        </div>
-    </section>
-
-    <section id="services" class="py-12 bg-gray-900 mb-12">
-        <div class="container mx-auto px-4">
-            <div class="flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-16">
-                <div class="w-full lg:w-1/2">
-                    <h2 class="text-3xl lg:text-4xl font-bold mb-4 text-gray-100 font-playfair">
-                        Découvrez les avantages de nos services
-                    </h2>
-                    <p class="text-lg mb-6 text-gray-200">
-                        Nos services vous offrent une expérience inégalée avec des voitures classiques soigneusement
-                        sélectionnées. Profitez de la nostalgie et du style pour toutes vos occasions spéciales.
-                    </p>
-                    <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
-                        <a href="{{ path('app_about') }}"
-                           class="bg-primary hover:bg-transparent text-gray-900 hover:text-primary border border-transparent hover:border-primary font-semibold rounded-lg underline px-8 py-3 transition-all duration-300">
-                            En savoir plus
-                        </a>
-                        <a href="{{ path('app_collections') }}"
-                           class="bg-primary hover:bg-transparent text-gray-900 hover:text-primary border border-transparent hover:border-primary font-semibold rounded-lg px-8 py-3 transition-all duration-300">
-                            Réserver
-                        </a>
-                    </div>
+    {# ---------- Trois étapes ---------- #}
+    <section class="py-24 lg:py-32">
+        <div class="rcr-wrap">
+            <div class="grid lg:grid-cols-12 gap-8 mb-16">
+                <div class="lg:col-span-5">
+                    <p class="rcr-kicker">La location, pas à pas</p>
+                    <h2 class="rcr-title mt-4">Trois étapes, du catalogue à la route</h2>
                 </div>
-
-                <div class="w-full lg:w-1/2">
-
-                    <img src="{{ asset('template-html/assets/images/b1.jpg') }}" alt="Vintage Car"
-                         class="w-full h-auto rounded-lg shadow-lg transition-transform duration-300 hover:scale-105">
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="category-section" class="py-12 bg-gray-100 mb-12">
-        <div class="container mx-auto px-4">
-            <div class="flex mb-4">
-                <h3 class="text-4xl font-bold mb-2 mr-12 font-playfair text-gray-900">Explorez Nos <span
-                            class="text-[#b3a97d]">Catégories</span></h3>
-            </div>
-
-            <div class="mb-8">
-                <p class="text-lg text-gray-800">
-                    Découvrez une large gamme de véhicules vintage, chacun sélectionné pour sa beauté et son histoire.
-                    Choisissez la catégorie qui vous convient pour rendre vos occasions spéciales encore plus
-                    mémorables.
+                <p class="lg:col-span-5 lg:col-start-8 self-end rcr-lede">
+                    Notre processus de location est conçu pour être simple : vous choisissez un modèle, nous préparons le véhicule, vous prenez le volant.
                 </p>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
-                <div class="relative shadow-lg">
-                    <div class="bg-cover bg-center p-6 rounded-lg shadow-lg transition-transform duration-300 hover:scale-105 hover:shadow-2xl"
-                         style="background-image: url('{{ asset('template-html/assets/images/b6.jpg') }}');">
-                        <div class="absolute inset-0 bg-black rounded-lg" style="opacity: 70%"></div>
-                        <div class="relative z-10">
-                            <h3 class="text-2xl font-bold text-white mb-4"><i class="fas fa-car mr-2"></i>Voitures
-                                Vintage</h3>
-                            <p class="text-lg text-gray-200 mb-6">Louez des voitures vintage classiques pour vos
-                                événements spéciaux. Des modèles iconiques qui allient luxe et nostalgie, parfaits pour
-                                les mariages, photoshoots ou balades.</p>
-                            <a href="{{ path('app_car') }}"
-                               class="bg-primary text-gray-900 hover:bg-gray-700 hover:text-white font-playfair font-semibold px-8 py-3 rounded-lg transition-all duration-300 hover:shadow-lg block text-center">
-                                Explorer les voitures <i class="fas fa-arrow-right ml-2"></i>
-                            </a>
+            <ol class="grid grid-cols-1 md:grid-cols-3 gap-x-8 gap-y-16">
+                {% for step in [
+                    {n: '01', img: 'b5.jpg', title: 'Réservez en ligne', desc: 'Choisissez vos dates et votre véhicule pour un mariage, un événement ou une séance photo.'},
+                    {n: '02', img: 'b7.jpg', title: 'Choisissez votre modèle', desc: 'Chaque véhicule est sélectionné pour son état, son histoire et son caractère.'},
+                    {n: '03', img: 'b4.jpg', title: 'Prenez la route', desc: 'Retrouvez les sensations d\'une conduite d\'époque, sans les soucis d\'entretien.'},
+                ] %}
+                    <li class="flex flex-col">
+                        <div class="aspect-[4/5] rounded-xl overflow-hidden bg-gray-200">
+                            <img src="{{ asset('template-html/assets/images/' ~ step.img) }}" alt="" class="w-full h-full object-cover">
                         </div>
-                    </div>
-                </div>
+                        <div class="mt-6 flex gap-4 border-t border-gray-900/10 pt-4">
+                            <span class="font-mono text-[13px] text-cognac pt-1">{{ step.n }}</span>
+                            <div>
+                                <h3 class="text-[24px] leading-[1.2] text-ink">{{ step.title }}</h3>
+                                <p class="mt-2 text-[15px] leading-6 text-gray-600">{{ step.desc }}</p>
+                            </div>
+                        </div>
+                    </li>
+                {% endfor %}
+            </ol>
+        </div>
+    </section>
 
-                <div class="relative shadow-lg">
-                    <div class="bg-cover bg-center p-6 rounded-lg shadow-lg transition-transform duration-300 hover:scale-105 hover:shadow-2xl"
-                         style="background-image: url('{{ asset('template-html/assets/images/moto1.jpg') }}');">
-                        <div class="absolute inset-0 bg-black rounded-lg" style="opacity: 70%"></div>
-                        <div class="relative z-10">
-                            <h3 class="text-2xl font-bold text-white mb-4"><i class="fas fa-motorcycle mr-2"></i>Motos
-                                Vintage</h3>
-                            <p class="text-lg text-white mb-6">Pour les passionnés de motos classiques, nous proposons
-                                une sélection de modèles rétro qui vous offrent une expérience de conduite inégalée.
-                                Parfait pour les amateurs de sensations fortes.</p>
-                            <a href="{{ path('app_motorcycle') }}"
-                               class="bg-primary text-gray-900 hover:bg-gray-700 hover:text-white font-playfair font-semibold px-8 py-3 rounded-lg transition-all duration-300 hover:shadow-lg block text-center">
-                                Explorer les motos <i class="fas fa-arrow-right ml-2"></i>
-                            </a>
-                        </div>
-                    </div>
+    {# ---------- La maison ---------- #}
+    <section id="services" class="bg-night text-[#efe9de] on-night">
+        <div class="rcr-wrap py-24 lg:py-32 grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+            <div class="order-2 lg:order-1">
+                <p class="rcr-kicker">La maison</p>
+                <h2 class="mt-4 font-display text-[36px] lg:text-[48px] leading-[1.08] tracking-[-0.02em] text-[#efe9de]">
+                    Des classiques soigneusement sélectionnés, prêts pour vos grandes occasions
+                </h2>
+                <p class="mt-6 text-[17px] leading-7 text-[#aaa398] max-w-lg">
+                    Chaque modèle de la collection est révisé avant chaque location. Vous profitez du style et de la nostalgie, nous nous occupons du reste.
+                </p>
+                <div class="mt-10 flex flex-wrap gap-3">
+                    <a href="{{ path('app_collections') }}" class="rcr-btn rcr-btn--light">Voir la collection</a>
+                    <a href="{{ path('app_about') }}" class="rcr-btn border-white/20 text-[#efe9de] hover:bg-white/5">Notre histoire</a>
                 </div>
-
-                <div class="relative shadow-lg">
-                    <div class="bg-cover bg-center p-6 rounded-lg shadow-lg transition-transform duration-300 hover:scale-105 hover:shadow-2xl"
-                         style="background-image: url('{{ asset('template-html/assets/images/van1.jpg') }}');">
-                        <div class="absolute inset-0 bg-black rounded-lg" style="opacity: 70%"></div>
-                        <div class="relative z-10">
-                            <h3 class="text-2xl font-bold text-white mb-4"><i class="fas fa-shuttle-van mr-2"></i>Vans
-                                Vintage</h3>
-                            <p class="text-lg text-white mb-6">Louez des vans rétro pour une aventure sur la route.
-                                Idéaux pour des escapades, des voyages entre amis ou des événements, ces vans offrent
-                                confort et style vintage.</p>
-                            <a href="{{ path('app_van') }}"
-                               class="bg-primary text-gray-900 hover:bg-gray-700 hover:text-white font-playfair font-semibold px-8 py-3 rounded-lg transition-all duration-300 hover:shadow-lg block text-center">
-                                Explorer les vans <i class="fas fa-arrow-right ml-2"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
+            </div>
+            <div class="order-1 lg:order-2 aspect-[3/2] rounded-xl overflow-hidden">
+                <img src="{{ asset('template-html/assets/images/b1.jpg') }}" alt="Calandre d'une voiture américaine des années 1950" class="w-full h-full object-cover">
             </div>
         </div>
     </section>
 
-    <section id="popular-products" class="py-6 bg-white">
-        <div class="container mx-auto px-4">
-            <h2 class="text-3xl lg:text-4xl font-bold mb-4 text-gray-900 font-playfair">Nos <span
-                        class="text-[#b3a97d]">Véhicules</span> Les Mieux <span class="text-[#b3a97d]">Notés</span></h2>
-            <p class="text-lg mb-6 text-gray-800">
-                Découvrez notre sélection de véhicules les plus appréciés par nos clients. Des classiques intemporels
-                qui ont fait leurs preuves.
-            </p>
-            <div class="flex flex-wrap -mx-4">
-                {% for vehicle in bestRatedVehicles %}
-                    <div class="w-full sm:w-1/2 lg:w-1/4 px-4 mb-8">
-                        <div class="bg-[#faf5e4] rounded-lg shadow-lg shadow-[#b3a97d] overflow-hidden transition-transform duration-300 hover:scale-105">
-                            <div class="relative">
-                                <img src="{{ vehicle.defaultImage }}" alt="{{ vehicle.brand }} {{ vehicle.model }}"
-                                     class="w-full h-48 object-cover">
-                                <div class="absolute inset-0 bg-black opacity-25"></div>
-                            </div>
+    {# ---------- Catégories ---------- #}
+    <section id="category-section" class="py-24 lg:py-32">
+        <div class="rcr-wrap">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+                <div>
+                    <p class="rcr-kicker">Le catalogue</p>
+                    <h2 class="rcr-title mt-4">Trois familles de véhicules</h2>
+                </div>
+                <a href="{{ path('app_collections') }}" class="rcr-link text-[15px]">Toute la collection</a>
+            </div>
 
-                            <div class="p-4">
-                                <h3 class="text-xl font-bold mb-2 font-playfair text-gray-800 truncate">{{ vehicle.brand }} {{ vehicle.model }}</h3>
-
-                                <div class="flex items-center mb-2">
-                                    {% set avgRating = vehicle.averageRating %}
-                                    {% for i in 1..5 %}
-                                        <i class="fas fa-star {% if i <= avgRating %}text-yellow-400{% else %}text-gray-300{% endif %} mr-1"></i>
-                                    {% endfor %}
-                                    <span class="text-sm text-gray-600 ml-2">({{ vehicle.reviews|length }} avis)</span>
-                                </div>
-
-                                <div class="flex items-center mb-4">
-                                    <p class="text-green-700 font-bold">{{ vehicle.price }}€ <span
-                                                class="text-sm text-gray-600 ml-2 font-normal font-playfair">/ jour</span>
-                                    </p>
-                                </div>
-
-                                <a href="{{ path('app_vehicle_show_details', {'vehicleId': vehicle.id}) }}"
-                                   class="bg-gray-900 text-gray-100 hover:bg-gray-400 hover:text-gray-900 font-playfair font-semibold px-8 py-3 rounded-lg transition-all duration-300 hover:shadow-lg block text-center">
-                                    Voir le détail <i class="fas fa-arrow-right ml-2"></i> </a>
-                            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                {% for cat in [
+                    {route: 'app_car', img: 'b6.jpg', title: 'Voitures', desc: 'Berlines, cabriolets et coupés, des années 1930 aux années 1970. Pour les mariages, les tournages et les balades.'},
+                    {route: 'app_motorcycle', img: 'moto1.jpg', title: 'Motos', desc: 'Des modèles rétro pour les amateurs de sensations, de la routière au side-car.'},
+                    {route: 'app_van', img: 'van1.jpg', title: 'Vans', desc: 'Des combis d\'époque pour les escapades entre amis, les événements et les voyages.'},
+                ] %}
+                    <a href="{{ path(cat.route) }}" class="group flex flex-col">
+                        <div class="aspect-[4/5] rounded-xl overflow-hidden bg-gray-200">
+                            <img src="{{ asset('template-html/assets/images/' ~ cat.img) }}" alt="" class="w-full h-full object-cover transition-opacity duration-200 group-hover:opacity-90">
                         </div>
-                    </div>
+                        <div class="mt-6 flex items-baseline justify-between gap-4">
+                            <h3 class="text-[28px] leading-none text-ink">{{ cat.title }}</h3>
+                            <span class="text-[14px] text-gray-500 group-hover:text-cognac transition-colors">Explorer <i class="fas fa-arrow-right text-[11px] ml-1"></i></span>
+                        </div>
+                        <p class="mt-3 text-[15px] leading-6 text-gray-600">{{ cat.desc }}</p>
+                    </a>
                 {% endfor %}
             </div>
         </div>
     </section>
 
+    {# ---------- Les mieux notés ---------- #}
+    {% if bestRatedVehicles is not empty %}
+    <section id="popular-products" class="pb-24 lg:pb-32">
+        <div class="rcr-wrap">
+            <div class="border-t border-gray-900/10 pt-16 flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+                <div>
+                    <p class="rcr-kicker">Avis des locataires</p>
+                    <h2 class="rcr-title mt-4">Les mieux notés</h2>
+                </div>
+                <p class="rcr-lede md:text-right md:max-w-sm text-[15px] leading-6">Les modèles que nos clients ont le mieux notés après leur location.</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                {% for vehicle in bestRatedVehicles %}
+                    <a href="{{ path('app_vehicle_show_details', {'vehicleId': vehicle.id}) }}" class="rcr-card group">
+                        <div class="rcr-card__media">
+                            <img src="{{ vehicle.defaultImage }}" alt="{{ vehicle.brand }} {{ vehicle.model }}" loading="lazy">
+                        </div>
+                        <div class="rcr-card__body">
+                            <div>
+                                <span class="rcr-lot">N° <b>{{ '%04d'|format(vehicle.id) }}</b><i></i>{{ vehicle.year }}</span>
+                                <h3 class="rcr-card__title mt-2 truncate">{{ vehicle.brand }}</h3>
+                                <p class="rcr-card__model truncate">{{ vehicle.model }}</p>
+                            </div>
+                            <div class="rcr-card__foot">
+                                <span class="rcr-price">{{ vehicle.price }}&nbsp;€<small>/ jour</small></span>
+                                <span class="inline-flex items-center gap-2 text-[13px] text-gray-500">
+                                    <i class="fas fa-star text-[11px] text-yellow-400"></i>
+                                    <span class="font-mono tabular-nums text-ink">{{ vehicle.averageRating|number_format(1, ',') }}</span>
+                                    <span>({{ vehicle.reviews|length }})</span>
+                                </span>
+                            </div>
+                        </div>
+                    </a>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+    {% endif %}
 
+    <style>
+        /* Barre de recherche du hero : cellules étiquetées comme un bon de commande */
+        .rcr-search__cell { background: var(--raised); border-radius: 12px; padding: 12px 16px 12px; }
+        .rcr-search label { display: block; font-size: 12px !important; line-height: 16px; color: var(--ink-3) !important; font-weight: 400 !important; margin-bottom: 4px; }
+        .rcr-search input, .rcr-search select { background-color: transparent !important; border: 0 !important; padding: 0 !important; min-height: 28px !important; margin: 0 !important; box-shadow: none !important; font-size: 15px !important; width: 100%; }
+        .rcr-search .rcr-search__cell:focus-within { box-shadow: inset 0 0 0 1px var(--cognac); }
+        .rcr-search .input-error { font-size: 12px; margin-top: 2px; }
+        .rcr-search > div > div > div, .rcr-search .rcr-search__cell > div { margin: 0 !important; }
+    </style>
 
     {% block javascripts %}
         <script src="{{ asset('js/check_date.js') }}"></script>

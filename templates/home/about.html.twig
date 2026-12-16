@@ -1,90 +1,78 @@
 {% extends 'base.html.twig' %}
-{% block title %}À propos de Nous{% endblock %}
+{% block title %}La maison{% endblock %}
 {% block content %}
-    <section id="about" class="py-20 bg-gray-100">
-        <div class="container mx-auto px-4">
-            <div class="mb-12">
-                <h2 class="text-5xl font-bold mb-4">À propos de Nous</h2>
-                <p class="text-lg">
-                    Découvrez notre histoire, nos valeurs, et notre mission. Nous sommes passionnés par la préservation de l'authenticité des véhicules vintage et nous nous engageons à offrir des expériences uniques à nos clients.
+    <section id="about">
+        <header class="rcr-pagehead">
+            <div class="rcr-wrap">
+                <p class="rcr-kicker">La maison</p>
+                <h1 class="mt-4 text-ink max-w-3xl">Préserver l'authenticité des véhicules d'époque</h1>
+                <p class="rcr-lede mt-6">Notre histoire, nos valeurs et notre mission : offrir des expériences uniques au volant de véhicules qui ont du caractère.</p>
+            </div>
+        </header>
+
+        <div class="rcr-wrap py-24 grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+            <div class="lg:col-span-6 aspect-[4/3] rounded-xl overflow-hidden bg-gray-200">
+                <img src="{{ asset('template-html/assets/images/ban1.jpeg') }}" alt="Notre histoire" class="w-full h-full object-cover">
+            </div>
+            <div class="lg:col-span-5 lg:col-start-8">
+                <span class="font-mono text-[13px] text-cognac">01</span>
+                <h2 class="rcr-title mt-2">Notre histoire</h2>
+                <p class="mt-6 text-[16px] leading-7 text-gray-600">
+                    Depuis notre création, nous permettons à nos clients de conduire des véhicules vintage qui incarnent l'élégance et la nostalgie. Notre passion pour les véhicules classiques nous a poussés à réunir une collection de voitures, motos et vans rétro, pour faire revivre des souvenirs et offrir une expérience mémorable sur la route.
                 </p>
             </div>
+        </div>
 
-            <div class="flex flex-col lg:flex-row items-center mb-12">
-                <div class="lg:w-1/2">
-                    <img src="{{ asset('template-html/assets/images/ban1.jpeg') }}" alt="Notre Histoire" class="w-auto h-auto rounded-lg shadow-lg">
+        <div class="border-t border-gray-900/10">
+            <div class="rcr-wrap py-24 grid lg:grid-cols-12 gap-12">
+                <div class="lg:col-span-4">
+                    <span class="font-mono text-[13px] text-cognac">02</span>
+                    <h2 class="rcr-title mt-2">Notre mission</h2>
                 </div>
-                <div class="lg:w-1/2 lg:pl-12 mt-6 lg:mt-0 ml-4">
-                    <h3 class="text-3xl font-bold mb-4">Notre Histoire</h3>
-                    <p class="text-lg">
-                        Depuis notre création, nous avons cherché à offrir une expérience unique en permettant à nos clients de conduire des véhicules vintage qui incarnent l’élégance et la nostalgie. Notre passion pour les véhicules classiques nous a poussés à créer une collection soigneusement sélectionnée de voitures, motos et vans rétro, afin de faire revivre des souvenirs tout en offrant une expérience mémorable sur la route.
-                    </p>
-                </div>
-            </div>
-
-            <div class="mb-12">
-                <h3 class="text-3xl font-bold mb-4 text-left">Notre Mission</h3>
-                <p class="text-lg max-w-3xl mx-auto text-left">
-                    Notre mission est de fournir à nos clients des véhicules vintage de qualité supérieure pour toutes sortes d’occasions spéciales. Nous croyons que chaque moment mérite d’être vécu avec un style intemporel. C’est pourquoi nous offrons un service personnalisé pour chaque location, en nous assurant que vous viviez une expérience inoubliable, que ce soit pour un mariage, un shooting photo ou simplement pour un road trip entre amis.
+                <p class="lg:col-span-7 lg:col-start-6 font-display text-[24px] lg:text-[28px] leading-[1.4] text-ink">
+                    Fournir des véhicules vintage de qualité pour toutes les occasions. Chaque moment mérite d'être vécu avec un style intemporel, que ce soit pour un mariage, un shooting photo ou un road trip entre amis.
                 </p>
             </div>
+        </div>
 
-            <div class="mb-12">
-                <h3 class="text-3xl font-bold mb-4 text-left">Nos Valeurs</h3>
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"> 
-                    <div class="text-center p-8 bg-white rounded-lg shadow-lg hover:scale-105 transform transition duration-300 mb-6"> 
-                        <div class="mb-4 mt-4 p-4">
-                            <h4 class="text-2xl font-semibold mb-4 text-gray-800">Authenticité</h4>
-                            <p class="text-lg text-gray-600">
-                                Nous nous engageons à offrir des véhicules qui préservent l’authenticité et le charme des époques passées. Chaque véhicule est soigneusement sélectionné pour sa qualité et son histoire.
-                            </p>
+        <div class="bg-gray-100 border-t border-gray-900/10">
+            <div class="rcr-wrap py-24">
+                <span class="font-mono text-[13px] text-cognac">03</span>
+                <h2 class="rcr-title mt-2 mb-12">Nos valeurs</h2>
+                <dl class="grid sm:grid-cols-3 gap-8">
+                    {% for v in [
+                        {t: 'Authenticité', d: 'Des véhicules qui préservent le charme des époques passées, choisis pour leur qualité et leur histoire.'},
+                        {t: 'Qualité', d: 'Chaque véhicule est restauré et entretenu avec soin, pour une conduite sûre et agréable.'},
+                        {t: 'Service client', d: 'Une équipe disponible pour rendre chaque étape de la location aussi simple que possible.'},
+                    ] %}
+                        <div class="border-t border-gray-900/20 pt-4">
+                            <dt class="font-display text-[24px] text-ink">{{ v.t }}</dt>
+                            <dd class="mt-2 text-[15px] leading-6 text-gray-600">{{ v.d }}</dd>
                         </div>
-                    </div>
-                    <div class="text-center p-8 bg-white rounded-lg shadow-lg hover:scale-105 transform transition duration-300 mb-6">
-                        <div class="mb-4 mt-4">
-                            <h4 class="text-2xl font-semibold mb-4 text-gray-800">Qualité</h4>
-                            <p class="text-lg text-gray-600 p-4">
-                                Nous veillons à ce que chaque véhicule soit restauré et entretenu avec soin, afin d’assurer une expérience de conduite sûre et agréable.
-                            </p>
-                        </div>
-                    </div>
-                    <div class="text-center p-8 bg-white rounded-lg shadow-lg hover:scale-105 transform transition duration-300 mb-6">
-                        <div class="mb-4 mt-4 p-4">
-                            <h4 class="text-2xl font-semibold mb-4 text-gray-800">Service Client</h4>
-                            <p class="text-lg text-gray-600">
-                                Notre équipe dédiée est toujours prête à répondre à vos besoins et à rendre chaque étape de la location aussi fluide et agréable que possible.
-                            </p>
-                        </div>
-                    </div>
-                </div>
+                    {% endfor %}
+                </dl>
             </div>
+        </div>
 
-            <div class="mb-12">
-                <h3 class="text-3xl font-bold mb-4 text-left">Rencontrez notre Équipe</h3>
-                <div class="flex flex-wrap justify-between gap-6"> 
-                    <div class="text-center w-48 mb-6"> 
-                        <img src="https://ui-avatars.com/api/?name=Jean+Dupont&background=random&color=fff&size=200" alt="Membre de l'équipe" class="w-32 h-32 mx-auto rounded-full mb-4">
-                        <h4 class="text-xl font-semibold">Jean Dupont</h4>
-                        <p class="text-lg text-gray-500">Fondateur</p>
-                    </div>
-                    <div class="text-center w-48 mb-6">
-                        <img src="https://ui-avatars.com/api/?name=Marie+Martin&background=random&color=fff&size=200" alt="Membre de l'équipe" class="w-32 h-32 mx-auto rounded-full mb-4">
-                        <h4 class="text-xl font-semibold">Marie Martin</h4>
-                        <p class="text-lg text-gray-500">Responsable des Véhicules</p>
-                    </div>
-                    <div class="text-center w-48 mb-6">
-                        <img src="https://ui-avatars.com/api/?name=Pierre+Lefevre&background=random&color=fff&size=200" alt="Membre de l'équipe" class="w-32 h-32 mx-auto rounded-full mb-4">
-                        <h4 class="text-xl font-semibold">Pierre Lefevre</h4>
-                        <p class="text-lg text-gray-500">Chef du Service Client</p>
-                    </div>
-                    <div class="text-center w-48 mb-6">
-                        <img src="https://ui-avatars.com/api/?name=Sophie+Durand&background=random&color=fff&size=200" alt="Membre de l'équipe" class="w-32 h-32 mx-auto rounded-full mb-4">
-                        <h4 class="text-xl font-semibold">Sophie Durand</h4>
-                        <p class="text-lg text-gray-500">Chargée des Réservations</p>
-                    </div>
-                </div>
+        <div class="border-t border-gray-900/10">
+            <div class="rcr-wrap py-24">
+                <span class="font-mono text-[13px] text-cognac">04</span>
+                <h2 class="rcr-title mt-2 mb-12">L'équipe</h2>
+                <ul class="grid grid-cols-2 lg:grid-cols-4 gap-8">
+                    {% for m in [
+                        {n: 'Jean Dupont', r: 'Fondateur'},
+                        {n: 'Marie Martin', r: 'Responsable des véhicules'},
+                        {n: 'Pierre Lefevre', r: 'Chef du service client'},
+                        {n: 'Sophie Durand', r: 'Chargée des réservations'},
+                    ] %}
+                        <li class="border-t border-gray-900/20 pt-4">
+                            <span class="h-12 w-12 rounded-full bg-gray-200 text-gray-700 font-display text-[18px] flex items-center justify-center">{{ m.n|split(' ')|map(p => p|first)|join }}</span>
+                            <p class="mt-4 text-[16px] text-ink">{{ m.n }}</p>
+                            <p class="text-[14px] text-gray-500">{{ m.r }}</p>
+                        </li>
+                    {% endfor %}
+                </ul>
             </div>
-
         </div>
     </section>
 {% endblock %}

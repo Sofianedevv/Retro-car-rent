@@ -1,6 +1,7 @@
 /* cart */
 document.addEventListener('DOMContentLoaded', function () {
   const cartIcon = document.querySelector('.cart-wrapper');
+  if (!cartIcon) return;
   const cartDropdown = cartIcon.querySelector('.group-hover\\:block');
 
   cartIcon.addEventListener('mouseenter', function () {
@@ -29,6 +30,7 @@ document.addEventListener('DOMContentLoaded', function () {
 document.addEventListener("DOMContentLoaded", function () {
   const hamburgerBtn = document.getElementById('hamburger');
   const mobileMenu = document.querySelector('.mobile-menu');
+  if (!hamburgerBtn || !mobileMenu) return;
 
   hamburgerBtn.addEventListener('click', function () {
     mobileMenu.classList.toggle('hidden');
@@ -68,7 +70,7 @@ if (typeof Swiper !== 'undefined') {
 }
 
 /* search icon show/hide */
-document.getElementById('search-icon').addEventListener('click', function() {
+document.getElementById('search-icon')?.addEventListener('click', function() {
   var searchField = document.getElementById('search-field');
   if (searchField.classList.contains('hidden')) {
       searchField.classList.remove('hidden');

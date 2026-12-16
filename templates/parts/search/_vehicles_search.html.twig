@@ -4,7 +4,7 @@
     <div class="flex-1 relative">
         <input type="text" name="search" value="{{ search|default('') }}"
                placeholder="Rechercher une voiture par marque ou modèle..."
-               class="w-full px-6 py-3 border-2 border-[#8B4513] bg-white focus:outline-none focus:ring-2 focus:ring-[#8B4513]/50 placeholder-gray-400 rounded-lg">
+               class="w-full px-6 py-3 border-2 border-cognac bg-white focus:outline-none focus:ring-2 focus:ring-cognac/50 placeholder-gray-400 rounded-lg">
         {% if search %}
             <a href="{{ path('app_available', { 'type': type, 'startDateTime': startDateTime, 'endDateTime': endDateTime }) }}"
                class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-500 hover:text-gray-700">
@@ -14,7 +14,7 @@
         {% endif %}
     </div>
     <button type="submit"
-            class="bg-[#8B4513] text-[#F5F5F0] px-8 py-3 hover:bg-[#734010] transition-colors duration-300 flex items-center font-playfair rounded-lg">
+            class="bg-cognac text-gray-50 px-8 py-3 hover:bg-cognac-700 transition-colors duration-200 flex items-center font-playfair rounded-lg">
         <i class="fas fa-search mr-2"></i>
         Rechercher
     </button>

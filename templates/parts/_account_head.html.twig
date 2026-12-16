@@ -1,0 +1,23 @@
+{# En-tête des pages du compte. Attend : title, lede (optionnel) #}
+{% set _route = app.request.attributes.get('_route') %}
+<header class="pt-32 pb-0 border-b border-gray-900/10">
+    <div class="rcr-wrap">
+        <p class="rcr-kicker">Mon compte</p>
+        <h1 class="mt-4 font-display text-[40px] lg:text-[52px] leading-[1.05] tracking-[-0.02em] text-ink">{{ title }}</h1>
+        {% if lede is defined and lede %}<p class="rcr-lede mt-4">{{ lede }}</p>{% endif %}
+        <nav class="mt-10 -mb-px flex gap-6 overflow-x-auto text-[14px]" aria-label="Mon compte">
+            {% for item in (is_granted('ROLE_ADMIN') ? [] : [
+                {route: 'app_all_reservation', label: 'Réservations'},
+                {route: 'app_favorite_show', label: 'Favoris'},
+                {route: 'app_invoice', label: 'Factures'},
+            ])|merge([
+                {route: 'app_notifications', label: 'Notifications'},
+                {route: 'app_profile', label: 'Profil'},
+            ]) %}
+                <a href="{{ path(item.route) }}"
+                   class="pb-3 border-b whitespace-nowrap transition-colors {{ _route == item.route ? 'border-ink text-ink' : 'border-transparent text-gray-500 hover:text-ink' }}"
+                   {% if _route == item.route %}aria-current="page"{% endif %}>{{ item.label }}</a>
+            {% endfor %}
+        </nav>
+    </div>
+</header>

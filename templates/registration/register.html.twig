@@ -1,61 +1,36 @@
-{% extends 'base.html.twig' %}
+{% extends 'security/_auth_layout.html.twig' %}
 
 {% block title %}Inscription{% endblock %}
+{% block auth_image %}b10.jpg{% endblock %}
+{% block auth_caption %}Un compte, et toute la collection vous attend{% endblock %}
 
-{% block content %}
-<div class="min-h-screen bg-[#dbdbdb] pt-24">
-    <div class="container mx-auto px-4 py-8">
-        <div class="max-w-6xl mx-auto bg-white/80 backdrop-blur-lg rounded-3xl overflow-hidden shadow-2xl">
-            <div class="grid grid-cols-1 lg:grid-cols-2">
-                <div class="relative hidden lg:block">
-                    <div class="absolute inset-0 bg-black/40 z-10 rounded-l-3xl"></div>
-                    <img src="{{ asset('template-html/assets/images/b10.jpg') }}" 
-                         alt="Vintage Car" 
-                         class="h-full w-full object-cover rounded-l-3xl"
-                         style="min-height: 800px;">
-                    <div class="absolute inset-0 z-20 flex flex-col items-center justify-center text-white p-8">
-                        <img src="{{ asset('template-html/assets/images/logo_black.svg') }}" 
-                             alt="Logo" 
-                             class="w-40 mb-8 brightness-0 invert"
-                             style="filter: brightness(0) invert(1);">
-                        <h2 class="text-4xl font-playfair font-bold text-center mb-4">
-                            Bienvenue chez Retro Car Rent
-                        </h2>
-                        <p class="text-xl text-center font-light max-w-md">
-                            Découvrez notre collection unique de véhicules d'exception
-                        </p>
-                    </div>
-                </div>
+{% block auth_form %}
+    <h1 class="font-display text-[40px] leading-[1.1] tracking-[-0.02em] text-ink">Créer un compte</h1>
+    <p class="mt-2 text-[15px] text-gray-600">Pour réserver un véhicule et suivre vos locations.</p>
 
-                <div class="p-8 lg:p-12">
-                    <div class="text-center mb-10">
-                        <h1 class="text-4xl font-playfair font-bold text-[#8B4513] mb-3">Créer un compte</h1>
-                        <div class="h-1 w-20 bg-[#8B4513] mx-auto rounded-full"></div>
-                    </div>
-
-                    {{ form_start(registrationForm, {'attr': {'class': 'space-y-6'}}) }}
+    {{ form_start(registrationForm, {'attr': {'class': 'mt-8'}}) }}
                     
-                    <div class="grid grid-cols-2 gap-4">
+                    <div class="grid grid-cols-2 gap-x-4 gap-y-5">
                         <div class="col-span-2 sm:col-span-1">
-                            {{ form_label(registrationForm.firstName, 'Prénom', {'label_attr': {'class': 'block text-sm font-semibold text-gray-700 mb-2'}}) }}
+                            {{ form_label(registrationForm.firstName, 'Prénom', {'label_attr': {'class': 'block mb-2'}}) }}
                             {{ form_widget(registrationForm.firstName, {'attr': {
-                                'class': 'w-full px-4 py-3 rounded-xl border-2 border-[#8B4513]/20 focus:border-[#8B4513] focus:ring focus:ring-[#8B4513]/50 transition-all duration-300 bg-white/50',
+                                'class': 'w-full',
                                 'placeholder': 'Votre prénom'
                             }}) }}
                         </div>
 
                         <div class="col-span-2 sm:col-span-1">
-                            {{ form_label(registrationForm.lastName, 'Nom', {'label_attr': {'class': 'block text-sm font-semibold text-gray-700 mb-2'}}) }}
+                            {{ form_label(registrationForm.lastName, 'Nom', {'label_attr': {'class': 'block mb-2'}}) }}
                             {{ form_widget(registrationForm.lastName, {'attr': {
-                                'class': 'w-full px-4 py-3 rounded-xl border-2 border-[#8B4513]/20 focus:border-[#8B4513] focus:ring focus:ring-[#8B4513]/50 transition-all duration-300 bg-white/50',
+                                'class': 'w-full',
                                 'placeholder': 'Votre nom'
                             }}) }}
                         </div>
 
                         <div class="col-span-2">
-                            {{ form_label(registrationForm.email, 'Email', {'label_attr': {'class': 'block text-sm font-semibold text-gray-700 mb-2'}}) }}
+                            {{ form_label(registrationForm.email, 'Email', {'label_attr': {'class': 'block mb-2'}}) }}
                             {{ form_widget(registrationForm.email, {'attr': {
-                                'class': 'w-full px-4 py-3 rounded-xl border-2 border-[#8B4513]/20 focus:border-[#8B4513] focus:ring focus:ring-[#8B4513]/50 transition-all duration-300 bg-white/50',
+                                'class': 'w-full',
                                 'placeholder': 'exemple@email.com'
                             }}) }}
                             {% if form_errors(registrationForm.email) %}
@@ -64,9 +39,9 @@
                         </div>
 
                         <div class="col-span-2">
-                            {{ form_label(registrationForm.phoneNumber, 'Téléphone', {'label_attr': {'class': 'block text-sm font-semibold text-gray-700 mb-2'}}) }}
+                            {{ form_label(registrationForm.phoneNumber, 'Téléphone', {'label_attr': {'class': 'block mb-2'}}) }}
                             {{ form_widget(registrationForm.phoneNumber, {'attr': {
-                                'class': 'w-full px-4 py-3 rounded-xl border-2 border-[#8B4513]/20 focus:border-[#8B4513] focus:ring focus:ring-[#8B4513]/50 transition-all duration-300 bg-white/50',
+                                'class': 'w-full',
                                 'placeholder': '06 12 34 56 78'
                             }}) }}
                             {% if form_errors(registrationForm.phoneNumber) %}
@@ -75,56 +50,41 @@
                         </div>
 
                         <div class="col-span-2">
-                            {{ form_label(registrationForm.plainPassword.first, 'Mot de passe', {'label_attr': {'class': 'block text-sm font-semibold text-gray-700 mb-2'}}) }}
+                            {{ form_label(registrationForm.plainPassword.first, 'Mot de passe', {'label_attr': {'class': 'block mb-2'}}) }}
                             {{ form_widget(registrationForm.plainPassword.first, {'attr': {
-                                'class': 'w-full px-4 py-3 rounded-xl border-2 border-[#8B4513]/20 focus:border-[#8B4513] focus:ring focus:ring-[#8B4513]/50 transition-all duration-300 bg-white/50'
+                                'class': 'w-full'
                             }}) }}
                         </div>
 
                         <div class="col-span-2">
-                            {{ form_label(registrationForm.plainPassword.second, 'Confirmer le mot de passe', {'label_attr': {'class': 'block text-sm font-semibold text-gray-700 mb-2'}}) }}
+                            {{ form_label(registrationForm.plainPassword.second, 'Confirmer le mot de passe', {'label_attr': {'class': 'block mb-2'}}) }}
                             {{ form_widget(registrationForm.plainPassword.second, {'attr': {
-                                'class': 'w-full px-4 py-3 rounded-xl border-2 border-[#8B4513]/20 focus:border-[#8B4513] focus:ring focus:ring-[#8B4513]/50 transition-all duration-300 bg-white/50'
+                                'class': 'w-full'
                             }}) }}
                         </div>
 
                         <div class="col-span-2">
-                            <label class="flex items-center space-x-3 cursor-pointer group">
+                            <label class="flex items-start gap-3 !font-normal cursor-pointer">
                                 {{ form_widget(registrationForm.agreeTerms, {'attr': {
-                                    'class': 'w-5 h-5 rounded border-2 border-[#8B4513]/20 text-[#8B4513] focus:ring-[#8B4513] transition-all duration-300'
+                                    'class': 'w-4 h-4 mt-0.5'
                                 }}) }}
-                                <span class="text-sm text-gray-600 group-hover:text-[#8B4513] transition-colors duration-300">
+                                <span class="text-[14px] text-gray-600">
                                     J'accepte les conditions d'utilisation
                                 </span>
                             </label>
                         </div>
 
-                        <div class="col-span-2 pt-4">
-                            <button type="submit"
-                                    class="w-full bg-[#8B4513] text-white py-4 rounded-xl font-semibold hover:bg-[#734010] transform hover:scale-[1.02] transition-all duration-300 flex items-center justify-center space-x-2">
-                                <i class="fas fa-user-plus"></i>
-                                <span>Créer mon compte</span>
-                            </button>
+                        <div class="col-span-2 pt-2">
+                            <button type="submit" class="rcr-btn rcr-btn--ink rcr-btn--block">Créer mon compte</button>
                         </div>
                     </div>
                     {{ form_end(registrationForm) }}
 
-                    <div class="mt-8 text-center">
-                        <p class="text-gray-600">
-                            Déjà membre ?
-                            <a href="{{ path('app_login') }}" 
-                               class="text-[#8B4513] font-semibold hover:text-[#734010] underline transition-colors duration-300">
-                                Se connecter
-                            </a>
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
+    <p class="mt-8 pt-6 border-t border-gray-900/10 text-[14px] text-gray-600">
+        Déjà membre ? <a href="{{ path('app_login') }}" class="rcr-link">Se connecter</a>
+    </p>
 
-{% block javascripts %}
+
 <script>
     document.addEventListener('DOMContentLoaded', function() {
         const form = document.querySelector('form[name="registration_form"]');
@@ -144,5 +104,4 @@
         });
     });
 </script>
-{% endblock %}
 {% endblock %}

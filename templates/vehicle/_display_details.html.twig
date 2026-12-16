@@ -8,502 +8,127 @@
 
 {% block content %}
 	<style>
-		.detail-container {
-			max-width: 1200px;
-			margin: 0 auto;
-			padding: 1rem;
-			background: #f0f0f0;
-			@media (min-width: 640px) {
-				padding: 2rem;
-			}
-		}
-		
-		.breadcrumb {
-			font-size: 0.9rem;
-			color: #666;
-			margin-bottom: 2rem;
-		}
-		
-		.breadcrumb a {
-			color: #8B4513;
-			transition: color 0.3s ease;
-		}
-		
-		.breadcrumb a:hover {
-			color: #5d2d0d;
-		}
-		
-		.vehicle-title {
-			font-size: 2.5rem;
-			color: #2d3748;
-			margin-bottom: 1rem;
-			font-weight: 700;
-		}
-		
-		.price-rating-container {
-			display: flex;
-			justify-content: space-between;
-			align-items: center;
-			margin-bottom: 2rem;
-			padding: 1rem;
-			background: #f8f9fa;
-			border-radius: 8px;
-		}
-		
-		.price {
-			font-size: 2rem;
-			color: #8B4513;
-			font-weight: 700;
-		}
-		
-		.price-period {
-			font-size: 1rem;
-			color: #666;
-		}
-		
-		.content-column {
-			grid-column: 1 / -1; 
-		}
-		
-		.main-content {
-			display: grid;
-			grid-template-columns: 1fr;
-			gap: 2rem;
-			margin-bottom: 2rem;
-			@media (min-width: 1024px) {
-				grid-template-columns: 2fr 1fr;
-			}
-		}
-		
-		.details-card {
-			background: white;
-			padding: 2rem;
-			border-radius: 12px;
-			box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
-			position: sticky;
-			top: 2rem;
-		}
-		
-		.specs-grid {
-			display: grid;
-			grid-template-columns: 1fr;
-			gap: 1.5rem;
-			margin-top: 1.5rem;
-			@media (min-width: 640px) {
-				grid-template-columns: repeat(2, 1fr);
-			}
-		}
-		
-		.spec-item {
-			display: flex;
-			align-items: center;
-			gap: 1rem;
-			padding: 1rem;
-			background: #f8f9fa;
-			border-radius: 8px;
-		}
-		
-		.spec-icon {
-			width: 40px;
-			height: 40px;
-			display: flex;
-			align-items: center;
-			justify-content: center;
-			background: #8B4513;
-			color: white;
-			border-radius: 50%;
-		}
-		
-		.reviews-section {
-			margin-top: 3rem;
-			background: white;
-			padding: 2rem;
-			border-radius: 12px;
-			box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
-		}
-		
-		.review-header {
-			display: flex;
-			justify-content: space-between;
-			align-items: center;
-			margin-bottom: 2rem;
-			padding-bottom: 1rem;
-			border-bottom: 2px solid #f3f4f6;
-		}
-		
-		.review-card {
-			background: #f8f9fa;
-			border-radius: 12px;
-			padding: 1.5rem;
-			margin-bottom: 1.5rem;
-			transition: transform 0.2s ease;
-		}
-		
-		.review-card:hover {
-			transform: translateY(-2px);
-		}
-		
-		.review-reply {
-			margin-left: 3rem;
-			position: relative;
-		}
-		
-		.review-reply::before {
-			content: '';
-			position: absolute;
-			left: -1.5rem;
-			top: 0;
-			bottom: 0;
-			width: 2px;
-			background: #e5e7eb;
-		}
-		
-		.booking-form {
-			position: sticky;
-			top: 2rem;
-		}
-		
-		.gallery-container {
-			display: flex;
-			flex-direction: column;
-			gap: 1.5rem;
-			background: white;
-			padding: 1.5rem;
-			border-radius: 12px;
-			box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
-			margin-bottom: 2rem;
-			max-width: 1400px;
-			margin-left: auto;
-			margin-right: auto;
-			@media (min-width: 768px) {
-				flex-direction: row;
-			}
-		}
-		
-		.main-image-container {
-			flex: 1;
-			position: relative;
-			overflow: hidden;
-			border-radius: 8px;
-			height: 300px;
-			@media (min-width: 768px) {
-				height: 400px;
-			}
-			@media (min-width: 1024px) {
-				height: 500px;
-			}
-		}
-		
-		.main-image {
-			width: 100%;
-			height: 100%;
-			object-fit: cover;
-			transition: transform 0.3s ease;
-		}
-		
-		.main-image:hover {
-			transform: scale(1.03);
-		}
-		
-		.thumbnails-container {
-			display: flex;
-			flex-direction: row;
-			overflow-x: auto;
-			gap: 0.75rem;
-			width: 100%;
-			@media (min-width: 768px) {
-				flex-direction: column;
-				width: 200px;
-				overflow-x: visible;
-			}
-		}
-		
-		.thumbnail {
-			width: 100px;
-			height: 150px;
-			object-fit: cover;
-			border-radius: 6px;
-			cursor: pointer;
-			transition: all 0.3s ease;
-			border: 3px solid transparent;
-			opacity: 0.7;
-			@media (min-width: 768px) {
-				width: 200px;
-			}
-		}
-		
-		.thumbnail:hover {
-			opacity: 1;
-			transform: translateX(-5px);
-		}
-		
-		.thumbnail.active {
-			border-color: #8B4513;
-			opacity: 1;
-		}
-		
-		.main-image-container::after {
-			content: '🔍';
-			position: absolute;
-			top: 50%;
-			left: 50%;
-			transform: translate(-50%, -50%);
-			font-size: 2rem;
-			opacity: 0;
-			transition: opacity 0.3s ease;
-			pointer-events: none;
-		}
-		
-		.main-image-container:hover::after {
-			opacity: 1;
-		}
-		
-		.similar-vehicles {
-			margin-top: 4rem;
-			padding: 2rem;
-			background: white;
-			border-radius: 12px;
-			box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
-		}
-		
-		.similar-vehicles-grid {
-			display: grid;
-			grid-template-columns: 1fr;
-			gap: 2rem;
-			margin-top: 2rem;
-			@media (min-width: 640px) {
-				grid-template-columns: repeat(2, 1fr);
-			}
-			@media (min-width: 1024px) {
-				grid-template-columns: repeat(3, 1fr);
-			}
-		}
-		
-		.similar-vehicle-card {
-			background: #f8f9fa;
-			border-radius: 8px;
-			overflow: hidden;
-			transition: transform 0.3s ease;
-		}
-		
-		.similar-vehicle-card:hover {
-			transform: translateY(-5px);
-		}
-		
-		.similar-vehicle-image {
-			width: 100%;
-			height: 200px;
-			object-fit: cover;
-		}
+		/* Fiche véhicule : galerie + fiche technique façon catalogue de vente */
+		.thumbnail { width: 96px; height: 72px; flex: none; object-fit: cover; border-radius: 8px; cursor: pointer; opacity: .6; outline: 1px solid transparent; outline-offset: 2px; transition: opacity .15s var(--ease), outline-color .15s var(--ease); }
+		.thumbnail:hover { opacity: 1; }
+		.thumbnail.active { opacity: 1; outline-color: var(--ink); }
+		.rcr-sheet { border-top: 1px solid var(--ink); }
+		.rcr-sheet > div { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 14px; line-height: 20px; }
+		.rcr-sheet dt { color: var(--ink-2); }
+		.rcr-sheet dd { color: var(--ink); font-family: var(--font-mono); font-size: 13px; text-align: right; font-feature-settings: "tnum"; }
+		.reviews-section, .similar-vehicles { margin-top: 0; padding: 80px 0; border-top: 1px solid var(--line); }
+		.similar-vehicles-grid { display: grid; grid-template-columns: 1fr; gap: 24px; margin-top: 40px; }
+		@media (min-width: 640px) { .similar-vehicles-grid { grid-template-columns: repeat(2, 1fr); } }
+		@media (min-width: 1024px) { .similar-vehicles-grid { grid-template-columns: repeat(3, 1fr); } }
+		.similar-vehicle-card { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; transition: border-color .15s var(--ease); }
+		.similar-vehicle-card:hover { border-color: var(--line-strong); }
+		.similar-vehicle-image { width: 100%; aspect-ratio: 4 / 3; height: auto; object-fit: cover; background: var(--raised); }
+		#reviews-container > div { background: var(--card) !important; border: 1px solid var(--line) !important; border-radius: 12px; box-shadow: none !important; }
+		#reviews-container h3 { font-family: var(--font-ui); font-size: 15px; font-weight: 500; }
+		#reviews-container .fa-star { font-size: 11px; }
 	</style>
-<div class="bg-[#f0f0f0]">
 
-	<div class="detail-container">
-		<div class="breadcrumb mt-16">
-			<a href="{{ path('app') }}">Accueil</a> >
-			<a href="{{ path('app_collections') }}">{{ vehicle.brand }}</a> >
-			<span>{{ vehicle.model }}</span>
-		</div>
+<div class="bg-paper pt-16">
+	<div class="rcr-wrap">
+		<nav class="py-6 text-[13px] text-gray-500 flex items-center gap-2" aria-label="Fil d'Ariane">
+			<a href="{{ path('app') }}" class="hover:text-ink transition-colors">Accueil</a>
+			<span aria-hidden="true">/</span>
+			<a href="{{ path('app_collections') }}" class="hover:text-ink transition-colors">La collection</a>
+			<span aria-hidden="true">/</span>
+			<span class="text-ink truncate">{{ vehicle.brand }} {{ vehicle.model }}</span>
+		</nav>
 
-		<h1 class="text-2xl md:text-3xl lg:text-4xl font-bold text-gray-800 mb-4">{{ vehicle.brand }} {{ vehicle.model }} {{ vehicle.year }}</h1>
-
-		<div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 p-4 bg-gray-50 rounded-lg mb-6">
-			<div class="price-block">
-				<span class="text-xl md:text-2xl lg:text-3xl font-bold text-[#8B4513]">{{ vehicle.price }}€</span>
-				<span class="price-period">/jour</span>
-			</div>
-			<div class="rating-block">
-				<div class="stars">
-					{% for i in 1..5 %}
-						<i class="fas fa-star {% if i <= vehicle.averageRating %}text-yellow-400{% else %}text-gray-300{% endif %}"></i>
+		<div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 pb-20">
+			{# Galerie #}
+			<div class="lg:col-span-7 xl:col-span-8">
+				<div class="aspect-[4/3] rounded-xl overflow-hidden bg-gray-200">
+					<img id="mainImage" src="{{ vehicle.defaultImage }}" alt="{{ vehicle.brand }} {{ vehicle.model }}" class="w-full h-full object-cover">
+				</div>
+				<div class="flex gap-3 mt-3 overflow-x-auto pb-1 p-1 -m-1">
+					<img src="{{ vehicle.defaultImage }}" alt="Vue 1" onclick="changeMainImage(this)" class="thumbnail active" data-src="{{ vehicle.defaultImage }}">
+					{% for image in vehicle.vehicleImages %}
+						<img src="{{ asset('uploads/vehicles/' ~ image.url) }}" alt="Vue {{ loop.index + 1 }}" onclick="changeMainImage(this)" class="thumbnail" data-src="{{ asset('uploads/vehicles/' ~ image.url) }}">
 					{% endfor %}
 				</div>
-				<span class="text-sm text-gray-600">({{ vehicle.reviews|length }} avis)</span>
 			</div>
-		</div>
 
-		<div class="main-content">
-			<div class="content-column">
-				<div class="gallery-container">
-					<div class="main-image-container" onclick="openModal(document.getElementById('mainImage').src)">
-						<img id="mainImage" 
-							 src="{{ vehicle.defaultImage }}" 
-							 alt="{{ vehicle.brand }} {{ vehicle.model }}"
-							 class="main-image">
+			{# Fiche #}
+			<aside class="lg:col-span-5 xl:col-span-4">
+				<div class="lg:sticky lg:top-24">
+					<span class="rcr-lot rcr-lot--plate">N° <b>{{ '%04d'|format(vehicle.id) }}</b><i></i>{{ vehicle.year }}</span>
+					<h1 class="mt-4 font-display text-[40px] lg:text-[48px] leading-[1.05] tracking-[-0.02em] text-ink">{{ vehicle.brand }}</h1>
+					<p class="mt-2 text-[17px] text-gray-600">{{ vehicle.model }}, {{ vehicle.year }}</p>
+
+					<div class="mt-4 flex items-center gap-2 text-[13px] text-gray-500">
+						<span class="rcr-stars">
+							{% for i in 1..5 %}<i class="fas fa-star {{ i <= vehicle.averageRating ? '' : 'off' }}"></i>{% endfor %}
+						</span>
+						<span class="font-mono text-ink tabular-nums">{{ vehicle.averageRating|number_format(1, ',') }}</span>
+						<a href="#reviews" class="hover:text-ink transition-colors">{{ vehicle.reviews|length }} avis</a>
 					</div>
-					<div class="thumbnails-container">
-						<img src="{{ vehicle.defaultImage }}" 
-							 alt="Thumbnail 0"
-							 onclick="changeMainImage(this)"
-							 class="thumbnail active"
-							 data-src="{{ vehicle.defaultImage }}">
-						{% for image in vehicle.vehicleImages %}
-							<img src="{{ asset('uploads/vehicles/' ~ image.url) }}" 
-								 alt="Thumbnail {{ loop.index }}"
-								 onclick="changeMainImage(this)"
-								 class="thumbnail"
-								 data-src="{{ asset('uploads/vehicles/' ~ image.url) }}">
-						{% endfor %}
+
+					<div class="mt-8 pt-6 border-t border-gray-900/10 flex items-baseline gap-2">
+						<span class="text-[32px] font-medium leading-none text-ink tabular-nums">{{ vehicle.price|number_format(0, ',', ' ') }}&nbsp;€</span>
+						<span class="text-[14px] text-gray-500">par jour, hors taxes</span>
 					</div>
-				</div>
-			</div>
-		</div>
 
-		<div class="mt-8 bg-white rounded-lg shadow-lg p-6 mb-6">
-			<div class="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
-				<div>
-					<p class="text-3xl font-bold text-[#8B4513]">{{ vehicle.price }}€ <span class="text-lg text-gray-600">/jour</span></p>
-					<p class="text-sm text-gray-500 mt-1">Prix HT</p>
-				</div>
-				
-				<div class="flex space-x-4">
-					{% if is_granted('ROLE_USER') %}
-						<a href="{{ path('app_add_reservation', {vehicleId: vehicle.id}) }}" 
-						   class="inline-flex items-center px-8 py-3 bg-[#8B4513] text-white rounded-lg hover:bg-[#6b3000] transform hover:-translate-y-1 transition-all duration-300 shadow-md hover:shadow-lg">
-							<i class="fas fa-calendar-check mr-2"></i>
-							Réserver ce véhicule
-						</a>
-					{% else %}
-						<a href="{{ path('app_login') }}" 
-						   class="inline-flex items-center px-8 py-3 bg-[#8B4513] text-white rounded-lg hover:bg-[#6b3000] transform hover:-translate-y-1 transition-all duration-300 shadow-md hover:shadow-lg">
-							<i class="fas fa-sign-in-alt mr-2"></i>
-							Connectez-vous pour réserver
-						</a>
-					{% endif %}
-					
-					{% if is_granted('ROLE_USER') %}
-						<button onclick="toggleFavorite({{ vehicle.id }})" 
-								class="inline-flex items-center px-4 py-3 border-2 border-[#8B4513] text-[#8B4513] rounded-lg hover:bg-[#8B4513] hover:text-white transform hover:-translate-y-1 transition-all duration-300">
-							<i class="fas fa-heart {{ app.user and vehicle in app.user.favorites ? 'text-red-500' : '' }}"></i>
-						</button>
-					{% endif %}
-				</div>
-			</div>
-		</div>
+					<div class="mt-6 flex gap-2">
+						{% if is_granted('ROLE_USER') %}
+							<a href="{{ path('app_add_reservation', {vehicleId: vehicle.id}) }}" class="rcr-btn rcr-btn--primary flex-1">Réserver ce véhicule</a>
+							<a href="{{ path('app_favorite_add', {vehicleId: vehicle.id}) }}" class="rcr-btn rcr-btn--ghost w-11 px-0" aria-label="Ajouter ou retirer des favoris">
+								<i class="{{ app.user and vehicle in app.user.favorites ? 'fas text-cognac' : 'far' }} fa-heart text-[15px]"></i>
+							</a>
+						{% else %}
+							<a href="{{ path('app_login') }}" class="rcr-btn rcr-btn--primary flex-1">Se connecter pour réserver</a>
+						{% endif %}
+					</div>
 
-		<div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
-			<div class="location-section bg-white p-6 rounded-lg shadow-sm">
-				<h2 class="text-2xl font-semibold mb-4">Localisation</h2>
-				<div class="flex items-center gap-2 mb-4">
-					<i class="fas fa-map-marker-alt text-[#8B4513]"></i>
-					<span class="text-gray-700">Paris, France</span>
-				</div>
-				<div id="map" class="h-[200px] sm:h-[250px] md:h-[300px] w-full rounded-lg"></div>
-			</div>
-
-			<div class="details-card">
-				<h2 class="text-2xl font-semibold mb-4">Caractéristiques</h2>
-				<div class="specs-grid">
-					<div class="spec-item">
-						<div class="spec-icon">
-							<i class="fas fa-road"></i>
-						</div>
+					<h2 class="mt-10 mb-3 font-sans text-[13px] text-gray-500 font-normal tracking-normal">Fiche technique</h2>
+					<dl class="rcr-sheet">
+						<div><dt>Année</dt><dd>{{ vehicle.year }}</dd></div>
+						<div><dt>Compteur</dt><dd>{{ vehicle.mileage|number_format(0, ',', ' ') }} km</dd></div>
+						<div><dt>Carburant</dt><dd>{{ vehicle.fuelType|capitalize }}</dd></div>
+						{% if type == 'Car' %}
+							<div><dt>Boîte</dt><dd>{{ vehicle.transmission|capitalize }}</dd></div>
+							<div><dt>Places</dt><dd>{{ vehicle.nbSeats }}</dd></div>
+							<div><dt>Portes</dt><dd>{{ vehicle.nbDoors }}</dd></div>
+							<div><dt>Coffre</dt><dd>{{ vehicle.trunkSize }} L</dd></div>
+						{% elseif type == 'Van' %}
+							<div><dt>Volume de chargement</dt><dd>{{ vehicle.cargoVolume }} m³</dd></div>
+						{% elseif type == 'Motorcycle' %}
+							<div><dt>Cylindrée</dt><dd>{{ vehicle.engineCapacity }} cc</dd></div>
+						{% endif %}
 						<div>
-							<div class="text-sm text-gray-600">Kilométrage</div>
-							<div class="font-semibold">{{ vehicle.mileage }} km</div>
+							<dt>Catégories</dt>
+							<dd class="!font-sans !text-[14px]">
+								{% for category in categories %}{{ category.name }}{% if not loop.last %}, {% endif %}{% else %}<span class="text-gray-500">Aucune</span>{% endfor %}
+							</dd>
 						</div>
-					</div>
-					{% if type == 'Car' %}
-						<div class="spec-item">
-							<div class="spec-icon">
-								<i class="fas fa-chair"></i>
-							</div>
-							<div>
-								<div class="text-sm text-gray-600">Nombre de sièges</div>
-								<div class="font-semibold">{{ vehicle.nbSeats }}</div>
-							</div>
-						</div>
-						<div class="spec-item">
-							<div class="spec-icon">
-								<i class="fas fa-door-open"></i>
-							</div>
-							<div>
-								<div class="text-sm text-gray-600">Nombre de portes</div>
-								<div class="font-semibold">{{ vehicle.nbDoors }}</div>
-							</div>
-						</div>
-						<div class="spec-item">
-							<div class="spec-icon">
-								<i class="fas fa-warehouse"></i>
-							</div>
-							<div>
-								<div class="text-sm text-gray-600">Taille du coffre</div>
-								<div class="font-semibold">{{ vehicle.trunkSize }} L</div>
-							</div>
-						</div>
-						<div class="spec-item">
-							<div class="spec-icon">
-								<i class="fas fa-cog"></i>
-							</div>
-							<div>
-								<div class="text-sm text-gray-600">Transmission</div>
-								<div class="font-semibold">{{ vehicle.transmission }}</div>
-							</div>
-						</div>
-					{% elseif type == 'Van' %}
-						<div class="spec-item">
-							<div class="spec-icon">
-								<i class="fas fa-warehouse"></i>
-							</div>
-							<div>
-								<div class="text-sm text-gray-600">Volume de chargement</div>
-								<div class="font-semibold">{{ vehicle.cargoVolume }} m³</div>
-							</div>
-						</div>
-					{% elseif type == 'Motorcycle' %}
-						<div class="spec-item">
-							<div class="spec-icon">
-								<i class="fas fa-bicycle"></i>
-							</div>
-							<div>
-								<div class="text-sm text-gray-600">Cylindrée</div>
-								<div class="font-semibold">{{ vehicle.engineCapacity }} cc</div>
-							</div>
-						</div>
-					{% endif %}
-					<div class="spec-item">
-						<div class="spec-icon">
-							<i class="fas fa-calendar-alt"></i>
-						</div>
-						<div>
-							<div class="text-sm text-gray-600">Année</div>
-							<div class="font-semibold">{{ vehicle.year }}</div>
-						</div>
-					</div>
-					<div class="spec-item">
-						<div class="spec-icon">
-							<i class="fas fa-gas-pump"></i>
-						</div>
-						<div>
-							<div class="text-sm text-gray-600">Type carburant</div>
-							<div class="font-semibold">{{ vehicle.fuelType }}</div>
-						</div>
-					</div>
-					<div class="spec-item">
-						<div class="spec-icon">
-							<i class="fas fa-tags"></i>
-						</div>
-						<div>
-							<div class="text-sm text-gray-600">Catégories</div>
-							<div class="font-semibold">
-								{% for category in categories %}
-									<span class="bg-blue-200 text-blue-700 py-1 px-3 rounded-full text-sm">{{ category.name }}</span>
-								{% else %}
-									Aucune catégorie disponible.
-								{% endfor %}
-							</div>
-						</div>
-					</div>
+						<div><dt>Retrait</dt><dd class="!font-sans !text-[14px]">Paris, France</dd></div>
+					</dl>
 				</div>
-			</div>
+			</aside>
 		</div>
+	</div>
 
-		<div class="reviews-section">
-			<h2 class="text-2xl font-bold mb-6">Avis locataires</h2>
+	<section class="border-t border-gray-900/10">
+		<div class="rcr-wrap py-20 grid lg:grid-cols-12 gap-10">
+			<div class="lg:col-span-4">
+				<p class="rcr-kicker">Retrait du véhicule</p>
+				<h2 class="rcr-title mt-4">Paris, France</h2>
+			</div>
+			<div id="map" class="lg:col-span-8 h-[280px] md:h-[360px] w-full rounded-xl bg-gray-200 border border-gray-900/10"></div>
+		</div>
+	</section>
+
+	<div class="rcr-wrap">
+		<div class="reviews-section" id="reviews">
+			<p class="rcr-kicker">Avis des locataires</p>
+			<h2 class="rcr-title mt-4 mb-10">Ce qu'en disent nos clients</h2>
 			
 			<div class="flex flex-col md:flex-row items-start gap-6 md:gap-12 mb-8">
 				<div class="flex flex-col items-start">
-					<div class="text-4xl font-bold mb-2">{{ averageRating }}/5 </div>
+					<div class="font-mono text-[40px] leading-none text-ink tabular-nums mb-3">{{ averageRating }}<span class="text-[20px] text-gray-500">/5</span></div>
 					<div class="flex items-center gap-1 mb-1">
 						{% for i in 1..5 %}
 							<i class="fas fa-star {% if i <= averageRating %}text-yellow-400{% else %}text-gray-200{% endif %}"></i>
@@ -515,8 +140,8 @@
 				<div class="flex-1">
 					{% for i in 5..1 %}
 						<div class="flex items-center gap-2 mb-2">
-							<div class="w-8 text-sm text-gray-600">{{ i }}</div>
-							<div class="flex-1 h-2 bg-gray-200 rounded-full overflow-hidden">
+							<div class="w-8 font-mono text-[12px] text-gray-500">{{ i }}</div>
+							<div class="flex-1 h-1 bg-gray-200 rounded-full overflow-hidden">
 								{% set count = 0 %}
 								{% for review in reviews %}
 									{% if review.rating == i %}
@@ -524,7 +149,7 @@
 									{% endif %}
 								{% endfor %}
 								{% set percentage = reviews|length > 0 ? (count / reviews|length * 100) : 0 %}
-								<div class="h-full bg-[#8B4513]" style="width: {{ percentage }}%"></div>
+								<div class="h-full bg-cognac" style="width: {{ percentage }}%"></div>
 							</div>
 						</div>
 					{% endfor %}
@@ -532,27 +157,26 @@
 			</div>
 
 			{% if app.user %}
-				<div class="bg-gradient-to-r from-[#8B4513]/5 to-[#8B4513]/10 p-6 rounded-lg mb-8 border border-[#8B4513]/20">
-					<h4 class="text-xl font-semibold mb-4">Donnez votre avis</h4>
-					<form action="{{ path('app_review_add', {'vehicleId': vehicle.id}) }}" method="POST" class="space-y-4 w-full max-w-2xl mx-auto" id="reviewForm">
+				<div class="bg-card p-6 lg:p-8 rounded-xl mb-10 border border-gray-900/10">
+					<h3 class="text-[24px] text-ink mb-4">Donner votre avis</h3>
+					<form action="{{ path('app_review_add', {'vehicleId': vehicle.id}) }}" method="POST" class="space-y-4 w-full max-w-2xl" id="reviewForm">
 						<div class="rating flex space-x-1 mb-4">
 							{% for i in 1..5 %}
 								<input type="radio" name="rating" value="{{ i }}" id="star{{ i }}" class="hidden">
 								<label for="star{{ i }}" class="cursor-pointer">
-									<i class="far fa-star text-2xl text-yellow-400 hover:scale-110 transition-transform"></i>
+									<i class="far fa-star text-[22px] text-yellow-400"></i>
 								</label>
 							{% endfor %}
 						</div>
 						<div>
 							<label class="block text-gray-700 mb-2">Commentaire</label>
 							<textarea name="comment" rows="4" 
-									class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#8B4513] focus:border-[#8B4513] transition-all resize-none"
+									class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-cognac focus:border-cognac transition resize-none"
 									placeholder="Partagez votre expérience..." 
 									required></textarea>
 						</div>
 						<button type="submit" 
-								class="bg-[#8B4513] text-white px-6 py-3 rounded-lg hover:bg-[#6d3610] transition-all duration-300 flex items-center gap-2">
-							<i class="fas fa-paper-plane"></i>
+								class="rcr-btn rcr-btn--primary">
 							Publier mon avis
 						</button>
 					</form>
@@ -614,8 +238,8 @@
 					{% if not review.parent %}
 						<div class="bg-white p-6 rounded-lg shadow-sm border border-gray-100">
 							<div class="flex items-start gap-4">
-								<div class="w-12 h-12 rounded-full bg-[#8B4513]/10 flex items-center justify-center">
-									<span class="text-[#8B4513] font-semibold text-lg">
+								<div class="w-12 h-12 rounded-full bg-cognac/10 flex items-center justify-center">
+									<span class="text-cognac font-semibold text-lg">
 										{{ review.publisher.firstName|first|upper }}
 									</span>
 								</div>
@@ -635,7 +259,7 @@
 										{% if app.user and app.user == review.publisher %}
 											<div class="flex gap-2">
 												<a href="{{ path('app_review_edit', {'id': review.id}) }}" 
-												   class="text-gray-400 hover:text-[#8B4513] transition-colors">
+												   class="text-gray-400 hover:text-cognac transition-colors">
 													<i class="fas fa-edit"></i>
 												</a>
 												<a href="{{ path('app_review_delete', {'id': review.id}) }}" 
@@ -649,7 +273,7 @@
 
 									<div class="mt-4 ml-8 space-y-4">
 										{% for reply in review.replies %}
-											<div class="bg-gray-50 p-4 rounded-lg border-l-4 border-[#8B4513]">
+											<div class="bg-gray-50 p-4 rounded-lg border-l-4 border-cognac">
 												<div class="flex justify-between items-start mb-2">
 													<p class="text-gray-600">
 														Réponse de {{ reply.publisher.firstName }} {{ reply.publisher.lastName }}
@@ -658,7 +282,7 @@
 													{% if app.user and app.user == reply.publisher %}
 														<div class="flex gap-2">
 															<a href="{{ path('app_review_edit_reply', {'id': reply.id}) }}" 
-															   class="text-gray-400 hover:text-[#8B4513] transition-colors">
+															   class="text-gray-400 hover:text-cognac transition-colors">
 																<i class="fas fa-edit"></i>
 															</a>
 															<a href="{{ path('app_review_delete', {'id': reply.id}) }}" 
@@ -676,7 +300,7 @@
 
 									{% if app.user %}
 										<button onclick="window.toggleReplyForm('reply-form-{{ review.id }}')" 
-											class="mt-4 text-[#8B4513] hover:text-[#6d3610] text-sm font-medium flex items-center gap-1">
+											class="mt-4 text-cognac hover:text-cognac-700 text-sm font-medium flex items-center gap-1">
 											<i class="fas fa-reply"></i>
 											Répondre
 										</button>
@@ -686,11 +310,11 @@
 											class="mt-4 ml-8 hidden">
 											<textarea name="comment" 
 												rows="3" 
-												class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#8B4513] focus:border-[#8B4513] transition-all resize-none" 
+												class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-cognac focus:border-cognac transition resize-none" 
 												required 
 												placeholder="Votre réponse..."></textarea>
 											<button type="submit" 
-												class="mt-2 bg-[#8B4513] text-white px-4 py-2 rounded-lg hover:bg-[#6d3610] transition-all duration-300">
+												class="mt-2 bg-cognac text-white px-4 py-2 rounded-lg hover:bg-cognac-700 transition duration-200">
 												Publier la réponse
 											</button>
 										</form>
@@ -700,7 +324,7 @@
 						</div>
 					{% endif %}
 				{% else %}
-					<p class="text-gray-600 text-center italic">Aucun avis pour le moment.</p>
+					<p class="text-gray-500">Aucun avis pour le moment.</p>
 				{% endfor %}
 			</div>
 
@@ -708,12 +332,12 @@
 				<div class="text-center mt-8">
 					<button onclick="loadMoreReviews()" 
 							id="load-more-button"
-							class="bg-white border-2 border-[#8B4513] text-[#8B4513] px-6 py-2 rounded-lg hover:bg-[#8B4513] hover:text-white transition-all duration-300">
+							class="rcr-btn rcr-btn--ghost">
 						Voir plus d'avis
 					</button>
 					<button onclick="showLessReviews()"
 							id="show-less-button"
-							class="hidden bg-white border-2 border-[#8B4513] text-[#8B4513] px-6 py-2 rounded-lg hover:bg-[#8B4513] hover:text-white transition-all duration-300">
+							class="hidden rcr-btn rcr-btn--ghost">
 						Voir moins d'avis
 					</button>
 				</div>
@@ -721,20 +345,22 @@
 		</div>
 
 		<div class="similar-vehicles">
-			<h2 class="text-2xl font-semibold mb-6">Véhicules similaires</h2>
+			<p class="rcr-kicker">Dans la même veine</p>
+			<h2 class="rcr-title mt-4">Véhicules similaires</h2>
 			<div class="similar-vehicles-grid">
 				{% for similar in similar_vehicles %}
 					<a href="{{ path('app_vehicle_show_details', {'vehicleId': similar.id}) }}" class="similar-vehicle-card">
 						<img src="{{ similar.defaultImage }}" 
 							 alt="{{ similar.brand }} {{ similar.model }}"
 							 class="similar-vehicle-image">
-						<div class="p-4">
-							<h3 class="font-semibold text-lg mb-2">{{ similar.brand }} {{ similar.model }}</h3>
+						<div class="p-5">
+							<h3 class="text-[22px] leading-tight text-ink truncate">{{ similar.brand }}</h3>
+							<p class="text-[14px] text-gray-600 truncate mb-4">{{ similar.model }}</p>
 							<div class="flex justify-between items-center">
-								<span class="text-[#8B4513] font-bold">{{ similar.price }}€/jour</span>
+								<span class="rcr-price text-[17px]">{{ similar.price|number_format(0, ',', ' ') }}&nbsp;€<small>/ jour</small></span>
 								<div class="flex items-center">
-									<i class="fas fa-star text-yellow-400 mr-1"></i>
-									<span>{{ similar.averageRating|number_format(1) }}</span>
+									<i class="fas fa-star text-[10px] text-yellow-400 mr-1.5"></i>
+									<span class="font-mono text-[12px] text-ink">{{ similar.averageRating|number_format(1, ',') }}</span>
 								</div>
 							</div>
 						</div>
@@ -837,8 +463,8 @@
 			
 			div.innerHTML = `
 				<div class="flex items-start gap-4">
-					<div class="w-12 h-12 rounded-full bg-[#8B4513]/10 flex items-center justify-center">
-						<span class="text-[#8B4513] font-semibold text-lg">
+					<div class="w-12 h-12 rounded-full bg-cognac/10 flex items-center justify-center">
+						<span class="text-cognac font-semibold text-lg">
 							${review.publisher.firstName.charAt(0).toUpperCase()}
 						</span>
 					</div>
@@ -856,7 +482,7 @@
 							${review.publisher.id === userId ? `
 								<div class="flex gap-2">
 									<a href="/review/edit/${review.id}" 
-									   class="text-gray-400 hover:text-[#8B4513] transition-colors">
+									   class="text-gray-400 hover:text-cognac transition-colors">
 										<i class="fas fa-edit"></i>
 									</a>
 									<a href="/review/delete/${review.id}" 
@@ -872,7 +498,7 @@
 						
 						<div class="mt-4 ml-8 space-y-4">
 							${review.replies ? review.replies.map(reply => `
-								<div class="bg-gray-50 p-4 rounded-lg border-l-4 border-[#8B4513]">
+								<div class="bg-gray-50 p-4 rounded-lg border-l-4 border-cognac">
 									<div class="flex justify-between items-start mb-2">
 										<p class="text-gray-600">
 											Réponse de ${reply.publisher.firstName} ${reply.publisher.lastName}
@@ -881,7 +507,7 @@
 										${reply.publisher.id === userId ? `
 											<div class="flex gap-2">
 												<a href="/review/edit-reply/${reply.id}" 
-												   class="text-gray-400 hover:text-[#8B4513] transition-colors">
+												   class="text-gray-400 hover:text-cognac transition-colors">
 													<i class="fas fa-edit"></i>
 												</a>
 												<a href="/review/delete/${reply.id}" 
@@ -900,7 +526,7 @@
 						
 						${userId ? `
 							<button onclick="window.toggleReplyForm('reply-form-${review.id}')" 
-								class="mt-4 text-[#8B4513] hover:text-[#6d3610] text-sm font-medium flex items-center gap-1">
+								class="mt-4 text-cognac hover:text-cognac-700 text-sm font-medium flex items-center gap-1">
 								<i class="fas fa-reply"></i>
 								Répondre
 							</button>
@@ -910,11 +536,11 @@
 								class="mt-4 ml-8 hidden">
 								<textarea name="comment" 
 									rows="3" 
-									class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#8B4513] focus:border-[#8B4513] transition-all resize-none" 
+									class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-cognac focus:border-cognac transition resize-none" 
 									required 
 									placeholder="Votre réponse..."></textarea>
 								<button type="submit" 
-									class="mt-2 bg-[#8B4513] text-white px-4 py-2 rounded-lg hover:bg-[#6d3610] transition-all duration-300">
+									class="mt-2 bg-cognac text-white px-4 py-2 rounded-lg hover:bg-cognac-700 transition duration-200">
 									Publier la réponse
 								</button>
 							</form>

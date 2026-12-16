@@ -1,211 +1,117 @@
-<header class="fixed top-0 z-50 w-full bg-white/90 backdrop-blur-sm border-b border-gray-200 shadow-sm font-playfair h-20">
-    <div class="container mx-auto px-4">
-        <div class="flex justify-between items-center py-2 md:py-3">
-            <a href="{{ path('app') }}" class="flex items-center space-x-3">
-                <img src="{{ asset('template-html/assets/images/logosvg.svg') }}" alt="Logo"
-                     class="h-14 md:h-12 w-auto">
-                <div class="flex flex-col">
-                    <span class="text-2xl font-bold text-[#8B4513]">Retro Car Rent</span>
-                    <span class="text-sm text-gray-600 italic hidden md:block">Location de véhicules de collection</span>
-                </div>
-            </a>
+{% set _route = app.request.attributes.get('_route') %}
+{% set _nav = [
+    {route: 'app', label: 'Accueil'},
+    {route: 'app_collections', label: 'La collection'},
+    {route: 'app_about', label: 'La maison'},
+    {route: 'app_contact', label: 'Contact'},
+] %}
+<header id="site-header" class="fixed top-0 z-50 w-full h-16 border-b border-gray-900/10 bg-paper/95 transition-colors duration-200">
+    <div class="rcr-wrap h-full flex items-center justify-between gap-8">
+        <a href="{{ path('app') }}" class="flex items-center gap-3 shrink-0" aria-label="Retro Car Rent, accueil">
+            <img src="{{ asset('template-html/assets/images/logosvg.svg') }}" alt="" class="h-9 w-auto">
+            <span class="font-display text-[20px] leading-none text-ink tracking-[-0.01em]">Retro Car Rent</span>
+        </a>
 
-            <nav class="hidden lg:flex items-center space-x-8">
-                <a href="{{ path('app') }}"
-                   class="text-gray-700 hover:text-[#8B4513] transition-colors duration-200 font-medium">
-                    Accueil
+        <nav class="hidden lg:flex items-center gap-8" aria-label="Navigation principale">
+            {% for item in _nav %}
+                <a href="{{ path(item.route) }}"
+                   class="text-[14px] transition-colors {{ _route == item.route ? 'text-ink' : 'text-gray-600 hover:text-ink' }}"
+                   {% if _route == item.route %}aria-current="page"{% endif %}>
+                    {{ item.label }}
                 </a>
-                <a href="{{ path('app_collections') }}"
-                   class="text-gray-700 hover:text-[#8B4513] transition-colors duration-200 font-medium">
-                    Nos Véhicules
-                </a>
-                <a href="{{ path('app_contact') }}"
-                   class="text-gray-700 hover:text-[#8B4513] transition-colors duration-200 font-medium">
-                    Contact
-                </a>
+            {% endfor %}
+        </nav>
 
-                {% if app.user %}
-                    <div class="relative group">
-                        <a class="flex items-center space-x-1 text-gray-700 group-hover:text-[#8B4513] transition-colors duration-200 font-medium">
-                            <span>Mon Compte</span>
-                            <i class="fas fa-chevron-down text-xs"></i>
-                        </a>
-                        <div class="absolute right-0 pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300">
-                            <div class="w-48 bg-white rounded-lg shadow-lg py-2 border border-gray-100">
-                                {% if is_granted('ROLE_ADMIN') %}
-                                    <a href="{{ path('admin_dashboard') }}"
-                                       class="block px-4 py-2 text-gray-700 hover:bg-gray-50">
-                                        <i class="fas fa-tachometer-alt w-5"></i>
-                                        Dashboard Admin
-                                    </a>
-                                {% else %}
-                                    <a href="{{ path('app_favorite_show') }}"
-                                       class="block px-4 py-2 text-gray-700 hover:bg-gray-50">
-                                        <i class="fas fa-heart w-5"></i>
-                                        Mes favoris
-                                    </a>
-
-                                    
-                                    <a href="{{ path('app_all_reservation') }}" class="block px-4 py-2 text-gray-700 hover:bg-gray-50">
-                                        <i class="fas fa-calendar-alt w-5"></i>
-                                        Mes réservations
-                                    </a>
-                                    
-                                    <a href="{{ path('app_invoice') }}" class="block px-4 py-2 text-gray-700 hover:bg-gray-50">
-
-                                        <i class="fas fa-file-invoice w-5"></i>
-                                        Mes factures
-                                    </a>
+        <div class="hidden lg:flex items-center gap-4">
+            {% if app.user %}
+                <div class="relative group">
+                    <button type="button" class="flex items-center gap-2 h-9 px-3 rounded-lg text-[14px] text-ink hover:bg-gray-100 transition-colors" aria-haspopup="true">
+                        Mon compte
+                        {% if unread_notifications_count > 0 %}
+                            <span class="font-mono text-[11px] leading-none text-white bg-cognac rounded px-1.5 py-1 tabular-nums notification-badge">{{ unread_notifications_count }}</span>
+                        {% endif %}
+                        <i class="fas fa-chevron-down text-[10px] text-gray-500"></i>
+                    </button>
+                    <div class="absolute right-0 top-full pt-2 opacity-0 invisible translate-y-1 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 transition duration-200">
+                        <div class="w-60 bg-card rounded-xl border border-gray-900/10 shadow-lg p-1.5 text-[14px]">
+                            {% if is_granted('ROLE_ADMIN') %}
+                                <a href="{{ path('admin_dashboard') }}" class="flex items-center gap-3 h-9 px-3 rounded-lg text-gray-700 hover:bg-gray-100 hover:text-ink">
+                                    <i class="fas fa-gauge w-4 text-center text-gray-500"></i>Administration
+                                </a>
+                            {% else %}
+                                <a href="{{ path('app_all_reservation') }}" class="flex items-center gap-3 h-9 px-3 rounded-lg text-gray-700 hover:bg-gray-100 hover:text-ink">
+                                    <i class="far fa-calendar w-4 text-center text-gray-500"></i>Mes réservations
+                                </a>
+                                <a href="{{ path('app_favorite_show') }}" class="flex items-center gap-3 h-9 px-3 rounded-lg text-gray-700 hover:bg-gray-100 hover:text-ink">
+                                    <i class="far fa-heart w-4 text-center text-gray-500"></i>Mes favoris
+                                </a>
+                                <a href="{{ path('app_invoice') }}" class="flex items-center gap-3 h-9 px-3 rounded-lg text-gray-700 hover:bg-gray-100 hover:text-ink">
+                                    <i class="far fa-file-lines w-4 text-center text-gray-500"></i>Mes factures
+                                </a>
+                            {% endif %}
+                            <a href="{{ path('app_notifications') }}" class="flex items-center gap-3 h-9 px-3 rounded-lg text-gray-700 hover:bg-gray-100 hover:text-ink">
+                                <i class="far fa-bell w-4 text-center text-gray-500"></i>
+                                <span class="flex-1">Notifications</span>
+                                {% if unread_notifications_count > 0 %}
+                                    <span class="font-mono text-[12px] text-cognac tabular-nums">{{ unread_notifications_count }}</span>
                                 {% endif %}
-
-                                <a href="{{ path('app_notifications') }}"
-                                   class="block px-4 py-2 text-gray-700 hover:bg-gray-50">
-                                    <i class="fas fa-bell w-5"></i>
-                                    Mes notifications
-                                    {% if unread_notifications_count > 0 %}
-                                        <span class="ml-2 bg-red-500 text-white text-xs px-2 py-1 rounded-full notification-badge">
-                                            {{ unread_notifications_count }}
-                                        </span>
-                                    {% endif %}
-                                </a>
-
-                                <a href="{{ path('app_profile') }}"
-                                   class="block px-4 py-2 text-gray-700 hover:bg-gray-50">
-                                    <i class="fas fa-user w-5"></i>
-                                    Mon profil
-                                </a>
-
-                                <div class="border-t border-gray-100 my-1"></div>
-
-                                <a href="{{ path('app_logout') }}" class="block px-4 py-2 text-red-600 hover:bg-red-50">
-                                    <i class="fas fa-sign-out-alt w-5"></i>
-                                    Déconnexion
-                                </a>
-                            </div>
+                            </a>
+                            <a href="{{ path('app_profile') }}" class="flex items-center gap-3 h-9 px-3 rounded-lg text-gray-700 hover:bg-gray-100 hover:text-ink">
+                                <i class="far fa-user w-4 text-center text-gray-500"></i>Profil
+                            </a>
+                            <div class="h-px bg-gray-900/10 my-1.5 mx-2"></div>
+                            <a href="{{ path('app_logout') }}" class="flex items-center gap-3 h-9 px-3 rounded-lg text-gray-700 hover:bg-gray-100 hover:text-ink">
+                                <i class="fas fa-arrow-right-from-bracket w-4 text-center text-gray-500"></i>Déconnexion
+                            </a>
                         </div>
                     </div>
-                {% else %}
-                    <div class="flex items-center space-x-4">
-                        <a href="{{ path('app_register') }}"
-                           class="px-4 py-2 text-[#8B4513] hover:bg-[#8B4513]/10 rounded-lg transition-colors duration-200">
-                            Inscription
-                        </a>
-                        <a href="{{ path('app_login') }}"
-                           class="px-4 py-2 bg-[#8B4513] text-white rounded-lg hover:bg-[#8B4513]/90 transition-colors duration-200">
-                            Connexion
-                        </a>
-                    </div>
-                {% endif %}
-            </nav>
-
-            <button id="hamburger" class="lg:hidden text-gray-700 hover:text-[#8B4513] transition-colors duration-200">
-                <i class="fas fa-bars text-2xl"></i>
-            </button>
+                </div>
+            {% else %}
+                <a href="{{ path('app_login') }}" class="text-[14px] text-gray-600 hover:text-ink transition-colors">Connexion</a>
+                <a href="{{ path('app_register') }}" class="rcr-btn rcr-btn--ink rcr-btn--sm">Créer un compte</a>
+            {% endif %}
         </div>
+
+        <button id="hamburger" type="button" class="lg:hidden h-10 w-10 -mr-2 flex items-center justify-center rounded-lg text-ink hover:bg-gray-100" aria-label="Ouvrir le menu" aria-controls="mobile-menu" aria-expanded="false">
+            <i class="fas fa-bars text-[18px]"></i>
+        </button>
     </div>
 
-    <nav id="mobile-menu" class="fixed inset-0 bg-white z-50 lg:hidden hidden">
-        <div class="container mx-auto px-6 py-8 bg-white">
-            <div class="flex justify-end mb-8">
-                <button id="close-menu"
-                        class="text-gray-700 hover:text-[#8B4513] transition-all duration-200 rounded-full p-2 hover:bg-gray-100">
-                    <i class="fas fa-times text-2xl"></i>
+    <nav id="mobile-menu" class="fixed inset-0 bg-paper z-50 lg:hidden hidden overflow-y-auto" aria-label="Menu mobile">
+        <div class="rcr-wrap">
+            <div class="h-16 flex items-center justify-between">
+                <span class="font-display text-[20px] text-ink">Retro Car Rent</span>
+                <button id="close-menu" type="button" class="h-10 w-10 -mr-2 flex items-center justify-center rounded-lg text-ink hover:bg-gray-100" aria-label="Fermer le menu">
+                    <i class="fas fa-xmark text-[20px]"></i>
                 </button>
             </div>
 
-            <div class="flex items-center justify-center mb-8">
-                <img src="{{ asset('template-html/assets/images/logosvg.svg') }}" alt="Logo" class="h-12 w-auto">
-            </div>
-
-            <div class="flex flex-col space-y-5 bg-white rounded-xl p-4">
-                <div class="space-y-3">
-                    <a href="{{ path('app') }}"
-                       class="block px-4 py-2.5 text-gray-800 hover:text-[#8B4513] transition-all duration-200 rounded-xl hover:bg-gray-100">
-                        <i class="fas fa-home w-6"></i>
-                        Accueil
-                    </a>
-                    <a href="{{ path('app_collections') }}"
-                       class="block px-4 py-2.5 text-gray-800 hover:text-[#8B4513] transition-all duration-200 rounded-xl hover:bg-gray-100">
-                        <i class="fas fa-car w-6"></i>
-                        Nos Véhicules
-                    </a>
-                    <a href="{{ path('app_contact') }}"
-                       class="block px-4 py-2.5 text-gray-800 hover:text-[#8B4513] transition-all duration-200 rounded-xl hover:bg-gray-100">
-                        <i class="fas fa-envelope w-6"></i>
-                        Contact
-                    </a>
-                </div>
+            <div class="pt-8 pb-12 flex flex-col">
+                {% for item in _nav %}
+                    <a href="{{ path(item.route) }}" class="font-display text-[32px] leading-[1.1] py-3 border-b border-gray-900/10 {{ _route == item.route ? 'text-cognac' : 'text-ink' }}">{{ item.label }}</a>
+                {% endfor %}
 
                 {% if app.user %}
-                    <div class="border-t border-gray-200 my-2"></div>
-                    <div class="space-y-3 bg-white">
+                    <p class="rcr-kicker mt-10 mb-2">Mon compte</p>
+                    <div class="flex flex-col text-[16px]">
                         {% if is_granted('ROLE_ADMIN') %}
-                            <a href="{{ path('admin_dashboard') }}"
-                               class="block px-4 py-2.5 text-gray-800 hover:text-[#8B4513] transition-all duration-200 rounded-xl hover:bg-gray-100">
-                                <i class="fas fa-tachometer-alt w-6"></i>
-                                Dashboard Admin
-                            </a>
+                            <a href="{{ path('admin_dashboard') }}" class="py-3 text-gray-700">Administration</a>
                         {% else %}
-                            <a href="{{ path('app_favorite_show') }}"
-                               class="block px-4 py-2.5 text-gray-800 hover:text-[#8B4513] transition-all duration-200 rounded-xl hover:bg-gray-100">
-                                <i class="fas fa-heart w-6"></i>
-                                Mes favoris
-                            </a>
-
-                            <a href="{{ path('app_all_reservation') }}" 
-
-                               class="block px-4 py-2.5 text-gray-800 hover:text-[#8B4513] transition-all duration-200 rounded-xl hover:bg-gray-100">
-                                <i class="fas fa-calendar w-6"></i>
-                                Mes réservations
-                            </a>
-
-                            <a href="{{ path('app_invoice') }}" 
-
-                               class="block px-4 py-2.5 text-gray-800 hover:text-[#8B4513] transition-all duration-200 rounded-xl hover:bg-gray-100">
-                                <i class="fas fa-file-invoice w-6"></i>
-                                Mes factures
-                            </a>
+                            <a href="{{ path('app_all_reservation') }}" class="py-3 text-gray-700">Mes réservations</a>
+                            <a href="{{ path('app_favorite_show') }}" class="py-3 text-gray-700">Mes favoris</a>
+                            <a href="{{ path('app_invoice') }}" class="py-3 text-gray-700">Mes factures</a>
                         {% endif %}
-
-                        <a href="{{ path('app_notifications') }}"
-                           class="block px-4 py-2.5 text-gray-800 hover:text-[#8B4513] transition-all duration-200 rounded-xl hover:bg-gray-100">
-                            <div class="flex items-center justify-between">
-                                <div>
-                                    <i class="fas fa-bell w-6"></i>
-                                    Mes notifications
-                                </div>
-                                {% if unread_notifications_count > 0 %}
-                                    <span class="bg-red-500 text-white text-xs px-2 py-1 rounded-full">
-                                        {{ unread_notifications_count }}
-                                    </span>
-                                {% endif %}
-                            </div>
+                        <a href="{{ path('app_notifications') }}" class="py-3 text-gray-700 flex justify-between">
+                            Notifications
+                            {% if unread_notifications_count > 0 %}<span class="font-mono text-[13px] text-cognac">{{ unread_notifications_count }}</span>{% endif %}
                         </a>
-
-                        <a href="{{ path('app_profile') }}"
-                           class="block px-4 py-2.5 text-gray-800 hover:text-[#8B4513] transition-all duration-200 rounded-xl hover:bg-gray-100">
-                            <i class="fas fa-user w-6"></i>
-                            Mon profil
-                        </a>
-
-                        <div class="border-t border-gray-200 my-2"></div>
-
-                        <a href="{{ path('app_logout') }}"
-                           class="block px-4 py-2.5 text-red-600 hover:text-red-700 transition-all duration-200 rounded-xl hover:bg-red-50">
-                            <i class="fas fa-sign-out-alt w-6"></i>
-                            Déconnexion
-                        </a>
+                        <a href="{{ path('app_profile') }}" class="py-3 text-gray-700">Profil</a>
+                        <a href="{{ path('app_logout') }}" class="py-3 text-gray-500">Déconnexion</a>
                     </div>
                 {% else %}
-                    <div class="space-y-3 mt-4 bg-white">
-                        <a href="{{ path('app_register') }}"
-                           class="block w-full py-3 text-center text-[#8B4513] bg-white border-2 border-[#8B4513] rounded-xl hover:bg-[#8B4513]/5 transition-all duration-200">
-                            Inscription
-                        </a>
-                        <a href="{{ path('app_login') }}"
-                           class="block w-full py-3 text-center bg-[#8B4513] text-white rounded-xl hover:bg-[#8B4513]/90 transition-all duration-200">
-                            Connexion
-                        </a>
+                    <div class="grid gap-3 mt-10">
+                        <a href="{{ path('app_register') }}" class="rcr-btn rcr-btn--ink rcr-btn--block">Créer un compte</a>
+                        <a href="{{ path('app_login') }}" class="rcr-btn rcr-btn--ghost rcr-btn--block">Connexion</a>
                     </div>
                 {% endif %}
             </div>
@@ -221,11 +127,13 @@
 
         hamburger.addEventListener('click', function () {
             mobileMenu.classList.remove('hidden');
+            hamburger.setAttribute('aria-expanded', 'true');
             document.body.style.overflow = 'hidden';
         });
 
         closeMenu.addEventListener('click', function () {
             mobileMenu.classList.add('hidden');
+            hamburger.setAttribute('aria-expanded', 'false');
             document.body.style.overflow = 'auto';
         });
     });

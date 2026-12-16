@@ -1,0 +1,41 @@
+{# Thème partagé front + admin : Tailwind CDN configuré + polices. Valeurs alignées sur rcr.css #}
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        // Palette du design system (voir rcr.css). « gray » devient la rampe chaude papier/encre,
+        // l'ancien accent #8B4513 devient « cognac » ; indigo/amber/blue s'y replient pour garder un seul accent.
+        const cognac = {50: '#f6ece2', 100: '#ecd8c4', 200: '#dcb895', 300: '#c79567', 400: '#ad6f3c', 500: '#9a5622', 600: '#8B4513', 700: '#74390f', 800: '#5c2d0c', 900: '#43210a', DEFAULT: '#8B4513'};
+        tailwind.config = {
+            theme: {
+                container: {center: true, padding: {DEFAULT: '1.5rem', lg: '2rem'}},
+                extend: {
+                    colors: {
+                        gray: {50: '#faf8f3', 100: '#f3efe7', 200: '#e7e1d5', 300: '#d6cebf', 400: '#a89f91', 500: '#7b7266', 600: '#5e554a', 700: '#463f36', 800: '#2e2924', 900: '#1f1b16', 950: '#161513'},
+                        cognac, indigo: cognac, amber: cognac, blue: cognac,
+                        yellow: {300: '#cdb27a', 400: '#b08a3e', 500: '#b08a3e', 600: '#8f6f2f'},
+                        primary: '#e6dcc3',
+                        paper: '#f7f4ee', card: '#fdfbf7', ink: '#1f1b16', night: '#161513',
+                    },
+                    fontFamily: {
+                        sans: ['Instrument Sans', 'system-ui', 'sans-serif'],
+                        playfair: ['Instrument Sans', 'system-ui', 'sans-serif'],
+                        display: ['Newsreader', 'Georgia', 'serif'],
+                        mono: ['IBM Plex Mono', 'ui-monospace', 'monospace'],
+                    },
+                    fontWeight: {bold: '600', extrabold: '600', black: '600'},
+                    boxShadow: {
+                        sm: '0 1px 2px rgba(31,27,22,.05)',
+                        DEFAULT: '0 1px 2px rgba(31,27,22,.05)',
+                        md: '0 4px 12px rgba(31,27,22,.05)',
+                        lg: '0 8px 24px rgba(31,27,22,.06)',
+                        xl: '0 8px 24px rgba(31,27,22,.06)',
+                        '2xl': '0 16px 40px rgba(31,27,22,.10)',
+                    },
+                    transitionTimingFunction: {DEFAULT: 'cubic-bezier(.22,1,.36,1)'},
+                    transitionDuration: {DEFAULT: '150ms'},
+                },
+            },
+        };
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..600&family=Newsreader:opsz,wght@6..72,400..500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">

@@ -1,59 +1,28 @@
 {% extends 'base.html.twig' %}
-{% block title %}Mes Favoris{% endblock %}
-
+{% block title %}Mes favoris{% endblock %}
 {% block content %}
-<div class="bg-gray-100 min-h-screen pt-20">
-    <div class="bg-primary py-16">
-        <div class="container mx-auto px-4">
-            <div class="text-center">
-                <h1 class="text-4xl font-bold text-gray-800 font-playfair">
-                    <i class="fas fa-heart text-gray-900 mr-2"></i>Mes Favoris
-                </h1>
-                <p class="text-gray-500 text-lg font-playfair">
-                    Retrouvez tous vos véhicules favoris et ne manquez jamais une occasion de les conduire.
-                </p>
-            </div>
-        </div>
-    </div>
+    {% include 'parts/_account_head.html.twig' with {title: 'Mes favoris', lede: 'Les véhicules que vous avez mis de côté.'} %}
 
-    <div class="container mx-auto px-4 -mt-8">
+    <div class="rcr-wrap py-12">
         {% if favorites is empty %}
-            <div class="bg-white rounded-xl shadow-xl p-12 text-center max-w-2xl mx-auto">
-                <div class="mb-6">
-                    <i class="far fa-heart text-7xl text-[#8B4513]"></i>
-                </div>
-                <h2 class="text-3xl font-playfair font-bold text-[#8B4513] mb-4">
-                    Votre liste de favoris est vide
-                </h2>
-                <p class="text-gray-600 text-lg mb-8 max-w-md mx-auto">
-                    Explorez notre collection et ajoutez vos véhicules préférés pour les retrouver facilement.
-                </p>
-                <a href="{{ path('app_collections') }}" 
-                   class="inline-flex items-center bg-[#8B4513] text-[#F5F5F0] px-8 py-4 rounded-lg hover:bg-[#734010] transition-all duration-300 font-playfair text-lg group">
-                    <span class="mr-3">Explorer la collection</span>
-                    <i class="fas fa-arrow-right transition-transform duration-300 group-hover:translate-x-2"></i>
-                </a>
+            <div class="py-20 text-center">
+                <p class="font-display text-[28px] text-ink">Votre liste de favoris est vide</p>
+                <p class="mt-2 text-[15px] text-gray-600">Ajoutez des véhicules depuis la collection pour les retrouver ici.</p>
+                <a href="{{ path('app_collections') }}" class="rcr-btn rcr-btn--ink mt-8">Explorer la collection</a>
             </div>
         {% else %}
-            <div class="bg-white rounded-xl shadow-xl p-6 mb-8 mt-6">
-                <div class="flex flex-wrap items-center justify-between gap-4">
-                    <div class="flex items-center space-x-4">
-                        {% set totalVehicles = 0 %}
-                        {% for favorite in favorites %}
-                            {% set totalVehicles = totalVehicles + favorite.vehicles|length %}
-                        {% endfor %}
-                        {{ totalVehicles }} véhicule(s) en favoris
-                    </div>
-                    <div class="flex items-center space-x-4">
-                    <button id="tri-prix-desc" class="text-[#8B4513] hover:text-[#734010] transition-colors duration-300">
-                        <i class="fas fa-sort-amount-down mr-2"></i>
-                        Prix décroissant
-                    </button>
-                    </div>
-                </div>
+            {% set totalVehicles = 0 %}
+            {% for favorite in favorites %}
+                {% set totalVehicles = totalVehicles + favorite.vehicles|length %}
+            {% endfor %}
+            <div class="flex items-center justify-between gap-4 mb-8">
+                <p class="text-[15px] text-gray-600"><span class="font-mono text-ink">{{ totalVehicles }}</span> véhicule(s)</p>
+                <button id="tri-prix-desc" type="button" class="rcr-btn rcr-btn--ghost rcr-btn--sm">
+                    <i class="fas fa-sort-amount-down mr-2"></i>
+                    Prix décroissant
+                </button>
             </div>
-
-            <div  id="vehicles-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 pb-16">
+            <div id="vehicles-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 {% for favorite in favorites %}
                     {% for vehicle in favorite.vehicles %}
                         {% include 'parts/card/favorite/_vehicle_card_favorite.html.twig' with {'vehicle': vehicle} %}
@@ -62,42 +31,5 @@
             </div>
         {% endif %}
     </div>
-</div>
-
-    <button id="scrollToTopBtn" class="fixed bottom-6 right-6 bg-primary text-white rounded-full p-4 shadow-lg border-2 border-gray-900 hover:bg-primary/10 transition-all duration-300 ease-in-out" style="display: none;">
-        <i class="fas fa-arrow-up text-xl text-gray-900"></i>
-    </button>
-
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            const scrollToTopBtn = document.getElementById('scrollToTopBtn');
-            const footer = document.querySelector('footer'); 
-            const footerHeight = footer ? footer.offsetHeight : 0; 
-
-            scrollToTopBtn.style.display = "none";
-
-            window.onscroll = function() {
-                if (document.body.scrollTop > 150 || document.documentElement.scrollTop > 150) {
-                    scrollToTopBtn.style.display = "block";
-                } else {
-                    scrollToTopBtn.style.display = "none";
-                }
-            };
-
-            window.addEventListener('resize', function() {
-                const footerHeight = footer ? footer.offsetHeight : 0;
-                scrollToTopBtn.style.bottom = `${footerHeight + 20}px`; 
-            });
-
-            scrollToTopBtn.onclick = function() {
-                window.scrollTo({
-                    top: 0,
-                    behavior: 'smooth'
-                });
-            };
-        });
-    </script>
-		<script src="{{ asset('js/sortFavorite.js') }}"></script>
-
+    <script src="{{ asset('js/sortFavorite.js') }}"></script>
 {% endblock %}
-
