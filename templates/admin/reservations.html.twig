@@ -1,158 +1,88 @@
 {% extends 'admin/base.html.twig' %}
 
-{% block title %}Gestion des réservations{% endblock %}
+{% block title %}Réservations{% endblock %}
 
 {% block admin_content %}
-    {% include "admin/_sidebar.html.twig" %}
+{% set count = {
+    confirmed: reservations|filter(r => r.status.value == 'confirmed')|length,
+    pending: reservations|filter(r => r.status.value == 'pending')|length,
+    cancelled: reservations|filter(r => r.status.value == 'cancelled')|length,
+} %}
+<div class="adm-page">
+    <header class="adm-head">
+        <div>
+            <h1>Réservations</h1>
+            <p>{{ reservations|length }} réservations · {{ count.pending }} en attente de traitement</p>
+        </div>
+    </header>
 
-    <main class=" sm:ml-10 ">
-        <div class="p-6 bg-gray-100 min-h-screen">
-            <div class="mb-8">
-                <h1 class="text-4xl font-bold text-gray-800 mb-2">Réservations</h1>
-                <p class="text-gray-600">Gérez toutes vos réservations en un seul endroit</p>
+    <section class="adm-panel" data-list>
+        <div class="adm-toolbar">
+            <div class="adm-tabs" role="group" aria-label="Filtrer par statut">
+                <button type="button" class="adm-tab" data-list-filter="" aria-selected="true">Toutes <small>{{ reservations|length }}</small></button>
+                <button type="button" class="adm-tab" data-list-filter="confirmed" aria-selected="false">Confirmées <small>{{ count.confirmed }}</small></button>
+                <button type="button" class="adm-tab" data-list-filter="pending" aria-selected="false">En attente <small>{{ count.pending }}</small></button>
+                <button type="button" class="adm-tab" data-list-filter="cancelled" aria-selected="false">Annulées <small>{{ count.cancelled }}</small></button>
             </div>
+            <label class="adm-search">
+                <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
+                <input type="search" placeholder="Client, véhicule, n°" aria-label="Rechercher une réservation" data-list-search>
+            </label>
+        </div>
 
-            
-
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">
-                <div class="bg-white rounded-xl shadow-sm p-6">
-                    <div class="flex items-center">
-                        <div class="p-3 rounded-full bg-blue-100 text-blue-600">
-                            <i class="fas fa-calendar-check text-xl"></i>
-                        </div>
-                        <div class="ml-4">
-                            <h3 class="text-sm font-medium text-gray-500">Total réservations</h3>
-                            <p class="text-2xl font-semibold text-gray-900">{{ reservations|length }}</p>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="bg-white rounded-xl shadow-sm p-6">
-                    <div class="flex items-center">
-                        <div class="p-3 rounded-full bg-green-100 text-green-600">
-                            <i class="fas fa-check-circle text-xl"></i>
-                        </div>
-                        <div class="ml-4">
-                            <h3 class="text-sm font-medium text-gray-500">Confirmées</h3>
-                            <p class="text-2xl font-semibold text-gray-900">
-                                {{ reservations|filter(r => r.status.value == 'confirmed')|length }}
-                            </p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="bg-white rounded-xl shadow-sm p-6">
-                    <div class="flex items-center">
-                        <div class="p-3 rounded-full bg-yellow-100 text-yellow-600">
-                            <i class="fas fa-clock text-xl"></i>
-                        </div>
-                        <div class="ml-4">
-                            <h3 class="text-sm font-medium text-gray-500">En attente</h3>
-                            <p class="text-2xl font-semibold text-gray-900">
-                                {{ reservations|filter(r => r.status.value == 'pending')|length }}
-                            </p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="bg-white rounded-xl shadow-sm p-6">
-                    <div class="flex items-center">
-                        <div class="p-3 rounded-full bg-red-100 text-red-600">
-                            <i class="fas fa-times-circle text-xl"></i>
-                        </div>
-                        <div class="ml-4">
-                            <h3 class="text-sm font-medium text-gray-500">Annulées</h3>
-                            <p class="text-2xl font-semibold text-gray-900">
-                                {{ reservations|filter(r => r.status.value == 'cancelled')|length }}
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {% if reservations is empty %}
-                    <div class="col-span-full flex flex-col items-center justify-center bg-white rounded-xl shadow-sm p-12">
-                        <i class="fas fa-calendar-times text-5xl text-gray-300 mb-4"></i>
-                        <h3 class="text-xl font-medium text-gray-900 mb-2">Aucune réservation</h3>
-                        <p class="text-gray-500">Il n'y a aucune réservation à afficher pour le moment.</p>
-                    </div>
-                {% else %}
+        <div class="adm-tablewrap">
+            <table class="adm-table">
+                <thead>
+                    <tr>
+                        <th>N°</th>
+                        <th>Véhicule</th>
+                        <th>Client</th>
+                        <th>Période</th>
+                        <th class="num">Montant</th>
+                        <th>Statut</th>
+                        <th class="end"><span class="sr-only">Actions</span></th>
+                    </tr>
+                </thead>
+                <tbody>
                     {% for reservation in reservations %}
-                        <div class="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-md transition-shadow duration-300">
-                            <div class="p-6">
-                                <div class="flex justify-between items-start mb-4">
-                                    <div>
-                                        <p class="text-sm text-gray-500 mb-1">Réservation #{{ reservation.id }}</p>
-                                        <h3 class="text-lg font-semibold text-gray-900">
-                                            {{ reservation.vehicle.brand }} {{ reservation.vehicle.model }}
-                                        </h3>
-                                    </div>
-                                    <span class="inline-flex px-3 py-1 rounded-full text-xs font-medium
-                                        {% if reservation.status.value|lower == 'confirmed' %}
-                                            bg-green-100 text-green-800
-                                        {% elseif reservation.status.value|lower == 'pending' %}
-                                            bg-yellow-100 text-yellow-800
-                                        {% else %}
-                                            bg-red-100 text-red-800
-                                        {% endif %}">
-                                        {{ reservation.status.value }}
-                                    </span>
+                        {% set v = reservation.vehicle %}
+                        <tr data-list-item data-status="{{ reservation.status.value }}">
+                            <td class="mono"><a href="{{ path('admin_reservation_show', {id: reservation.id}) }}">R-{{ '%04d'|format(reservation.id) }}</a></td>
+                            <td>
+                                <div class="adm-veh">
+                                    <img src="{{ v.defaultImage }}" alt="" loading="lazy">
+                                    <div><small>{{ v.brand }}</small><b>{{ v.model }}</b></div>
                                 </div>
-
-                                <div class="space-y-4">
-                                    <div class="flex items-center text-gray-700">
-                                        <i class="fas fa-user w-5 text-gray-400"></i>
-                                        <span class="ml-2">{{ reservation.client.firstName }} {{ reservation.client.lastName }}</span>
-                                    </div>
-
-                                    <div class="flex items-start text-gray-700">
-                                        <i class="fas fa-calendar-alt w-5 text-gray-400 mt-1"></i>
-                                        <div class="ml-2">
-                                            <div>Du {{ reservation.startDate|date('d/m/Y') }}</div>
-                                            <div>Au {{ reservation.endDate|date('d/m/Y') }}</div>
-                                        </div>
-                                    </div>
-
-                                    <div class="flex items-center text-gray-700">
-                                        <i class="fas fa-euro-sign w-5 text-gray-400"></i>
-                                        <span class="ml-2 text-lg font-semibold">{{ reservation.totalPrice }}€</span>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="px-6 py-4 bg-gray-50 border-t flex justify-end space-x-3">
-                                <div class="flex items-center space-x-2">
-                                    <a href="{{ path('admin_reservation_show', {'id': reservation.id}) }}" 
-                                       class="text-blue-600 hover:text-blue-800 px-2 py-1">
-                                        <i class="fas fa-eye"></i>
-                                    </a>
-                                    
-                                    {% if reservation.status.value != 'CANCELLED' %}
-                                        <form action="{{ path('admin_reservation_cancel', {'id': reservation.id}) }}" 
-                                              method="POST" 
-                                              onsubmit="return confirm('Êtes-vous sûr de vouloir annuler cette réservation ?');"
-                                              class="inline">
-                                            <button type="submit" class="text-yellow-600 hover:text-yellow-800 px-2 py-1">
-                                                <i class="fas fa-ban"></i>
-                                            </button>
+                            </td>
+                            <td>
+                                <span class="strong">{{ reservation.client.firstName }} {{ reservation.client.lastName }}</span>
+                                <small class="block text-[13px] text-ink-3">{{ reservation.client.email }}</small>
+                            </td>
+                            <td class="tabular" style="white-space: nowrap">{{ reservation.startDate|date('d/m/Y') }} → {{ reservation.endDate|date('d/m/Y') }}</td>
+                            <td class="num strong">{{ reservation.totalPrice|number_format(2, ',', ' ') }} €</td>
+                            <td>{% include 'admin/_status.html.twig' with {status: reservation.status} %}</td>
+                            <td class="end">
+                                <div class="adm-actions">
+                                    <a href="{{ path('admin_reservation_show', {id: reservation.id}) }}" class="adm-iconbtn" title="Voir le détail" aria-label="Voir la réservation {{ reservation.id }}"><i class="fas fa-eye"></i></a>
+                                    <a href="{{ path('admin_reservation_invoice_download', {id: reservation.id}) }}" class="adm-iconbtn" title="Télécharger la facture" aria-label="Facture de la réservation {{ reservation.id }}"><i class="fas fa-file-arrow-down"></i></a>
+                                    {% if reservation.status.value != 'cancelled' %}
+                                        <form action="{{ path('admin_reservation_cancel', {id: reservation.id}) }}" method="POST" onsubmit="return confirm('Annuler cette réservation ?');">
+                                            <button type="submit" class="adm-iconbtn" title="Annuler la réservation" aria-label="Annuler la réservation {{ reservation.id }}"><i class="fas fa-ban"></i></button>
                                         </form>
                                     {% endif %}
-                                    
-                                    <form action="{{ path('admin_reservation_delete', {'id': reservation.id}) }}" 
-                                          method="POST" 
-                                          onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer définitivement cette réservation ?');"
-                                          class="inline">
-                                        <button type="submit" class="text-red-600 hover:text-red-800 px-2 py-1">
-                                            <i class="fas fa-trash"></i>
-                                        </button>
+                                    <form action="{{ path('admin_reservation_delete', {id: reservation.id}) }}" method="POST" onsubmit="return confirm('Supprimer définitivement cette réservation ?');">
+                                        <button type="submit" class="adm-iconbtn adm-iconbtn--danger" title="Supprimer" aria-label="Supprimer la réservation {{ reservation.id }}"><i class="fas fa-trash-can"></i></button>
                                     </form>
                                 </div>
-                            </div>
-                        </div>
+                            </td>
+                        </tr>
+                    {% else %}
+                        <tr><td colspan="7" class="adm-empty"><i class="fas fa-calendar"></i>Aucune réservation pour le moment</td></tr>
                     {% endfor %}
-                {% endif %}
-            </div>
+                    <tr data-list-empty hidden><td colspan="7" class="adm-empty">Aucune réservation ne correspond</td></tr>
+                </tbody>
+            </table>
         </div>
-    </main>
-{% endblock %} 
+    </section>
+</div>
+{% endblock %}

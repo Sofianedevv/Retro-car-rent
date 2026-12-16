@@ -1,1 +1,98 @@
- 
+{# Formulaire véhicule partagé par new et edit. Attend : form, vehicle_type, et vehicle en édition. #}
+{% set editing = vehicle is defined %}
+{% set kind = {
+    car: {new: 'Nouvelle voiture', what: 'la voiture'},
+    van: {new: 'Nouveau van', what: 'le van'},
+    motorcycle: {new: 'Nouvelle moto', what: 'la moto'},
+}[vehicle_type] %}
+{% set tab = {car: 'voitures', van: 'vans', motorcycle: 'motos'}[vehicle_type] %}
+
+<div class="adm-page adm-page--narrow">
+    <header class="adm-head">
+        <div>
+            <p class="adm-crumb"><a href="{{ path('admin_vehicles') }}#{{ tab }}">Véhicules</a> <span aria-hidden="true">/</span> {{ editing ? 'N° ' ~ '%04d'|format(vehicle.id) : kind.new }}</p>
+            <h1>{{ editing ? vehicle.brand ~ ' ' ~ vehicle.model : kind.new }}</h1>
+            <p>{{ editing ? 'Modifiez la fiche de ' ~ kind.what ~ ' telle qu’elle apparaît dans le catalogue' : 'Les clients seront prévenus de l’arrivée de ce véhicule' }}</p>
+        </div>
+        {% if editing %}
+            <div class="adm-head__actions">
+                <a href="{{ path('app_vehicle_show_details', {vehicleId: vehicle.id}) }}" target="_blank" rel="noopener" class="rcr-btn rcr-btn--ghost rcr-btn--sm"><i class="fas fa-arrow-up-right-from-square"></i> Voir sur le site</a>
+            </div>
+        {% endif %}
+    </header>
+
+    {{ form_start(form) }}
+        <section class="adm-panel">
+            <div class="adm-panel__head"><h2>Identité</h2></div>
+            <div class="adm-panel__body adm-fields adm-fields--2">
+                {{ form_row(form.brand) }}
+                {{ form_row(form.model) }}
+                {{ form_row(form.year) }}
+                {{ form_row(form.mileage) }}
+                {{ form_row(form.price, {money_pattern: '{{ widget }}', label: 'Prix par jour (€)'}) }}
+            </div>
+        </section>
+
+        <section class="adm-panel">
+            <div class="adm-panel__head"><h2>Caractéristiques</h2></div>
+            <div class="adm-panel__body adm-fields adm-fields--2">
+                {% for name in ['nbSeats', 'nbDoors', 'trunkSize', 'cargoVolume', 'engineCapacity', 'type', 'motorcycleType', 'fuelType', 'transmission'] %}
+                    {% if form[name] is defined %}{{ form_row(form[name]) }}{% endif %}
+                {% endfor %}
+            </div>
+        </section>
+
+        <section class="adm-panel">
+            <div class="adm-panel__head">
+                <div>
+                    <h2>Photos</h2>
+                    <p>La photo principale illustre la carte du catalogue ; les autres alimentent la galerie</p>
+                </div>
+            </div>
+            <div class="adm-panel__body adm-fields">
+                {% if editing %}
+                    <div class="adm-gallery">
+                        <figure>
+                            <img src="{{ vehicle.defaultImage }}" alt="Photo principale">
+                            <figcaption>Principale</figcaption>
+                        </figure>
+                        {% for image in vehicle.vehicleImages %}
+                            <figure>
+                                <img src="{{ asset('uploads/vehicles/' ~ image.url) }}" alt="Photo {{ loop.index + 1 }}" loading="lazy">
+                                <a href="{{ path('admin_vehicle_image_delete', {id: image.id}) }}" class="adm-iconbtn" title="Supprimer cette photo" aria-label="Supprimer la photo {{ loop.index + 1 }}"
+                                   onclick="return confirm('Supprimer cette photo ?')"><i class="fas fa-trash-can"></i></a>
+                            </figure>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+                {{ form_row(form.defaultImage, {help: 'Chemin ou adresse de l’image, par exemple /uploads/vehicles/fleet/citroen-ds21.jpg'}) }}
+                {{ form_row(form.imageFiles, {label: 'Ajouter des photos à la galerie', attr: {accept: 'image/*', multiple: true}}) }}
+            </div>
+        </section>
+
+        <section class="adm-panel">
+            <div class="adm-panel__head"><h2>Classement et disponibilité</h2></div>
+            <div class="adm-panel__body adm-fields">
+                <div>
+                    <span class="adm-label">Catégories</span>
+                    <div class="adm-chips">
+                        {% for child in form.categories %}
+                            <label class="adm-chip">{{ form_widget(child) }}<i class="fas fa-check" aria-hidden="true"></i>{{ child.vars.label }}</label>
+                        {% endfor %}
+                    </div>
+                    {{ form_errors(form.categories) }}
+                </div>
+                <label class="adm-switch">
+                    {{ form_widget(form.availability) }}
+                    <span>Disponible à la location<small>Décochez pour retirer le véhicule des réservations sans le supprimer</small></span>
+                </label>
+                {{ form_errors(form.availability) }}
+            </div>
+        </section>
+
+        <div class="adm-formbar">
+            <a href="{{ path('admin_vehicles') }}#{{ tab }}" class="rcr-btn rcr-btn--ghost rcr-btn--sm">Annuler</a>
+            <button type="submit" class="rcr-btn rcr-btn--primary rcr-btn--sm">{{ editing ? 'Enregistrer les modifications' : 'Ajouter au catalogue' }}</button>
+        </div>
+    {{ form_end(form) }}
+</div>

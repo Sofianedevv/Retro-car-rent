@@ -1,149 +1,88 @@
 {% extends 'admin/base.html.twig' %}
 
-{% block title %}Détails de la réservation{% endblock %}
+{% block title %}Réservation R-{{ '%04d'|format(reservation.id) }}{% endblock %}
 
 {% block admin_content %}
+{% set v = reservation.vehicle %}
+{% set c = reservation.client %}
+{% set days = reservation.startDate.diff(reservation.endDate).days %}
+<div class="adm-page adm-page--narrow">
+    <header class="adm-head">
+        <div>
+            <p class="adm-crumb"><a href="{{ path('admin_reservations') }}">Réservations</a> <span aria-hidden="true">/</span> R-{{ '%04d'|format(reservation.id) }}</p>
+            <h1>{{ v.brand }} {{ v.model }}</h1>
+            <p class="flex flex-wrap items-center gap-x-3 gap-y-1">
+                {% include 'admin/_status.html.twig' with {status: reservation.status} %}
+                <span>Créée le {{ reservation.createdAt|date('d/m/Y à H:i') }}</span>
+            </p>
+        </div>
+        <div class="adm-head__actions">
+            {% if reservation.status.value != 'cancelled' %}
+                <form action="{{ path('admin_reservation_cancel', {id: reservation.id}) }}" method="POST" onsubmit="return confirm('Annuler cette réservation ?');">
+                    <button type="submit" class="rcr-btn rcr-btn--ghost rcr-btn--sm"><i class="fas fa-ban"></i> Annuler</button>
+                </form>
+            {% endif %}
+            <form action="{{ path('admin_reservation_delete', {id: reservation.id}) }}" method="POST" onsubmit="return confirm('Supprimer définitivement cette réservation ?');">
+                <button type="submit" class="rcr-btn rcr-btn--danger rcr-btn--sm"><i class="fas fa-trash-can"></i> Supprimer</button>
+            </form>
+            <a href="{{ path('admin_reservation_invoice_download', {id: reservation.id}) }}" class="rcr-btn rcr-btn--primary rcr-btn--sm"><i class="fas fa-file-arrow-down"></i> Facture PDF</a>
+        </div>
+    </header>
 
-    {% include "admin/_sidebar.html.twig" %}
-
-    <main class="p-4 sm:ml-10">
-        <div class="p-6 bg-gray-100 min-h-screen">
-            <div class="mb-6 flex justify-between items-center">
-                <div>   
-                    <h1 class="text-3xl font-bold text-gray-800 mb-2">Réservation #{{ reservation.id }}</h1>
-                    <p class="text-gray-600">Détails complets de la réservation</p>
-                </div>
-                <div class="flex items-center gap-2">
-                    <a href="{{ path('admin_reservations') }}" 
-                       class="inline-flex items-center px-4 py-2 bg-gray-600 text-white rounded-lg hover:bg-gray-700">
-                        <i class="fas fa-arrow-left mr-2"></i>
-                        Retour
-                    </a>
-
-                    {% if reservation.status.value != 'CANCELLED' %}
-                        <form action="{{ path('admin_reservation_cancel', {'id': reservation.id}) }}" 
-                              method="POST" 
-                              onsubmit="return confirm('Êtes-vous sûr de vouloir annuler cette réservation ?');"
-                              class="inline">
-                            <button type="submit" 
-                                    class="inline-flex items-center px-4 py-2 bg-yellow-600 text-white rounded-lg hover:bg-yellow-700">
-                                <i class="fas fa-ban mr-2"></i>
-                                Annuler
-                            </button>
-                        </form>
-                    {% endif %}
-
-                    <form action="{{ path('admin_reservation_delete', {'id': reservation.id}) }}" 
-                          method="POST" 
-                          onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer définitivement cette réservation ?');"
-                          class="inline">
-                        <button type="submit" 
-                                class="inline-flex items-center px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700">
-                            <i class="fas fa-trash mr-2"></i>
-                            Supprimer
-                        </button>
-                    </form>
-                </div>
-            </div>
-
-            <div class="bg-white rounded-xl shadow-sm overflow-hidden">
-                <div class="p-6 border-b border-gray-200">
-                    <div class="flex justify-between items-center">
-                        <div class="flex items-center">
-                            <span class="px-3 py-1 rounded-full text-sm font-semibold
-                                {% if reservation.status.value == 'CONFIRMED' %}
-                                    bg-green-100 text-green-800
-                                {% elseif reservation.status.value == 'PENDING' %}
-                                    bg-yellow-100 text-yellow-800
-                                {% else %}
-                                    bg-red-100 text-red-800
-                                {% endif %}">
-                                {{ reservation.status.value }}
-                            </span>
-                            <span class="ml-4 text-gray-500">Créée le {{ reservation.createdAt|date('d/m/Y H:i') }}</span>
-                        </div>
-                        
-                    </div>
-                </div>
-
-                <div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div class="space-y-4">
-                        <h2 class="text-xl font-semibold text-gray-800 mb-4">Informations client</h2>
-                        <div class="space-y-3">
-                            <div class="flex items-center">
-                                <i class="fas fa-user w-6 text-gray-400"></i>
-                                <span class="ml-2">{{ reservation.client.firstName }} {{ reservation.client.lastName }}</span>
-                            </div>
-                            <div class="flex items-center">
-                                <i class="fas fa-envelope w-6 text-gray-400"></i>
-                                <span class="ml-2">{{ reservation.client.email }}</span>
-                            </div>
-                            <div class="flex items-center">
-                                <i class="fas fa-phone w-6 text-gray-400"></i>
-                                <span class="ml-2">{{ reservation.client.phoneNumber }}</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="space-y-4">
-                        <h2 class="text-xl font-semibold text-gray-800 mb-4">Informations véhicule</h2>
-                        <div class="space-y-3">
-                            <div class="flex items-center">
-                                <i class="fas fa-car w-6 text-gray-400"></i>
-                                <span class="ml-2">{{ reservation.vehicle.brand }} {{ reservation.vehicle.model }}</span>
-                            </div>
-                            <div class="flex items-center">
-                                <i class="fas fa-calendar w-6 text-gray-400"></i>
-                                <span class="ml-2">Année {{ reservation.vehicle.year }}</span>
-                            </div>
-                            <div class="flex items-center">
-                                <i class="fas fa-tachometer-alt w-6 text-gray-400"></i>
-                                <span class="ml-2">{{ reservation.vehicle.mileage }} km</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="p-6 border-t border-gray-200">
-                    <div class="flex justify-between items-center mb-4">
-                        <h2 class="text-xl font-semibold text-gray-800">Détails de la réservation</h2>
-                        <a href="{{ path('admin_reservation_invoice_download', {'id': reservation.id}) }}" 
-                           class="inline-flex items-center px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700">
-                            <i class="fas fa-file-pdf mr-2"></i>
-                            Télécharger la facture
-                        </a>
-                    </div>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <div class="space-y-3">
-                            <div class="flex items-center">
-                                <i class="fas fa-calendar-alt w-6 text-gray-400"></i>
-                                <div class="ml-2">
-                                    <div>Début: {{ reservation.startDate|date('d/m/Y') }}</div>
-                                    <div>Fin: {{ reservation.endDate|date('d/m/Y') }}</div>
-                                </div>
-                            </div>
-                            <div class="flex items-center">
-                                <i class="fas fa-euro-sign w-6 text-gray-400"></i>
-                                <span class="ml-2 text-lg font-semibold">{{ reservation.totalPrice }}€</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+    <div class="adm-grid-2">
+        <section class="adm-panel">
+            <div class="adm-panel__head"><h2>Séjour</h2></div>
+            <div class="adm-panel__body">
+                <dl class="adm-dl">
+                    <div><dt>Prise en main</dt><dd>{{ reservation.startDate|date('d/m/Y') }}</dd></div>
+                    <div><dt>Restitution</dt><dd>{{ reservation.endDate|date('d/m/Y') }}</dd></div>
+                    <div><dt>Durée</dt><dd>{{ days }} jour{{ days > 1 ? 's' }}</dd></div>
+                    <div><dt>Tarif du véhicule</dt><dd>{{ v.price|number_format(2, ',', ' ') }} € / jour</dd></div>
+                </dl>
 
                 {% if reservation.reservationVehicleOptions|length > 0 %}
-                    <div class="p-6 border-t border-gray-200">
-                        <h2 class="text-xl font-semibold text-gray-800 mb-4">Options sélectionnées</h2>
-                        <div class="space-y-3">
-                            {% for option in reservation.reservationVehicleOptions %}
-                                <div class="flex items-center justify-between py-2">
-                                    <span>{{ option.vehicleOptions.name }}</span>
-                                    <span class="font-semibold">{{ option.priceByOption }}€</span>
-                                </div>
-                            {% endfor %}
-                        </div>
-                    </div>
+                    <p class="adm-label" style="margin-top: 24px">Options</p>
+                    <dl class="adm-dl">
+                        {% for option in reservation.reservationVehicleOptions %}
+                            <div><dt>{{ option.vehicleOptions.name }}</dt><dd>{{ option.priceByOption|number_format(2, ',', ' ') }} €</dd></div>
+                        {% endfor %}
+                    </dl>
                 {% endif %}
+
+                <div class="adm-total"><span>Total</span><strong>{{ reservation.totalPrice|number_format(2, ',', ' ') }} €</strong></div>
             </div>
+        </section>
+
+        <div class="adm-stack">
+            <section class="adm-panel">
+                <div class="adm-panel__head"><h2>Client</h2></div>
+                <div class="adm-panel__body">
+                    <div class="adm-person">
+                        <span class="adm-avatar" aria-hidden="true">{{ c.firstName|first }}{{ c.lastName|first }}</span>
+                        <div><b>{{ c.firstName }} {{ c.lastName }}</b><small>Client n° {{ c.id }}</small></div>
+                    </div>
+                    <dl class="adm-dl" style="margin-top: 16px">
+                        <div><dt>E-mail</dt><dd><a class="rcr-link" href="mailto:{{ c.email }}">{{ c.email }}</a></dd></div>
+                        <div><dt>Téléphone</dt><dd>{{ c.phoneNumber ?: '—' }}</dd></div>
+                    </dl>
+                </div>
+            </section>
+
+            <section class="adm-panel">
+                <div class="adm-panel__head">
+                    <h2>Véhicule</h2>
+                    <a href="{{ path('app_vehicle_show_details', {vehicleId: v.id}) }}" target="_blank" rel="noopener" class="rcr-link text-[14px]">Fiche publique</a>
+                </div>
+                <div class="adm-panel__body">
+                    <img src="{{ v.defaultImage }}" alt="{{ v.brand }} {{ v.model }}" class="adm-cover">
+                    <dl class="adm-dl">
+                        <div><dt>Modèle</dt><dd>{{ v.brand }} {{ v.model }}</dd></div>
+                        <div><dt>Année</dt><dd>{{ v.year }}</dd></div>
+                        <div><dt>Kilométrage</dt><dd>{{ v.mileage|number_format(0, ',', ' ') }} km</dd></div>
+                    </dl>
+                </div>
+            </section>
         </div>
-    </main>
-{% endblock %} 
+    </div>
+</div>
+{% endblock %}

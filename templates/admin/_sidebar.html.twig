@@ -1,75 +1,46 @@
-<aside class="fixed inset-y-0 left-0 w-64 bg-night">
-    <div class="p-4 border-b border-white/10">
-        <a href="{{ path('app') }}" class="block font-display text-[20px] text-white leading-none">Retro Car Rent</a><p class="mt-2 font-mono text-[12px] text-[#aaa398]">Administration</p>
-    </div>
-    
-    <nav class="mt-4">
-        <ul>
-            <li>
-                <a href="{{ path('admin_dashboard') }}" 
-                   class="flex items-center px-4 py-3 text-gray-300 hover:bg-white/5 hover:text-white transition-colors
-                   {{ app.request.get('_route') == 'admin_dashboard' ? 'bg-white/10 text-white' : '' }}">
-                    <i class="fas fa-tachometer-alt w-6"></i>
-                    <span>Dashboard</span>
-                </a>
-            </li>
-            <li>
-                <a href="{{ path('admin_vehicles') }}" 
-                   class="flex items-center px-4 py-3 text-gray-300 hover:bg-white/5 hover:text-white transition-colors
-                   {{ app.request.get('_route') starts with 'admin_vehicle' ? 'bg-white/10 text-white' : '' }}">
-                    <i class="fas fa-car w-6"></i>
-                    <span>Véhicules</span>
-                </a>
-            </li>
-            <li>
-                <a href="{{ path('admin_users') }}" 
-                   class="flex items-center px-4 py-3 text-gray-300 hover:bg-white/5 hover:text-white transition-colors
-                   {{ app.request.get('_route') == 'admin_users' ? 'bg-white/10 text-white' : '' }}">
-                    <i class="fas fa-users w-6"></i>
-                    <span>Utilisateurs</span>
-                </a>
-            </li>
-            <li>
-                <a href="{{ path('admin_reservations') }}" 
-                   class="flex items-center px-4 py-3 text-gray-300 hover:bg-white/5 hover:text-white transition-colors
-                   {{ app.request.get('_route') starts with 'admin_reservation' ? 'bg-white/10 text-white' : '' }}">
-                    <i class="fas fa-calendar-alt w-6"></i>
-                    <span>Réservations</span>
-                </a>
-            </li>
-            <li>
-                <a href="{{ path('admin_motorcycle_types') }}" 
-                   class="flex items-center px-4 py-3 text-gray-300 hover:bg-white/5 hover:text-white transition-colors
-                   {{ app.request.get('_route') starts with 'admin_motorcycle_type' ? 'bg-white/10 text-white' : '' }}">
-                    <i class="fas fa-motorcycle w-6"></i>
-                    <span>Types de motos</span>
-                </a>
-            </li>
-            <li>
-                <a href="{{ path('app') }}" target="_blank"
-                   class="flex items-center px-4 py-3 text-gray-300 hover:bg-white/5 hover:text-white transition-colors">
-                    <i class="fas fa-external-link-alt w-6"></i>
-                    <span>Voir le site</span>
-                </a>
-            </li>
-        </ul>
-    </nav>
+{% set route = app.request.get('_route') %}
+{% set nav = [
+    {label: 'Pilotage', items: [
+        {route: 'admin_dashboard', icon: 'fa-gauge-high', text: 'Tableau de bord', active: route == 'admin_dashboard'},
+    ]},
+    {label: 'Catalogue', items: [
+        {route: 'admin_vehicles', icon: 'fa-car-side', text: 'Véhicules', active: route starts with 'admin_vehicle'},
+        {route: 'admin_categories', icon: 'fa-tags', text: 'Catégories', active: route starts with 'admin_categor'},
+        {route: 'admin_motorcycle_types', icon: 'fa-motorcycle', text: 'Types de motos', active: route starts with 'admin_motorcycle_type'},
+    ]},
+    {label: 'Clientèle', items: [
+        {route: 'admin_reservations', icon: 'fa-calendar-check', text: 'Réservations', active: route starts with 'admin_reservation'},
+        {route: 'admin_users', icon: 'fa-user-group', text: 'Clients', active: route starts with 'admin_user'},
+    ]},
+] %}
 
-    <div class="absolute bottom-0 w-full p-4 border-t border-white/10">
-        <div class="text-gray-400 text-sm mb-2">{{ app.user.email }}</div>
-        <a href="{{ path('app_logout') }}" class="flex items-center text-red-400 hover:text-red-300">
-            <i class="fas fa-sign-out-alt w-6"></i>
-            <span>Déconnexion</span>
-        </a>
+<aside class="adm-side" id="adm-side" aria-label="Navigation de l'administration">
+    <div class="adm-brand">
+        <a href="{{ path('admin_dashboard') }}">Retro Car Rent</a>
+        <span>Administration</span>
     </div>
-</aside>
 
-<div class="fixed top-4 right-4 z-50">
-    {% for label, messages in app.flashes %}
-        {% for message in messages %}
-            <div class="mb-4 p-4 rounded-lg shadow-lg {{ label == 'success' ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700' }}">
-                {{ message }}
+    <nav class="adm-nav">
+        {% for group in nav %}
+            <div class="adm-nav__group">
+                <p class="adm-nav__label">{{ group.label }}</p>
+                {% for item in group.items %}
+                    <a href="{{ path(item.route) }}" {% if item.active %}aria-current="page"{% endif %}>
+                        <i class="fas {{ item.icon }}" aria-hidden="true"></i>{{ item.text }}
+                    </a>
+                {% endfor %}
             </div>
         {% endfor %}
-    {% endfor %}
-</div> 
+        <div class="adm-nav__group">
+            <a href="{{ path('app') }}" target="_blank" rel="noopener">
+                <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>Voir le site
+            </a>
+        </div>
+    </nav>
+
+    <div class="adm-me">
+        <span class="adm-avatar" aria-hidden="true">{{ app.user.email|first }}</span>
+        <span class="adm-me__mail" title="{{ app.user.email }}">{{ app.user.email }}</span>
+        <a href="{{ path('app_logout') }}" title="Déconnexion" aria-label="Déconnexion"><i class="fas fa-arrow-right-from-bracket"></i></a>
+    </div>
+</aside>

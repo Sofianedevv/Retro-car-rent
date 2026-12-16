@@ -1,0 +1,47 @@
+{# Formulaire de compte, partagé par new et edit. Attend : form, heading, intro, submit, editing. #}
+<div class="adm-page adm-page--narrow">
+    <header class="adm-head">
+        <div>
+            <p class="adm-crumb"><a href="{{ path('admin_users') }}">Clients</a> <span aria-hidden="true">/</span> {{ heading }}</p>
+            <h1>{{ heading }}</h1>
+            <p>{{ intro }}</p>
+        </div>
+    </header>
+
+    {{ form_start(form) }}
+        <section class="adm-panel">
+            <div class="adm-panel__head"><h2>Identité</h2></div>
+            <div class="adm-panel__body adm-fields adm-fields--2">
+                {{ form_row(form.firstName, {label_attr: {class: ''}}) }}
+                {{ form_row(form.lastName, {label_attr: {class: ''}}) }}
+                {{ form_row(form.email, {label_attr: {class: ''}}) }}
+                {{ form_row(form.phoneNumber, {label_attr: {class: ''}}) }}
+            </div>
+        </section>
+
+        <section class="adm-panel">
+            <div class="adm-panel__head"><h2>Accès</h2></div>
+            <div class="adm-panel__body adm-fields">
+                {% if editing %}
+                    {{ form_row(form.password, {label_attr: {class: ''}, required: false, help: 'Laissez vide pour conserver le mot de passe actuel'}) }}
+                {% else %}
+                    {{ form_row(form.password, {label_attr: {class: ''}}) }}
+                {% endif %}
+                <div>
+                    <span class="adm-label">Rôles</span>
+                    <div class="adm-chips">
+                        {% for child in form.roles %}
+                            <label class="adm-chip">{{ form_widget(child) }}<i class="fas fa-check" aria-hidden="true"></i>{{ child.vars.label }}</label>
+                        {% endfor %}
+                    </div>
+                    {{ form_errors(form.roles) }}
+                </div>
+            </div>
+        </section>
+
+        <div class="adm-formbar">
+            <a href="{{ path('admin_users') }}" class="rcr-btn rcr-btn--ghost rcr-btn--sm">Annuler</a>
+            <button type="submit" class="rcr-btn rcr-btn--primary rcr-btn--sm">{{ submit }}</button>
+        </div>
+    {{ form_end(form) }}
+</div>

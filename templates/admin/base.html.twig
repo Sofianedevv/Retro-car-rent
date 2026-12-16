@@ -7,20 +7,37 @@
         {% block stylesheets %}
             {% include 'parts/_head_theme.html.twig' %}
             <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-            <link rel="stylesheet" href="{{ asset('template-html/assets/css/rcr.css') }}?v=15">
+            <link rel="stylesheet" href="{{ asset('template-html/assets/css/rcr.css') }}?v=17">
+            <link rel="stylesheet" href="{{ asset('template-html/assets/css/admin.css') }}?v=18">
         {% endblock %}
     </head>
     <body class="font-sans bg-paper text-ink">
-        <div class="min-h-screen bg-paper">
+        <div class="adm" id="adm">
+            <div class="adm-topbar">
+                <button type="button" data-adm-nav aria-label="Ouvrir le menu" aria-controls="adm-side"><i class="fas fa-bars"></i></button>
+                <a href="{{ path('admin_dashboard') }}">Retro Car Rent</a>
+            </div>
+            <div class="adm-scrim" data-adm-nav></div>
+
             {% include 'admin/_sidebar.html.twig' %}
-            
-            <div class="md:pl-64 flex flex-col flex-1">
-                <main class="flex-1 p-6">
-                    {% block admin_content %}{% endblock %}
-                </main>
+
+            <div class="adm-main">
+                {% block admin_content %}{% endblock %}
+            </div>
+
+            <div class="adm-toasts" aria-live="polite">
+                {% for label, messages in app.flashes %}
+                    {% for message in messages %}
+                        <div class="adm-toast {{ label in ['error', 'danger', 'warning'] ? 'adm-toast--error' }}" data-toast>
+                            <p>{{ message }}</p>
+                            <button type="button" data-toast-close aria-label="Fermer"><i class="fas fa-xmark"></i></button>
+                        </div>
+                    {% endfor %}
+                {% endfor %}
             </div>
         </div>
 
+        <script src="{{ asset('template-html/assets/js/admin.js') }}?v=16" defer></script>
         {% block javascripts %}{% endblock %}
     </body>
-</html> 
+</html>

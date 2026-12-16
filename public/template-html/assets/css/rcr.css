@@ -232,3 +232,9 @@ body .rcr-field input:has(+ .rcr-field__toggle) { padding-right: 48px; }
 .rcr-cat::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(22, 21, 19, .95) 5%, rgba(22, 21, 19, .7) 35%, rgba(22, 21, 19, 0) 65%); }
 .rcr-cat__text { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; padding: 28px; }
 .rcr-cat:focus-visible { outline: 2px solid var(--cognac); outline-offset: 3px; }
+
+/* Les FormType PHP portent encore des classes Tailwind marron (#8B4513) : ramenées à l'encre sans toucher au PHP */
+body .text-\[\#8B4513\] { color: var(--ink-2); }
+body .border-\[\#8B4513\], body .border-\[\#8B4513\]\/20 { border-color: var(--line-strong); }
+body .focus\:border-\[\#8B4513\]:focus { border-color: var(--ink); }
+body .focus\:ring-\[\#8B4513\]:focus { --tw-ring-color: rgba(31, 27, 22, .14); }

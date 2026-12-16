@@ -27,7 +27,20 @@ Branche `redesign`. Front uniquement : aucun contrôleur, entité, route ni Form
 header, footer, accueil, la maison, contact, collection, listes voitures/motos/vans, disponibilités,
 fiche véhicule, réservation, mes réservations, favoris, factures, notifications, profil,
 connexion, inscription, 404, compte suspendu, édition d'avis (espacement), pagination.
-Admin : thème partagé, barre latérale sombre, majuscules et icônes colorées retirées (pages non réécrites).
+Admin : réécrit (voir section dédiée).
+
+## Administration
+- `admin.css` + `admin.js` chargés seulement par `admin/base.html.twig` ; mêmes tokens que `rcr.css`
+- Barre latérale groupée (Pilotage, Catalogue, Clientèle), repliable sous 1024 px ; notifications flash en toasts
+- Listes : `[data-list]` (recherche `[data-list-search]`, filtres `[data-list-filter]`, lignes `[data-list-item]` + `data-status`),
+  onglets `[data-tabs]`/`[data-panel]` mémorisés dans l'URL (#voitures, #motos, #vans)
+- Formulaires partagés : `vehicles/form.html.twig` (new + edit), `_simple_form.html.twig` (catégorie, type de moto), `users/_form.html.twig`
+- Statuts de réservation traduits via `_status.html.twig`
+- Correctifs d'affichage : réservations incluaient la barre latérale deux fois ; bouton « Annuler » visible sur les réservations annulées
+  (comparaison avec 'CANCELLED' au lieu de 'cancelled') ; répartition des catégories recalculée dans le gabarit
+  (le contrôleur teste `instanceof Car` sans `use`, compteurs toujours à 0) ; champs van/moto oubliés rendus en vrac en bas du formulaire ;
+  données de l'API utilisateurs échappées avant insertion HTML
+- Classes marron `[#8B4513]` des FormType PHP neutralisées en CSS (fin de `rcr.css`)
 
 ## Correctifs front au passage
 - `script.js` : gardes contre les éléments absents (2 erreurs console sur chaque page)

@@ -1,92 +1,76 @@
 {% extends 'admin/base.html.twig' %}
 
-{% block page_title %}Tableau de bord{% endblock %}
+{% block title %}Tableau de bord{% endblock %}
 
 {% block admin_content %}
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <div class="bg-white rounded-lg shadow p-6">
-            <div class="flex items-center">
-                <div class="p-3 rounded-full bg-blue-100 text-blue-600">
-                    <i class="fas fa-car text-2xl"></i>
-                </div>
-                <div class="ml-4">
-                    <p class="text-gray-500">Véhicules</p>
-                    <p class="text-2xl font-semibold">{{ vehicles_count }}</p>
-                </div>
-            </div>
+<div class="adm-page">
+    <header class="adm-head">
+        <div>
+            <p class="adm-crumb">{{ 'now'|date('d/m/Y') }}</p>
+            <h1>Tableau de bord</h1>
+            <p>La collection, les réservations et les clients, en un coup d'œil</p>
         </div>
+        <div class="adm-head__actions">
+            <a href="{{ path('app') }}" target="_blank" rel="noopener" class="rcr-btn rcr-btn--ghost rcr-btn--sm">Voir le site</a>
+            <a href="{{ path('admin_vehicle_car_new') }}" class="rcr-btn rcr-btn--primary rcr-btn--sm"><i class="fas fa-plus"></i> Ajouter un véhicule</a>
+        </div>
+    </header>
 
-        <div class="bg-white rounded-lg shadow p-6">
-            <div class="flex items-center">
-                <div class="p-3 rounded-full bg-green-100 text-green-600">
-                    <i class="fas fa-users text-2xl"></i>
-                </div>
-                <div class="ml-4">
-                    <p class="text-gray-500">Utilisateurs</p>
-                    <p class="text-2xl font-semibold">{{ users_count }}</p>
-                </div>
-            </div>
-        </div>
-
-        <div class="bg-white rounded-lg shadow p-6">
-            <div class="flex items-center">
-                <div class="p-3 rounded-full bg-purple-100 text-purple-600">
-                    <i class="fas fa-calendar-check text-2xl"></i>
-                </div>
-                <div class="ml-4">
-                    <p class="text-gray-500">Réservations</p>
-                    <p class="text-2xl font-semibold">{{ bookings_count }}</p>
-                </div>
-            </div>
-        </div>
-
-        <div class="bg-white rounded-lg shadow p-6">
-            <div class="flex items-center">
-                <div class="p-3 rounded-full bg-yellow-100 text-yellow-600">
-                    <i class="fas fa-tags text-2xl"></i>
-                </div>
-                <div class="ml-4">
-                    <p class="text-gray-500">Catégories</p>
-                    <p class="text-2xl font-semibold">{{ categories_count }}</p>
-                </div>
-            </div>
-        </div>
+    <div class="adm-stats">
+        {% for stat in [
+            {route: 'admin_vehicles', label: 'Véhicules', value: vehicles_count, meta: 'dans la collection'},
+            {route: 'admin_reservations', label: 'Réservations', value: bookings_count, meta: 'au total'},
+            {route: 'admin_users', label: 'Comptes', value: users_count, meta: 'clients et administrateurs'},
+            {route: 'admin_categories', label: 'Catégories', value: categories_count, meta: 'pour classer le catalogue'},
+        ] %}
+            <a href="{{ path(stat.route) }}" class="adm-stat">
+                <span class="adm-stat__label">{{ stat.label }} <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+                <span class="adm-stat__value">{{ stat.value }}</span>
+                <span class="adm-stat__meta">{{ stat.meta }}</span>
+            </a>
+        {% endfor %}
     </div>
 
-    <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div class="bg-white rounded-lg shadow">
-            <div class="px-6 py-4 border-b border-gray-200">
-                <h3 class="text-lg font-medium text-gray-900">Gestion des véhicules</h3>
-            </div>
-            <div class="p-6">
-                <div class="space-y-4">
-                    <a href="{{ path('admin_vehicle_car_new') }}" class="block px-4 py-2 bg-blue-50 text-blue-700 rounded-lg hover:bg-blue-100">
-                        <i class="fas fa-car mr-2"></i> Ajouter une voiture
-                    </a>
-                    <a href="{{ path('admin_vehicle_van_new') }}" class="block px-4 py-2 bg-green-50 text-green-700 rounded-lg hover:bg-green-100">
-                        <i class="fas fa-truck mr-2"></i> Ajouter un van
-                    </a>
-                    <a href="{{ path('admin_vehicle_motorcycle_new') }}" class="block px-4 py-2 bg-purple-50 text-purple-700 rounded-lg hover:bg-purple-100">
-                        <i class="fas fa-motorcycle mr-2"></i> Ajouter une moto
-                    </a>
+    <div class="adm-grid-2">
+        <section class="adm-panel">
+            <div class="adm-panel__head">
+                <div>
+                    <h2>Ajouter au catalogue</h2>
+                    <p>Chaque nouveau véhicule est annoncé aux clients par notification</p>
                 </div>
             </div>
-        </div>
+            <div class="adm-actionlist">
+                {% for add in [
+                    {route: 'admin_vehicle_car_new', img: 'porsche-911.jpg', title: 'Une voiture', text: 'Berlines, coupés et cabriolets'},
+                    {route: 'admin_vehicle_motorcycle_new', img: 'norton-commando.jpg', title: 'Une moto', text: 'Routières et sportives d’époque'},
+                    {route: 'admin_vehicle_van_new', img: 'vw-t1-samba.jpg', title: 'Un van', text: 'Combis et utilitaires anciens'},
+                ] %}
+                    <a href="{{ path(add.route) }}">
+                        <img src="{{ asset('uploads/vehicles/fleet/' ~ add.img) }}" alt="" class="rcr-archive" loading="lazy">
+                        <div><strong>{{ add.title }}</strong><span>{{ add.text }}</span></div>
+                        <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                    </a>
+                {% endfor %}
+            </div>
+        </section>
 
-        <div class="bg-white rounded-lg shadow">
-            <div class="px-6 py-4 border-b border-gray-200">
-                <h3 class="text-lg font-medium text-gray-900">Gestion des catégories</h3>
-            </div>
-            <div class="p-6">
-                <div class="space-y-4">
-                    <a href="{{ path('admin_categories') }}" class="block px-4 py-2 bg-yellow-50 text-yellow-700 rounded-lg hover:bg-yellow-100">
-                        <i class="fas fa-list mr-2"></i> Liste des catégories
+        <section class="adm-panel">
+            <div class="adm-panel__head"><h2>Raccourcis</h2></div>
+            <div class="adm-actionlist">
+                {% for link in [
+                    {route: 'admin_reservations', icon: 'fa-calendar-check', title: 'Suivre les réservations', text: 'Suivre, annuler, télécharger les factures'},
+                    {route: 'admin_users', icon: 'fa-user-group', title: 'Gérer les clients', text: 'Droits d’accès et bannissements'},
+                    {route: 'admin_categories', icon: 'fa-tags', title: 'Catégories', text: 'Sport, grand classique, youngtimer…'},
+                    {route: 'admin_motorcycle_types', icon: 'fa-motorcycle', title: 'Types de motos', text: 'Classer les motos par usage'},
+                ] %}
+                    <a href="{{ path(link.route) }}">
+                        <span class="adm-actionlist__icon"><i class="fas {{ link.icon }}" aria-hidden="true"></i></span>
+                        <div><strong>{{ link.title }}</strong><span>{{ link.text }}</span></div>
+                        <i class="fas fa-arrow-right" aria-hidden="true"></i>
                     </a>
-                    <a href="{{ path('admin_category_new') }}" class="block px-4 py-2 bg-yellow-50 text-yellow-700 rounded-lg hover:bg-yellow-100">
-                        <i class="fas fa-plus mr-2"></i> Ajouter une catégorie
-                    </a>
-                </div>
+                {% endfor %}
             </div>
-        </div>
+        </section>
     </div>
-{% endblock %} 
+</div>
+{% endblock %}

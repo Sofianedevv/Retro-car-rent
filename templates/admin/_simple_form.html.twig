@@ -1,0 +1,26 @@
+{# Formulaire court (catégorie, type de moto). Attend : form, back (route de la liste), crumb, heading, intro, submit. #}
+<div class="adm-page adm-page--narrow">
+    <header class="adm-head">
+        <div>
+            <p class="adm-crumb"><a href="{{ path(back) }}">{{ crumb }}</a> <span aria-hidden="true">/</span> {{ heading }}</p>
+            <h1>{{ heading }}</h1>
+            <p>{{ intro }}</p>
+        </div>
+    </header>
+
+    {{ form_start(form) }}
+        <section class="adm-panel">
+            <div class="adm-panel__body adm-fields">
+                {% for child in form %}
+                    {% if child.vars.name != '_token' %}
+                        {{ form_row(child, {label_attr: {class: ''}, attr: child.vars.attr|merge({class: ''})}) }}
+                    {% endif %}
+                {% endfor %}
+            </div>
+        </section>
+        <div class="adm-formbar">
+            <a href="{{ path(back) }}" class="rcr-btn rcr-btn--ghost rcr-btn--sm">Annuler</a>
+            <button type="submit" class="rcr-btn rcr-btn--primary rcr-btn--sm">{{ submit }}</button>
+        </div>
+    {{ form_end(form) }}
+</div>

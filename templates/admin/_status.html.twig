@@ -1,0 +1,7 @@
+{# Statut de réservation en français ; attend `status` (StatusReservationEnum) #}
+{% set s = {
+    confirmed: {mod: 'ok', label: 'Confirmée'},
+    pending: {mod: 'warn', label: 'En attente'},
+    cancelled: {mod: 'off', label: 'Annulée'},
+}[status.value] ?? {mod: '', label: status.value} %}
+<span class="adm-status adm-status--{{ s.mod }}">{{ s.label }}</span>
