@@ -1,5 +1,5 @@
 {% include 'parts/_vehicle_card.html.twig' with {v: car, fav: isFavorite[car.id] ?? false, specs: [
-    {label: 'Places', value: car.nbSeats},
+    {label: 'Places', value: car.nbSeats ~ ' places'},
     {label: 'Carburant', value: car.fuelType|capitalize},
     {label: 'Compteur', value: car.mileage|number_format(0, ',', ' ') ~ ' km'},
 ]} only %}

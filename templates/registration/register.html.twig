@@ -1,89 +1,105 @@
-{% extends 'security/_auth_layout.html.twig' %}
+{% extends 'base.html.twig' %}
 
 {% block title %}Inscription{% endblock %}
-{% block auth_image %}b10.jpg{% endblock %}
-{% block auth_caption %}Un compte, et toute la collection vous attend{% endblock %}
 
-{% block auth_form %}
-    <h1 class="font-display text-[40px] leading-[1.1] tracking-[-0.02em] text-ink">Créer un compte</h1>
-    <p class="mt-2 text-[15px] text-gray-600">Pour réserver un véhicule et suivre vos locations.</p>
+{# Inscription : même composition que la connexion (photo plein écran + carte). Formulaire long : la photo reste fixe au défilement #}
+{% block content %}
+<section class="rcr-signin rcr-signin--long">
+    <div class="rcr-signin__media">
+        <div class="rcr-signin__sticky">
+            <img src="{{ asset('uploads/vehicles/fleet/triumph-tr6.jpg') }}" alt="" class="rcr-signin__bg" style="object-position: 40% 70%">
+        </div>
+    </div>
 
-    {{ form_start(registrationForm, {'attr': {'class': 'mt-8'}}) }}
-                    
-                    <div class="grid grid-cols-2 gap-x-4 gap-y-5">
-                        <div class="col-span-2 sm:col-span-1">
-                            {{ form_label(registrationForm.firstName, 'Prénom', {'label_attr': {'class': 'block mb-2'}}) }}
-                            {{ form_widget(registrationForm.firstName, {'attr': {
-                                'class': 'w-full',
-                                'placeholder': 'Votre prénom'
-                            }}) }}
-                        </div>
+    <div class="rcr-wrap rcr-signin__inner">
+        <div class="rcr-signin__pitch">
+            <span class="rcr-lot rcr-lot--night">N° <b>0016</b><i></i>Triumph TR6, 1972</span>
+            <p class="mt-6 font-display text-[44px] xl:text-[64px] leading-[1.02] tracking-[-0.02em] text-[#f7f4ee]">Toute la collection vous attend</p>
+            <p class="mt-4 max-w-md text-[16px] leading-7 text-[#efe9de]/80">Un compte suffit pour réserver une voiture, une moto ou un van, et suivre vos locations.</p>
+        </div>
 
-                        <div class="col-span-2 sm:col-span-1">
-                            {{ form_label(registrationForm.lastName, 'Nom', {'label_attr': {'class': 'block mb-2'}}) }}
-                            {{ form_widget(registrationForm.lastName, {'attr': {
-                                'class': 'w-full',
-                                'placeholder': 'Votre nom'
-                            }}) }}
-                        </div>
+        <div class="rcr-signin__card rcr-rise">
+            <p class="rcr-kicker">Espace client</p>
+            <h1 class="mt-4 font-display text-[40px] leading-[1.05] tracking-[-0.02em] text-ink">Créer un compte</h1>
 
-                        <div class="col-span-2">
-                            {{ form_label(registrationForm.email, 'Email', {'label_attr': {'class': 'block mb-2'}}) }}
-                            {{ form_widget(registrationForm.email, {'attr': {
-                                'class': 'w-full',
-                                'placeholder': 'exemple@email.com'
-                            }}) }}
-                            {% if form_errors(registrationForm.email) %}
-                                <div class="text-red-500 text-sm mt-1">{{ form_errors(registrationForm.email) }}</div>
-                            {% endif %}
-                        </div>
-
-                        <div class="col-span-2">
-                            {{ form_label(registrationForm.phoneNumber, 'Téléphone', {'label_attr': {'class': 'block mb-2'}}) }}
-                            {{ form_widget(registrationForm.phoneNumber, {'attr': {
-                                'class': 'w-full',
-                                'placeholder': '06 12 34 56 78'
-                            }}) }}
-                            {% if form_errors(registrationForm.phoneNumber) %}
-                                <div class="text-red-500 text-sm mt-1">{{ form_errors(registrationForm.phoneNumber) }}</div>
-                            {% endif %}
-                        </div>
-
-                        <div class="col-span-2">
-                            {{ form_label(registrationForm.plainPassword.first, 'Mot de passe', {'label_attr': {'class': 'block mb-2'}}) }}
-                            {{ form_widget(registrationForm.plainPassword.first, {'attr': {
-                                'class': 'w-full'
-                            }}) }}
-                        </div>
-
-                        <div class="col-span-2">
-                            {{ form_label(registrationForm.plainPassword.second, 'Confirmer le mot de passe', {'label_attr': {'class': 'block mb-2'}}) }}
-                            {{ form_widget(registrationForm.plainPassword.second, {'attr': {
-                                'class': 'w-full'
-                            }}) }}
-                        </div>
-
-                        <div class="col-span-2">
-                            <label class="flex items-start gap-3 !font-normal cursor-pointer">
-                                {{ form_widget(registrationForm.agreeTerms, {'attr': {
-                                    'class': 'w-4 h-4 mt-0.5'
-                                }}) }}
-                                <span class="text-[14px] text-gray-600">
-                                    J'accepte les conditions d'utilisation
-                                </span>
-                            </label>
-                        </div>
-
-                        <div class="col-span-2 pt-2">
-                            <button type="submit" class="rcr-btn rcr-btn--ink rcr-btn--block">Créer mon compte</button>
+            {{ form_start(registrationForm, {'attr': {'class': 'mt-8'}}) }}
+                <div class="grid grid-cols-2 gap-x-4 gap-y-5">
+                    <div class="col-span-2 sm:col-span-1">
+                        {{ form_label(registrationForm.firstName, 'Prénom', {'label_attr': {'class': 'block mb-2'}}) }}
+                        <div class="rcr-field">
+                            <i class="far fa-user" aria-hidden="true"></i>
+                            {{ form_widget(registrationForm.firstName, {'attr': {'class': 'w-full', 'placeholder': 'Prénom', 'autocomplete': 'given-name'}}) }}
                         </div>
                     </div>
-                    {{ form_end(registrationForm) }}
 
-    <p class="mt-8 pt-6 border-t border-gray-900/10 text-[14px] text-gray-600">
-        Déjà membre ? <a href="{{ path('app_login') }}" class="rcr-link">Se connecter</a>
-    </p>
+                    <div class="col-span-2 sm:col-span-1">
+                        {{ form_label(registrationForm.lastName, 'Nom', {'label_attr': {'class': 'block mb-2'}}) }}
+                        <div class="rcr-field">
+                            <i class="far fa-user" aria-hidden="true"></i>
+                            {{ form_widget(registrationForm.lastName, {'attr': {'class': 'w-full', 'placeholder': 'Nom', 'autocomplete': 'family-name'}}) }}
+                        </div>
+                    </div>
 
+                    <div class="col-span-2">
+                        {{ form_label(registrationForm.email, 'Email', {'label_attr': {'class': 'block mb-2'}}) }}
+                        <div class="rcr-field">
+                            <i class="far fa-envelope" aria-hidden="true"></i>
+                            {{ form_widget(registrationForm.email, {'attr': {'class': 'w-full', 'placeholder': 'vous@exemple.fr', 'autocomplete': 'email'}}) }}
+                        </div>
+                        {% if form_errors(registrationForm.email) %}
+                            <div class="text-red-700 text-[13px] mt-2">{{ form_errors(registrationForm.email) }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="col-span-2">
+                        {{ form_label(registrationForm.phoneNumber, 'Téléphone', {'label_attr': {'class': 'block mb-2'}}) }}
+                        <div class="rcr-field">
+                            <i class="fas fa-phone" aria-hidden="true"></i>
+                            {{ form_widget(registrationForm.phoneNumber, {'attr': {'class': 'w-full', 'placeholder': '06 12 34 56 78', 'autocomplete': 'tel'}}) }}
+                        </div>
+                        {% if form_errors(registrationForm.phoneNumber) %}
+                            <div class="text-red-700 text-[13px] mt-2">{{ form_errors(registrationForm.phoneNumber) }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="col-span-2">
+                        {{ form_label(registrationForm.plainPassword.first, 'Mot de passe', {'label_attr': {'class': 'block mb-2'}}) }}
+                        <div class="rcr-field">
+                            <i class="fas fa-lock" aria-hidden="true"></i>
+                            {{ form_widget(registrationForm.plainPassword.first, {'attr': {'class': 'w-full', 'autocomplete': 'new-password'}}) }}
+                            <button type="button" class="rcr-field__toggle" data-toggle-password="{{ registrationForm.plainPassword.first.vars.id }}" aria-label="Afficher le mot de passe" aria-pressed="false"><i class="far fa-eye"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="col-span-2">
+                        {{ form_label(registrationForm.plainPassword.second, 'Confirmer le mot de passe', {'label_attr': {'class': 'block mb-2'}}) }}
+                        <div class="rcr-field">
+                            <i class="fas fa-lock" aria-hidden="true"></i>
+                            {{ form_widget(registrationForm.plainPassword.second, {'attr': {'class': 'w-full', 'autocomplete': 'new-password'}}) }}
+                            <button type="button" class="rcr-field__toggle" data-toggle-password="{{ registrationForm.plainPassword.second.vars.id }}" aria-label="Afficher le mot de passe" aria-pressed="false"><i class="far fa-eye"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="col-span-2">
+                        <label class="flex items-start gap-3 !font-normal cursor-pointer">
+                            {{ form_widget(registrationForm.agreeTerms, {'attr': {'class': 'w-4 h-4 mt-0.5'}}) }}
+                            <span class="text-[14px] text-gray-600">J'accepte les conditions d'utilisation</span>
+                        </label>
+                    </div>
+
+                    <div class="col-span-2 pt-1">
+                        <button type="submit" class="rcr-btn rcr-btn--primary rcr-btn--block gap-2 !h-12">
+                            Créer mon compte<i class="fas fa-arrow-right text-[12px]"></i>
+                        </button>
+                    </div>
+                </div>
+            {{ form_end(registrationForm) }}
+
+            <div class="rcr-auth__or"><span>Déjà client</span></div>
+            <a href="{{ path('app_login') }}" class="rcr-btn rcr-btn--ghost rcr-btn--block !h-12">Se connecter</a>
+        </div>
+    </div>
+</section>
 
 <script>
     document.addEventListener('DOMContentLoaded', function() {
@@ -95,10 +111,11 @@
             if (password.value !== confirmPassword.value) {
                 e.preventDefault();
                 const errorDiv = document.createElement('div');
-                errorDiv.className = 'text-red-500 text-sm mt-1';
+                errorDiv.className = 'text-red-700 text-[13px] mt-2';
                 errorDiv.textContent = 'Les mots de passe ne correspondent pas';
-                confirmPassword.parentNode.appendChild(errorDiv);
-                
+                // sous le champ (pas dans .rcr-field, pour ne pas décaler les icônes)
+                confirmPassword.closest('.rcr-field').after(errorDiv);
+
                 setTimeout(() => errorDiv.remove(), 3000);
             }
         });

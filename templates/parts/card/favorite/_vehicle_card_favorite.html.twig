@@ -1,7 +1,6 @@
 {# data-price sur l'enveloppe : lu par public/js/sortFavorite.js #}
 <div data-price="{{ vehicle.price }}">
     {% include 'parts/_vehicle_card.html.twig' with {v: vehicle, fav: true, specs: [
-        {label: 'Année', value: vehicle.year},
         {label: 'Carburant', value: vehicle.fuelType|capitalize},
         {label: 'Compteur', value: vehicle.mileage|number_format(0, ',', ' ') ~ ' km'},
     ]} only %}

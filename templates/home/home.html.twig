@@ -152,26 +152,10 @@
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                 {% for vehicle in bestRatedVehicles %}
-                    <a href="{{ path('app_vehicle_show_details', {'vehicleId': vehicle.id}) }}" class="rcr-card group">
-                        <div class="rcr-card__media">
-                            <img src="{{ vehicle.defaultImage }}" alt="{{ vehicle.brand }} {{ vehicle.model }}" loading="lazy">
-                        </div>
-                        <div class="rcr-card__body">
-                            <div>
-                                <span class="rcr-lot">N° <b>{{ '%04d'|format(vehicle.id) }}</b><i></i>{{ vehicle.year }}</span>
-                                <h3 class="rcr-card__title mt-2 truncate">{{ vehicle.brand }}</h3>
-                                <p class="rcr-card__model truncate">{{ vehicle.model }}</p>
-                            </div>
-                            <div class="rcr-card__foot">
-                                <span class="rcr-price">{{ vehicle.price }}&nbsp;€<small>/ jour</small></span>
-                                <span class="inline-flex items-center gap-2 text-[13px] text-gray-500">
-                                    <i class="fas fa-star text-[11px] text-yellow-400"></i>
-                                    <span class="font-mono tabular-nums text-ink">{{ vehicle.averageRating|number_format(1, ',') }}</span>
-                                    <span>({{ vehicle.reviews|length }})</span>
-                                </span>
-                            </div>
-                        </div>
-                    </a>
+                    {% include 'parts/_vehicle_card.html.twig' with {v: vehicle, specs: [
+                        {label: 'Carburant', value: vehicle.fuelType|capitalize},
+                        {label: 'Compteur', value: vehicle.mileage|number_format(0, ',', ' ') ~ ' km'},
+                    ]} only %}
                 {% endfor %}
             </div>
         </div>

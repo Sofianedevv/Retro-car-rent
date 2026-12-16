@@ -1,46 +1,66 @@
-{% extends 'security/_auth_layout.html.twig' %}
+{% extends 'base.html.twig' %}
 
 {% block title %}Connexion{% endblock %}
-{% block auth_image %}b2.jpg{% endblock %}
-{% block auth_caption %}Votre prochaine sortie commence dans le garage{% endblock %}
 
-{% block auth_form %}
-    <h1 class="font-display text-[40px] leading-[1.1] tracking-[-0.02em] text-ink">Connexion</h1>
-    <p class="mt-2 text-[15px] text-gray-600">Retrouvez vos réservations, factures et favoris.</p>
+{# Connexion : photo plein écran de la collection, accroche en bas à gauche, formulaire dans une carte à droite #}
+{% block content %}
+<section class="rcr-signin">
+    <img src="{{ asset('uploads/vehicles/fleet/alfa-duetto.jpg') }}" alt="" class="rcr-signin__bg">
 
-    {% if error %}
-        <div class="mt-8 px-4 py-3 rounded-lg border border-red-600/20 bg-red-50 text-[14px] text-red-700" role="alert">
-            {{ error.messageKey|trans(error.messageData, 'security') }}
-        </div>
-    {% endif %}
-
-    <form method="post" class="mt-8 space-y-5">
-        <div>
-            <label for="inputEmail" class="block mb-2">Email</label>
-            <input type="email" value="{{ last_username }}" name="email" id="inputEmail" class="w-full"
-                   placeholder="exemple@email.com" autocomplete="email" required autofocus>
+    <div class="rcr-wrap rcr-signin__inner">
+        <div class="rcr-signin__pitch">
+            <span class="rcr-lot rcr-lot--night">N° <b>0005</b><i></i>Alfa Romeo Spider Duetto, 1967</span>
+            <p class="mt-6 font-display text-[44px] xl:text-[64px] leading-[1.02] tracking-[-0.02em] text-[#f7f4ee]">Reprenez le volant</p>
+            <p class="mt-4 max-w-md text-[16px] leading-7 text-[#efe9de]/80">Vos réservations, vos factures et vos véhicules favoris vous attendent dans votre espace.</p>
         </div>
 
-        <div>
-            <label for="inputPassword" class="block mb-2">Mot de passe</label>
-            <input type="password" name="password" id="inputPassword" class="w-full"
-                   autocomplete="current-password" required>
+        <div class="rcr-signin__card rcr-rise">
+            <p class="rcr-kicker">Espace client</p>
+            <h1 class="mt-4 font-display text-[40px] leading-[1.05] tracking-[-0.02em] text-ink">Connexion</h1>
+
+            {% if error %}
+                <div class="mt-6 flex gap-3 px-4 py-3 rounded-xl bg-red-50 text-[14px] leading-5 text-red-800" role="alert">
+                    <i class="fas fa-circle-exclamation mt-0.5 text-[14px] text-red-700"></i>
+                    <span>{{ error }}</span>
+                </div>
+            {% endif %}
+
+            <form method="post" class="mt-8 space-y-5">
+                <div>
+                    <label for="inputEmail" class="block mb-2">Email</label>
+                    <div class="rcr-field">
+                        <i class="far fa-envelope" aria-hidden="true"></i>
+                        <input type="email" value="{{ last_username }}" name="email" id="inputEmail" class="w-full"
+                               placeholder="vous@exemple.fr" autocomplete="email" required autofocus>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="inputPassword" class="block mb-2">Mot de passe</label>
+                    <div class="rcr-field">
+                        <i class="fas fa-lock" aria-hidden="true"></i>
+                        <input type="password" name="password" id="inputPassword" class="w-full" autocomplete="current-password" required>
+                        <button type="button" class="rcr-field__toggle" data-toggle-password="inputPassword" aria-label="Afficher le mot de passe" aria-pressed="false">
+                            <i class="far fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <label for="remember_me" class="flex items-center gap-2 !font-normal text-[14px] text-gray-600 cursor-pointer select-none">
+                    <input type="checkbox" name="_remember_me" id="remember_me" class="w-4 h-4">
+                    Rester connecté sur cet appareil
+                </label>
+
+                <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+
+                <button type="submit" class="rcr-btn rcr-btn--primary rcr-btn--block gap-2 !h-12">
+                    Se connecter<i class="fas fa-arrow-right text-[12px]"></i>
+                </button>
+            </form>
+
+            <div class="rcr-auth__or"><span>Pas encore client</span></div>
+            <a href="{{ path('app_register') }}" class="rcr-btn rcr-btn--ghost rcr-btn--block !h-12">Créer un compte</a>
         </div>
-
-        <div class="flex items-center justify-between">
-            <label for="remember_me" class="flex items-center gap-2 !font-normal cursor-pointer">
-                <input type="checkbox" name="_remember_me" id="remember_me" class="w-4 h-4">
-                Se souvenir de moi
-            </label>
-            <a href="#" class="text-[14px] rcr-link">Mot de passe oublié</a>
-        </div>
-
-        <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
-
-        <button type="submit" class="rcr-btn rcr-btn--ink rcr-btn--block">Se connecter</button>
-    </form>
-
-    <p class="mt-8 pt-6 border-t border-gray-900/10 text-[14px] text-gray-600">
-        Pas encore de compte ? <a href="{{ path('app_register') }}" class="rcr-link">Créer un compte</a>
-    </p>
+    </div>
+</section>
 {% endblock %}

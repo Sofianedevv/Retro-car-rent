@@ -1,37 +1,44 @@
-{# Carte véhicule commune. Attend : v (Vehicle), specs (liste {label, value}), fav (optionnel : true/false affiche le cœur) #}
-<article class="rcr-card relative">
-    <a href="{{ path('app_vehicle_show_details', {'vehicleId': v.id}) }}" class="rcr-card__media block" tabindex="-1" aria-hidden="true">
-        <img src="{{ v.defaultImage }}" alt="" loading="lazy">
-        {% if v.averageRating is defined and v.averageRating %}
-            <span class="rcr-card__rating"><i class="fas fa-star text-[10px] text-yellow-400"></i>{{ v.averageRating|number_format(1, ',') }}</span>
-        {% endif %}
-    </a>
-    {% if fav is defined and fav is not null %}
-        <a href="{{ path(fav ? 'app_favorite_delete' : 'app_favorite_add', {'vehicleId': v.id}) }}"
-           class="absolute top-3 left-3 h-8 w-8 flex items-center justify-center rounded-md bg-[#fdfbf7]/90 text-ink hover:bg-[#fdfbf7] transition-colors"
-           aria-label="{{ fav ? 'Retirer des favoris' : 'Ajouter aux favoris' }}">
-            <i class="{{ fav ? 'fas text-cognac' : 'far' }} fa-heart text-[14px]"></i>
-        </a>
-    {% endif %}
-    <div class="rcr-card__body">
-        <div>
-            <span class="rcr-lot">N° <b>{{ '%04d'|format(v.id) }}</b><i></i>{{ v.year }}</span>
-            <h3 class="rcr-card__title mt-2 truncate">
-                <a href="{{ path('app_vehicle_show_details', {'vehicleId': v.id}) }}" class="hover:text-cognac transition-colors">{{ v.brand }}</a>
-            </h3>
-            <p class="rcr-card__model truncate">{{ v.model }}</p>
-        </div>
-        <dl class="rcr-specs">
-            {% for s in specs %}
-                <div><dt>{{ s.label }}</dt><dd title="{{ s.value }}">{{ s.value }}</dd></div>
+{# Carte véhicule commune. Attend : v (Vehicle), specs (liste {label, value}), fav (optionnel : true/false affiche le cœur).
+   Toute la carte est cliquable (lien étiré sur le titre) ; cœur et « Réserver » passent au-dessus. #}
+{% set url = path('app_vehicle_show_details', {'vehicleId': v.id}) %}
+<article class="rcr-card">
+    <div class="rcr-card__media">
+        {% set photos = [v.defaultImage]|merge(v.vehicleImages|map(i => asset('uploads/vehicles/' ~ i.url))) %}
+        <div class="rcr-card__track">
+            {% for src in photos %}
+                <a href="{{ url }}" tabindex="-1" aria-hidden="true"><img src="{{ src }}" alt="" loading="lazy" draggable="false"></a>
             {% endfor %}
-        </dl>
+        </div>
+        {% if photos|length > 1 %}
+            <button type="button" class="rcr-card__nav rcr-card__nav--prev" data-dir="-1" aria-label="Photo précédente"><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="rcr-card__nav rcr-card__nav--next" data-dir="1" aria-label="Photo suivante"><i class="fas fa-chevron-right"></i></button>
+            <span class="rcr-card__dots" aria-hidden="true">{% for src in photos %}<i class="{{ loop.first ? 'is-on' : '' }}"></i>{% endfor %}</span>
+        {% endif %}
+        <span class="rcr-card__year">{{ v.year }}</span>
+        {% if fav is defined and fav is not null %}
+            <a href="{{ path(fav ? 'app_favorite_delete' : 'app_favorite_add', {'vehicleId': v.id}) }}"
+               class="rcr-card__fav{{ fav ? ' is-on' : '' }}"
+               aria-label="{{ fav ? 'Retirer des favoris' : 'Ajouter aux favoris' }}">
+                <i class="{{ fav ? 'fas' : 'far' }} fa-heart"></i>
+            </a>
+        {% endif %}
+    </div>
+    <div class="rcr-card__body">
+        <div class="rcr-card__meta">
+            <span class="rcr-lot">N° <b>{{ '%04d'|format(v.id) }}</b></span>
+            {% if v.averageRating is defined and v.averageRating %}
+                <span class="rcr-card__rating"><i class="fas fa-star"></i>{{ v.averageRating|number_format(1, ',') }}<small>({{ v.reviews|length }})</small></span>
+            {% endif %}
+        </div>
+        <h3 class="rcr-card__title">
+            <a href="{{ url }}" class="rcr-card__link">{{ v.brand }} <span>{{ v.model }}</span></a>
+        </h3>
+        <ul class="rcr-card__specs">
+            {% for s in specs %}<li title="{{ s.label }}">{{ s.value }}</li>{% endfor %}
+        </ul>
         <div class="rcr-card__foot">
             <span class="rcr-price">{{ v.price|number_format(0, ',', ' ') }}&nbsp;€<small>/ jour</small></span>
-            <div class="rcr-card__actions">
-                <a href="{{ path('app_vehicle_show_details', {'vehicleId': v.id}) }}" class="rcr-btn rcr-btn--ghost rcr-btn--sm">Détails</a>
-                <a href="{{ path('app_add_reservation', {'vehicleId': v.id}) }}" class="rcr-btn rcr-btn--ink rcr-btn--sm">Réserver</a>
-            </div>
+            <a href="{{ path('app_add_reservation', {'vehicleId': v.id}) }}" class="rcr-card__cta">Réserver<i class="fas fa-arrow-right"></i></a>
         </div>
     </div>
 </article>

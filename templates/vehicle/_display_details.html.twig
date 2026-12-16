@@ -8,22 +8,30 @@
 
 {% block content %}
 	<style>
-		/* Fiche véhicule : galerie + fiche technique façon catalogue de vente */
-		.thumbnail { width: 96px; height: 72px; flex: none; object-fit: cover; border-radius: 8px; cursor: pointer; opacity: .6; outline: 1px solid transparent; outline-offset: 2px; transition: opacity .15s var(--ease), outline-color .15s var(--ease); }
+		/* Fiche véhicule : en-tête, galerie, repères chiffrés, carte de réservation collante */
+		.thumbnail { width: 112px; height: 76px; flex: none; object-fit: cover; border-radius: 10px; cursor: pointer; opacity: .55; outline: 2px solid transparent; outline-offset: 2px; transition: opacity .15s var(--ease), outline-color .15s var(--ease); }
 		.thumbnail:hover { opacity: 1; }
 		.thumbnail.active { opacity: 1; outline-color: var(--ink); }
-		.rcr-sheet { border-top: 1px solid var(--ink); }
-		.rcr-sheet > div { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 14px; line-height: 20px; }
+		.rcr-keys { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+		@media (min-width: 768px) { .rcr-keys { grid-template-columns: repeat(4, 1fr); } }
+		.rcr-keys > div { background: var(--card); padding: 20px; }
+		.rcr-keys dt { font-size: 12px; line-height: 16px; color: var(--ink-3); }
+		.rcr-keys dd { margin-top: 8px; font-family: var(--font-display); font-size: 28px; line-height: 1.1; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+		.rcr-keys dd small { font-family: var(--font-ui); font-size: 14px; color: var(--ink-3); margin-left: 4px; }
+		.rcr-sheet { display: grid; grid-template-columns: 1fr; column-gap: 40px; border-top: 1px solid var(--ink); }
+		@media (min-width: 768px) { .rcr-sheet { grid-template-columns: 1fr 1fr; } }
+		.rcr-sheet > div { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 14px; line-height: 20px; }
 		.rcr-sheet dt { color: var(--ink-2); }
-		.rcr-sheet dd { color: var(--ink); font-family: var(--font-mono); font-size: 13px; text-align: right; font-feature-settings: "tnum"; }
+		.rcr-sheet dd { color: var(--ink); text-align: right; font-variant-numeric: tabular-nums; }
+		.rcr-book { background: var(--card); border-radius: 20px; padding: 24px; box-shadow: 0 0 0 1px var(--line), 0 24px 48px -32px rgba(31, 27, 22, .28); }
+		.rcr-book li { display: flex; gap: 12px; align-items: flex-start; font-size: 14px; line-height: 20px; color: var(--ink-2); }
+		.rcr-book li i { width: 16px; margin-top: 3px; font-size: 13px; color: var(--ink-3); text-align: center; }
+		.rcr-tag { display: inline-flex; padding: 4px 12px; border-radius: 999px; background: var(--raised); font-size: 13px; line-height: 20px; color: var(--ink-2); }
 		.reviews-section, .similar-vehicles { margin-top: 0; padding: 80px 0; border-top: 1px solid var(--line); }
 		.similar-vehicles-grid { display: grid; grid-template-columns: 1fr; gap: 24px; margin-top: 40px; }
 		@media (min-width: 640px) { .similar-vehicles-grid { grid-template-columns: repeat(2, 1fr); } }
-		@media (min-width: 1024px) { .similar-vehicles-grid { grid-template-columns: repeat(3, 1fr); } }
-		.similar-vehicle-card { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; transition: border-color .15s var(--ease); }
-		.similar-vehicle-card:hover { border-color: var(--line-strong); }
-		.similar-vehicle-image { width: 100%; aspect-ratio: 4 / 3; height: auto; object-fit: cover; background: var(--raised); }
-		#reviews-container > div { background: var(--card) !important; border: 1px solid var(--line) !important; border-radius: 12px; box-shadow: none !important; }
+		@media (min-width: 1024px) { .similar-vehicles-grid { grid-template-columns: repeat(4, 1fr); } }
+		#reviews-container > div { background: var(--card) !important; border: 1px solid var(--line) !important; border-radius: 16px; box-shadow: none !important; }
 		#reviews-container h3 { font-family: var(--font-ui); font-size: 15px; font-weight: 500; }
 		#reviews-container .fa-star { font-size: 11px; }
 	</style>
@@ -38,40 +46,89 @@
 			<span class="text-ink truncate">{{ vehicle.brand }} {{ vehicle.model }}</span>
 		</nav>
 
+		{# En-tête #}
+		<header class="pb-8">
+			<span class="rcr-lot rcr-lot--plate">N° <b>{{ '%04d'|format(vehicle.id) }}</b><i></i>{{ vehicle.year }}</span>
+			<h1 class="mt-4 font-display text-[40px] md:text-[56px] leading-[1.02] tracking-[-0.02em] text-ink">
+				{{ vehicle.brand }} <span class="text-gray-500">{{ vehicle.model }}</span>
+			</h1>
+			<div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-[14px] text-gray-600">
+				{% if vehicle.reviews|length %}
+					<a href="#reviews" class="inline-flex items-center gap-2 hover:text-ink transition-colors">
+						<span class="rcr-stars">{% for i in 1..5 %}<i class="fas fa-star {{ i <= vehicle.averageRating ? '' : 'off' }}"></i>{% endfor %}</span>
+						<span class="font-mono text-ink tabular-nums">{{ vehicle.averageRating|number_format(1, ',') }}</span>
+						<span>{{ vehicle.reviews|length }} avis</span>
+					</a>
+					<span class="text-gray-300" aria-hidden="true">·</span>
+				{% endif %}
+				<span class="inline-flex items-center gap-2"><i class="fas fa-location-dot text-[12px] text-gray-400"></i>Retrait à Paris</span>
+				{% for category in categories %}<span class="rcr-tag">{{ category.name }}</span>{% endfor %}
+			</div>
+		</header>
+
 		<div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 pb-20">
-			{# Galerie #}
-			<div class="lg:col-span-7 xl:col-span-8">
-				<div class="aspect-[4/3] rounded-xl overflow-hidden bg-gray-200">
+			<div class="lg:col-span-8 min-w-0">
+				{# Galerie #}
+				<div class="aspect-[3/2] rounded-2xl overflow-hidden bg-gray-200">
 					<img id="mainImage" src="{{ vehicle.defaultImage }}" alt="{{ vehicle.brand }} {{ vehicle.model }}" class="w-full h-full object-cover">
 				</div>
-				<div class="flex gap-3 mt-3 overflow-x-auto pb-1 p-1 -m-1">
-					<img src="{{ vehicle.defaultImage }}" alt="Vue 1" onclick="changeMainImage(this)" class="thumbnail active" data-src="{{ vehicle.defaultImage }}">
-					{% for image in vehicle.vehicleImages %}
-						<img src="{{ asset('uploads/vehicles/' ~ image.url) }}" alt="Vue {{ loop.index + 1 }}" onclick="changeMainImage(this)" class="thumbnail" data-src="{{ asset('uploads/vehicles/' ~ image.url) }}">
-					{% endfor %}
-				</div>
+				{% if vehicle.vehicleImages|length %}
+					<div class="flex gap-3 mt-3 overflow-x-auto p-1 -m-1">
+						<img src="{{ vehicle.defaultImage }}" alt="Vue 1" onclick="changeMainImage(this)" class="thumbnail active" data-src="{{ vehicle.defaultImage }}">
+						{% for image in vehicle.vehicleImages %}
+							<img src="{{ asset('uploads/vehicles/' ~ image.url) }}" alt="Vue {{ loop.index + 1 }}" onclick="changeMainImage(this)" class="thumbnail" data-src="{{ asset('uploads/vehicles/' ~ image.url) }}">
+						{% endfor %}
+					</div>
+				{% endif %}
+
+				{# Repères chiffrés #}
+				<dl class="rcr-keys mt-10">
+					<div><dt>Année</dt><dd>{{ vehicle.year }}</dd></div>
+					<div><dt>Compteur</dt><dd>{{ vehicle.mileage|number_format(0, ',', ' ') }}<small>km</small></dd></div>
+					{% if type == 'Car' %}
+						<div><dt>Places</dt><dd>{{ vehicle.nbSeats }}</dd></div>
+						<div><dt>Boîte</dt><dd>{{ vehicle.transmission|capitalize }}</dd></div>
+					{% elseif type == 'Motorcycle' %}
+						<div><dt>Cylindrée</dt><dd>{{ vehicle.engineCapacity }}<small>cc</small></dd></div>
+						<div><dt>Type</dt><dd>{{ vehicle.type|capitalize }}</dd></div>
+					{% elseif type == 'Van' %}
+						<div><dt>Places</dt><dd>{{ vehicle.nbSeats }}</dd></div>
+						<div><dt>Chargement</dt><dd>{{ vehicle.cargoVolume }}<small>m³</small></dd></div>
+					{% endif %}
+				</dl>
+
+				{# Fiche technique #}
+				<h2 class="mt-14 mb-4 rcr-title !text-[28px]">Fiche technique</h2>
+				<dl class="rcr-sheet">
+					<div><dt>Marque</dt><dd>{{ vehicle.brand }}</dd></div>
+					<div><dt>Modèle</dt><dd>{{ vehicle.model }}</dd></div>
+					<div><dt>Année</dt><dd>{{ vehicle.year }}</dd></div>
+					<div><dt>Compteur</dt><dd>{{ vehicle.mileage|number_format(0, ',', ' ') }} km</dd></div>
+					<div><dt>Carburant</dt><dd>{{ vehicle.fuelType|capitalize }}</dd></div>
+					{% if type == 'Car' %}
+						<div><dt>Boîte</dt><dd>{{ vehicle.transmission|capitalize }}</dd></div>
+						<div><dt>Places</dt><dd>{{ vehicle.nbSeats }}</dd></div>
+						<div><dt>Portes</dt><dd>{{ vehicle.nbDoors }}</dd></div>
+						<div><dt>Coffre</dt><dd>{{ vehicle.trunkSize }} L</dd></div>
+					{% elseif type == 'Van' %}
+						<div><dt>Places</dt><dd>{{ vehicle.nbSeats }}</dd></div>
+						<div><dt>Portes</dt><dd>{{ vehicle.nbDoors }}</dd></div>
+						<div><dt>Volume de chargement</dt><dd>{{ vehicle.cargoVolume }} m³</dd></div>
+					{% elseif type == 'Motorcycle' %}
+						<div><dt>Type</dt><dd>{{ vehicle.type|capitalize }}</dd></div>
+						<div><dt>Cylindrée</dt><dd>{{ vehicle.engineCapacity }} cc</dd></div>
+					{% endif %}
+					<div><dt>Retrait</dt><dd>Paris, France</dd></div>
+				</dl>
 			</div>
 
-			{# Fiche #}
-			<aside class="lg:col-span-5 xl:col-span-4">
-				<div class="lg:sticky lg:top-24">
-					<span class="rcr-lot rcr-lot--plate">N° <b>{{ '%04d'|format(vehicle.id) }}</b><i></i>{{ vehicle.year }}</span>
-					<h1 class="mt-4 font-display text-[40px] lg:text-[48px] leading-[1.05] tracking-[-0.02em] text-ink">{{ vehicle.brand }}</h1>
-					<p class="mt-2 text-[17px] text-gray-600">{{ vehicle.model }}, {{ vehicle.year }}</p>
-
-					<div class="mt-4 flex items-center gap-2 text-[13px] text-gray-500">
-						<span class="rcr-stars">
-							{% for i in 1..5 %}<i class="fas fa-star {{ i <= vehicle.averageRating ? '' : 'off' }}"></i>{% endfor %}
-						</span>
-						<span class="font-mono text-ink tabular-nums">{{ vehicle.averageRating|number_format(1, ',') }}</span>
-						<a href="#reviews" class="hover:text-ink transition-colors">{{ vehicle.reviews|length }} avis</a>
+			{# Réservation #}
+			<aside class="lg:col-span-4">
+				<div class="rcr-book lg:sticky lg:top-24">
+					<div class="flex items-baseline gap-2">
+						<span class="text-[36px] font-medium leading-none text-ink tabular-nums">{{ vehicle.price|number_format(0, ',', ' ') }}&nbsp;€</span>
+						<span class="text-[14px] text-gray-500">par jour</span>
 					</div>
-
-					<div class="mt-8 pt-6 border-t border-gray-900/10 flex items-baseline gap-2">
-						<span class="text-[32px] font-medium leading-none text-ink tabular-nums">{{ vehicle.price|number_format(0, ',', ' ') }}&nbsp;€</span>
-						<span class="text-[14px] text-gray-500">par jour, hors taxes</span>
-					</div>
-
 					<div class="mt-6 flex gap-2">
 						{% if is_granted('ROLE_USER') %}
 							<a href="{{ path('app_add_reservation', {vehicleId: vehicle.id}) }}" class="rcr-btn rcr-btn--primary flex-1">Réserver ce véhicule</a>
@@ -82,30 +139,13 @@
 							<a href="{{ path('app_login') }}" class="rcr-btn rcr-btn--primary flex-1">Se connecter pour réserver</a>
 						{% endif %}
 					</div>
-
-					<h2 class="mt-10 mb-3 font-sans text-[13px] text-gray-500 font-normal tracking-normal">Fiche technique</h2>
-					<dl class="rcr-sheet">
-						<div><dt>Année</dt><dd>{{ vehicle.year }}</dd></div>
-						<div><dt>Compteur</dt><dd>{{ vehicle.mileage|number_format(0, ',', ' ') }} km</dd></div>
-						<div><dt>Carburant</dt><dd>{{ vehicle.fuelType|capitalize }}</dd></div>
-						{% if type == 'Car' %}
-							<div><dt>Boîte</dt><dd>{{ vehicle.transmission|capitalize }}</dd></div>
-							<div><dt>Places</dt><dd>{{ vehicle.nbSeats }}</dd></div>
-							<div><dt>Portes</dt><dd>{{ vehicle.nbDoors }}</dd></div>
-							<div><dt>Coffre</dt><dd>{{ vehicle.trunkSize }} L</dd></div>
-						{% elseif type == 'Van' %}
-							<div><dt>Volume de chargement</dt><dd>{{ vehicle.cargoVolume }} m³</dd></div>
-						{% elseif type == 'Motorcycle' %}
-							<div><dt>Cylindrée</dt><dd>{{ vehicle.engineCapacity }} cc</dd></div>
+					<ul class="mt-6 pt-6 border-t border-gray-900/10 space-y-3">
+						<li><i class="fas fa-location-dot"></i>Retrait et retour à Paris</li>
+						<li><i class="fas fa-lock"></i>Paiement sécurisé par Stripe</li>
+						{% if vehicle.vehicleOptions|length %}
+							<li><i class="fas fa-plus"></i><span>Options au choix : {% for o in vehicle.vehicleOptions %}{{ o.name|lower }}{% if not loop.last %}, {% endif %}{% endfor %}</span></li>
 						{% endif %}
-						<div>
-							<dt>Catégories</dt>
-							<dd class="!font-sans !text-[14px]">
-								{% for category in categories %}{{ category.name }}{% if not loop.last %}, {% endif %}{% else %}<span class="text-gray-500">Aucune</span>{% endfor %}
-							</dd>
-						</div>
-						<div><dt>Retrait</dt><dd class="!font-sans !text-[14px]">Paris, France</dd></div>
-					</dl>
+					</ul>
 				</div>
 			</aside>
 		</div>
@@ -349,22 +389,10 @@
 			<h2 class="rcr-title mt-4">Véhicules similaires</h2>
 			<div class="similar-vehicles-grid">
 				{% for similar in similar_vehicles %}
-					<a href="{{ path('app_vehicle_show_details', {'vehicleId': similar.id}) }}" class="similar-vehicle-card">
-						<img src="{{ similar.defaultImage }}" 
-							 alt="{{ similar.brand }} {{ similar.model }}"
-							 class="similar-vehicle-image">
-						<div class="p-5">
-							<h3 class="text-[22px] leading-tight text-ink truncate">{{ similar.brand }}</h3>
-							<p class="text-[14px] text-gray-600 truncate mb-4">{{ similar.model }}</p>
-							<div class="flex justify-between items-center">
-								<span class="rcr-price text-[17px]">{{ similar.price|number_format(0, ',', ' ') }}&nbsp;€<small>/ jour</small></span>
-								<div class="flex items-center">
-									<i class="fas fa-star text-[10px] text-yellow-400 mr-1.5"></i>
-									<span class="font-mono text-[12px] text-ink">{{ similar.averageRating|number_format(1, ',') }}</span>
-								</div>
-							</div>
-						</div>
-					</a>
+					{% include 'parts/_vehicle_card.html.twig' with {v: similar, specs: [
+						{label: 'Carburant', value: similar.fuelType|capitalize},
+						{label: 'Compteur', value: similar.mileage|number_format(0, ',', ' ') ~ ' km'},
+					]} only %}
 				{% endfor %}
 			</div>
 		</div>

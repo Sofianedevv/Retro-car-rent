@@ -205,3 +205,31 @@ document.addEventListener('DOMContentLoaded', function () {
       });
   });
 });
+// Carrousel des cartes véhicule : flèches (boucle aux extrémités) + points synchronisés au défilement
+document.addEventListener('click', function (e) {
+    const btn = e.target.closest('.rcr-card__nav');
+    if (!btn) return;
+    e.preventDefault();
+    const track = btn.parentElement.querySelector('.rcr-card__track');
+    const w = track.clientWidth, n = track.children.length;
+    const i = Math.round(track.scrollLeft / w) + Number(btn.dataset.dir);
+    track.scrollTo({ left: ((i + n) % n) * w });
+});
+document.addEventListener('scroll', function (e) {
+    const track = e.target;
+    if (!track.classList || !track.classList.contains('rcr-card__track')) return;
+    const i = Math.round(track.scrollLeft / track.clientWidth);
+    track.parentElement.querySelectorAll('.rcr-card__dots i').forEach((d, k) => d.classList.toggle('is-on', k === i));
+}, true);
+
+// Afficher / masquer un mot de passe : <button data-toggle-password="idDuChamp">
+document.addEventListener('click', function (e) {
+    const btn = e.target.closest('[data-toggle-password]');
+    if (!btn) return;
+    const input = document.getElementById(btn.dataset.togglePassword);
+    const show = input.type === 'password';
+    input.type = show ? 'text' : 'password';
+    btn.setAttribute('aria-pressed', show);
+    btn.setAttribute('aria-label', show ? 'Masquer le mot de passe' : 'Afficher le mot de passe');
+    btn.querySelector('i').className = show ? 'far fa-eye-slash' : 'far fa-eye';
+});
