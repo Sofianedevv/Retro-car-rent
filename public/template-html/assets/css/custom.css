@@ -114,7 +114,7 @@
 }
 
 .brands-swiper-slider .swiper-button-prev, .brands-swiper-slider .swiper-button-next{
-    color: #8B4513;
+    color: #1f1b16;
 }
 
 .brands-swiper-slider .swiper-button-next{
@@ -177,11 +177,11 @@ img.cursor-pointer:hover {
 }
 .tab:hover {
     color: #5e554a; 
-    border-color: #8B4513; 
+    border-color: #1f1b16; 
 }
 .tab.active {
-    color: #8B4513; 
-    border-color: #8B4513;
+    color: #1f1b16; 
+    border-color: #1f1b16;
 }
 .tab-content {
     display: none;
@@ -206,8 +206,8 @@ img.cursor-pointer:hover {
 }
 
 .custom-checkbox:checked {
-    background-color: #8B4513;
-    border-color: #8B4513;
+    background-color: #1f1b16;
+    border-color: #1f1b16;
 }
 
 @keyframes pulse {

@@ -1,5 +1,5 @@
 /* Retro Car Rent — design system
-   Direction : catalogue de concours d'élégance. Papier ivoire, encre brune, cuir cognac.
+   Direction : catalogue de concours d'élégance. Papier ivoire et encre, photos en noir et blanc chaud.
    Tokens ici, utilitaires Tailwind (CDN) configurés dans base.html.twig avec les mêmes valeurs. */
 
 :root {
@@ -15,9 +15,9 @@
     --night-2: #1c1a18;
     --on-night: #efe9de;
     --on-night-2: #aaa398;
-    --cognac: #8B4513;       /* accent unique (couleur de marque) */
-    --cognac-700: #74390f;
-    --cognac-50: #f6ece2;
+    --cognac: #1f1b16;       /* accent = encre (monochrome papier / encre) */
+    --cognac-700: #3a352f;
+    --cognac-50: #e4dfd7;
     --ease: cubic-bezier(.22, 1, .36, 1);
     --font-ui: 'Instrument Sans', system-ui, sans-serif;
     --font-display: 'Newsreader', Georgia, serif;
@@ -161,7 +161,7 @@ body input[type=search], body input[type=url], body select, body textarea {
 body textarea { min-height: 96px; }
 body input:focus, body select:focus, body textarea:focus {
     outline: none; border-color: var(--cognac);
-    box-shadow: 0 0 0 3px rgba(139, 69, 19, .14);
+    box-shadow: 0 0 0 3px rgba(31, 27, 22, .14);
 }
 body input::placeholder, body textarea::placeholder { color: var(--ink-3); }
 body input[type=checkbox], body input[type=radio] { accent-color: var(--cognac); }
