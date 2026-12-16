@@ -1,4 +1,49 @@
 App\Entity\VehicleImage:
-    image_{1..20}:
-        url: 'https://picsum.photos/400/550?random=<numberBetween(1, 100)>'
-        vehicle: '@vehicle_car_*' 
+  vehicle_image_1:
+    url: 'fleet/citroen-ds21-2.jpg'
+    vehicle: '@vehicle_car_1'
+  vehicle_image_2:
+    url: 'fleet/citroen-ds21-3.jpg'
+    vehicle: '@vehicle_car_1'
+  vehicle_image_3:
+    url: 'fleet/jaguar-etype-2.jpg'
+    vehicle: '@vehicle_car_2'
+  vehicle_image_4:
+    url: 'fleet/jaguar-etype-3.jpg'
+    vehicle: '@vehicle_car_2'
+  vehicle_image_5:
+    url: 'fleet/mercedes-280sl-2.jpg'
+    vehicle: '@vehicle_car_3'
+  vehicle_image_6:
+    url: 'fleet/porsche-911-2.jpg'
+    vehicle: '@vehicle_car_4'
+  vehicle_image_7:
+    url: 'fleet/alfa-duetto-2.jpg'
+    vehicle: '@vehicle_car_5'
+  vehicle_image_8:
+    url: 'fleet/ford-mustang-2.jpg'
+    vehicle: '@vehicle_car_6'
+  vehicle_image_9:
+    url: 'fleet/mini-cooper-2.jpg'
+    vehicle: '@vehicle_car_8'
+  vehicle_image_10:
+    url: 'fleet/mini-cooper-3.jpg'
+    vehicle: '@vehicle_car_8'
+  vehicle_image_11:
+    url: 'fleet/rolls-silver-shadow-2.jpg'
+    vehicle: '@vehicle_car_11'
+  vehicle_image_12:
+    url: 'fleet/alpine-a110-2.jpg'
+    vehicle: '@vehicle_car_14'
+  vehicle_image_13:
+    url: 'fleet/triumph-tr6-2.jpg'
+    vehicle: '@vehicle_car_16'
+  vehicle_image_14:
+    url: 'fleet/norton-commando-2.jpg'
+    vehicle: '@vehicle_motorcycle_3'
+  vehicle_image_15:
+    url: 'fleet/royal-enfield-bullet-2.jpg'
+    vehicle: '@vehicle_motorcycle_8'
+  vehicle_image_16:
+    url: 'fleet/renault-estafette-2.jpg'
+    vehicle: '@vehicle_van_4'

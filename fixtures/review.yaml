@@ -1,43 +1,98 @@
-# fixtures/review.yaml
+# Avis rédigés à la main, rattachés à des véhicules précis du catalogue
 App\Entity\Review:
-    review_{1..15}:
-        rating: '<numberBetween(1, 5)>'
-        comment: '<text(150)>'
-        createdAt: '<(new \DateTimeImmutable())>'
-        vehicle: '@vehicle_car_*'
-        publisher: '@user_with_reviews_*'
-
     review_1:
-        rating: 4.5
-        comment: "Super expérience, voiture magnifique et bien entretenue."
-        created_at: '<dateTimeBetween("-1 week", "+1 week")>'
-        vehicle: '@vehicle_car_*'
-        publisher: '@user_with_reviews_*'
-
-    review_2:
+        publisher: '@user_with_reviews_1'
+        vehicle: '@vehicle_car_1'
         rating: 5
-        comment: "Excellent van, très rapide et agréable à conduire."
-        created_at: '<dateTimeBetween("-1 week", "+1 week")>'
-        vehicle: '@vehicle_van_*'
-        publisher: '@user_with_reviews_*'  
-
+        createdAt: '<(new \DateTimeImmutable("-21 days"))>'
+        comment: "Suspension hydraulique incroyable, on flotte littéralement. Parfaite pour notre mariage, tous les invités voulaient une photo avec elle."
+    review_2:
+        publisher: '@user_with_reviews_2'
+        vehicle: '@vehicle_car_2'
+        rating: 5
+        createdAt: '<(new \DateTimeImmutable("-18 days"))>'
+        comment: "Le six cylindres chante dès 3 000 tr/min. Voiture préparée impeccablement et rendue sans la moindre remarque."
     review_3:
-        rating: 3.5
-        comment: "Bonnes performances, mais l'intérieur pourrait être amélioré."
-        created_at: '<dateTimeBetween("-1 week", "+1 week")>'
-        vehicle: '@vehicle_motorcycle_*'
-        publisher: '@user_with_reviews_*'  
-    
+        publisher: '@user_with_reviews_3'
+        vehicle: '@vehicle_car_2'
+        rating: 4
+        createdAt: '<(new \DateTimeImmutable("-9 days"))>'
+        comment: "Sublime, mais prévoyez peu de bagages : le coffre est symbolique."
     review_4:
-        rating: 3.5
-        comment: "Bonnes performances, mais l'intérieur pourrait être amélioré."
-        created_at: '<dateTimeBetween("-1 week", "+1 week")>'
-        vehicle: '@vehicle_motorcycle_*'
-        publisher: '@user_with_reviews_*'  
-
+        publisher: '@user_with_reviews_4'
+        vehicle: '@vehicle_car_3'
+        rating: 5
+        createdAt: '<(new \DateTimeImmutable("-30 days"))>'
+        comment: "Hard-top retiré à la remise des clés, balade sur la côte normande sous le soleil. Rien à redire."
     review_5:
-        rating: 3.5
-        comment: "Bonnes performances, mais l'intérieur pourrait être amélioré."
-        created_at: '<dateTimeBetween("-1 week", "+1 week")>'
-        vehicle: '@vehicle_motorcycle_*'
-        publisher: '@user_with_reviews_*'  
+        publisher: '@user_with_reviews_5'
+        vehicle: '@vehicle_car_4'
+        rating: 4
+        createdAt: '<(new \DateTimeImmutable("-14 days"))>'
+        comment: "Direction très directe, freinage à anticiper par rapport à une voiture moderne. Une expérience à vivre au moins une fois."
+    review_6:
+        publisher: '@user_with_reviews_1'
+        vehicle: '@vehicle_car_7'
+        rating: 4
+        createdAt: '<(new \DateTimeImmutable("-25 days"))>'
+        comment: "Pas rapide, mais tellement attachante. Le cabriolet a fait sensation pendant notre séance photo."
+    review_7:
+        publisher: '@user_with_reviews_2'
+        vehicle: '@vehicle_car_9'
+        rating: 5
+        createdAt: '<(new \DateTimeImmutable("-6 days"))>'
+        comment: "Capote ouverte dans le Vexin, 70 km/h et le sourire toute la journée. Très bon rapport qualité-prix."
+    review_8:
+        publisher: '@user_with_reviews_3'
+        vehicle: '@vehicle_car_11'
+        rating: 5
+        createdAt: '<(new \DateTimeImmutable("-40 days"))>'
+        comment: "Réservée avec l'option chauffeur pour notre mariage : ponctuel, élégant, voiture immaculée."
+    review_9:
+        publisher: '@user_with_reviews_4'
+        vehicle: '@vehicle_car_10'
+        rating: 4
+        createdAt: '<(new \DateTimeImmutable("-12 days"))>'
+        comment: "Banquette avant, boîte automatique et des chromes partout. Prévoir le budget essence."
+    review_10:
+        publisher: '@user_with_reviews_5'
+        vehicle: '@vehicle_car_14'
+        rating: 5
+        createdAt: '<(new \DateTimeImmutable("-3 days"))>'
+        comment: "Légère, vive, parfaite sur les petites routes de montagne. À réserver si vous aimez conduire."
+    review_11:
+        publisher: '@user_with_reviews_1'
+        vehicle: '@vehicle_motorcycle_1'
+        rating: 4
+        createdAt: '<(new \DateTimeImmutable("-16 days"))>'
+        comment: "Le démarrage au kick demande un peu de pratique, ensuite c'est du bonheur. Moto très saine."
+    review_12:
+        publisher: '@user_with_reviews_2'
+        vehicle: '@vehicle_motorcycle_6'
+        rating: 5
+        createdAt: '<(new \DateTimeImmutable("-8 days"))>'
+        comment: "Idéale pour une journée dans Paris, on se gare partout. Les casques jet étaient fournis."
+    review_13:
+        publisher: '@user_with_reviews_3'
+        vehicle: '@vehicle_motorcycle_3'
+        rating: 4
+        createdAt: '<(new \DateTimeImmutable("-27 days"))>'
+        comment: "Vibrations d'époque garanties et un couple énorme. Pour motards confirmés."
+    review_14:
+        publisher: '@user_with_reviews_4'
+        vehicle: '@vehicle_van_1'
+        rating: 5
+        createdAt: '<(new \DateTimeImmutable("-35 days"))>'
+        comment: "Notre combi pour un week-end en Bretagne entre amis. Neuf places, tout le monde était ravi."
+    review_15:
+        publisher: '@user_with_reviews_5'
+        vehicle: '@vehicle_van_3'
+        rating: 4
+        createdAt: '<(new \DateTimeImmutable("-11 days"))>'
+        comment: "Utilisé comme bar pour un événement d'entreprise, gros succès. La conduite est physique, il faut le savoir."
+    review_16:
+        publisher: '@user_with_reviews_1'
+        vehicle: '@vehicle_van_2'
+        rating: 5
+        createdAt: '<(new \DateTimeImmutable("-4 days"))>'
+        comment: "Toit relevable, cuisine qui fonctionne, une nuit au bord du lac d'Annecy. Inoubliable."

@@ -1,103 +1,451 @@
-App\Entity\Vehicle:
-  vehicle (template):
-    brand: '<company()>'
-    model: '<word()>'
-    year: '<numberBetween(1950, 1990)>'
-    price: <numberBetween(15, 50)>
-    fuelType: '<randomElement(["essence", "diesel"])>'
-    mileage: '<numberBetween(10000, 150000)>'
-    availability: true
-    defaultImage: 'https://picsum.photos/400/550?random=<numberBetween(1, 100)>'
-    categories: '@category_*'
-
+# Catalogue réel de véhicules de collection. Généré, photos : voir public/uploads/vehicles/fleet/CREDITS.md
 App\Entity\Car:
-  vehicle_car_{1..50} (extends vehicle):
-    nbSeats: <numberBetween(1, 4)>
-    nbDoors: <numberBetween(1, 4)>
-    trunkSize: <numberBetween(100, 500)>
-    transmission: "Manuelle"
-    defaultImage: 'https://picsum.photos/400/550?random=<numberBetween(1, 100)>'
-    categories:
-      - '@category_*'  
-    favorites:
-      - '@favorite_*'  
-    vehicleOptions:
-      - '@option_*'  
-    reservations:
-      - '@reservation_*' 
-    reviews:
-      - '@review_*' 
-    vehicleImages:
-      - '@vehicle_image_*' 
-    
+  vehicle_car_1:
+    brand: 'Citroën'
+    model: 'DS 21 Pallas'
+    year: 1970
+    price: '240.00'
+    fuelType: 'essence'
+    mileage: 98400
+    availability: true
+    defaultImage: '/uploads/vehicles/fleet/citroen-ds21.jpg'
+    categories: ['@category_2', '@category_5']
+    vehicleOptions: ['@option_1', '@option_2', '@option_3', '@option_4', '@option_5']
+    nbSeats: 5
+    nbDoors: 4
+    trunkSize: 500
+    transmission: 'Manuelle'
+  vehicle_car_2:
+    brand: 'Jaguar'
+    model: 'Type E Série 1 Roadster'
+    year: 1963
+    price: '450.00'
+    fuelType: 'essence'
+    mileage: 71200
+    availability: true
+    defaultImage: '/uploads/vehicles/fleet/jaguar-etype.jpg'
+    categories: ['@category_1', '@category_4']
+    vehicleOptions: ['@option_1', '@option_2', '@option_3', '@option_4', '@option_5']
+    nbSeats: 2
+    nbDoors: 2
+    trunkSize: 140
+    transmission: 'Manuelle'
+  vehicle_car_3:
+    brand: 'Mercedes-Benz'
+    model: '280 SL Pagode'
+    year: 1969
+    price: '390.00'
+    fuelType: 'essence'
+    mileage: 112500
+    availability: true
+    defaultImage: '/uploads/vehicles/fleet/mercedes-280sl.jpg'
+    categories: ['@category_2', '@category_4']
+    vehicleOptions: ['@option_1', '@option_2', '@option_3', '@option_4', '@option_5']
+    nbSeats: 2
+    nbDoors: 2
+    trunkSize: 200
+    transmission: 'Automatique'
+  vehicle_car_4:
+    brand: 'Porsche'
+    model: '911 2.4 S'
+    year: 1972
+    price: '480.00'
+    fuelType: 'essence'
+    mileage: 86300
+    availability: true
+    defaultImage: '/uploads/vehicles/fleet/porsche-911.jpg'
+    categories: ['@category_1', '@category_3']
+    vehicleOptions: ['@option_1', '@option_2', '@option_3', '@option_4', '@option_5']
+    nbSeats: 4
+    nbDoors: 2
+    trunkSize: 100
+    transmission: 'Manuelle'
+  vehicle_car_5:
+    brand: 'Alfa Romeo'
+    model: 'Spider Duetto 1600'
+    year: 1967
+    price: '260.00'
+    fuelType: 'essence'
+    mileage: 94800
+    availability: true
+    defaultImage: '/uploads/vehicles/fleet/alfa-duetto.jpg'
+    categories: ['@category_4', '@category_5']
+    vehicleOptions: ['@option_1', '@option_2', '@option_3', '@option_4', '@option_5']
+    nbSeats: 2
+    nbDoors: 2
+    trunkSize: 200
+    transmission: 'Manuelle'
+  vehicle_car_6:
+    brand: 'Ford'
+    model: 'Mustang Fastback'
+    year: 1967
+    price: '320.00'
+    fuelType: 'essence'
+    mileage: 128900
+    availability: true
+    defaultImage: '/uploads/vehicles/fleet/ford-mustang.jpg'
+    categories: ['@category_1', '@category_3']
+    vehicleOptions: ['@option_1', '@option_2', '@option_3', '@option_4', '@option_5']
+    nbSeats: 4
+    nbDoors: 2
+    trunkSize: 270
+    transmission: 'Automatique'
+  vehicle_car_7:
+    brand: 'Volkswagen'
+    model: 'Coccinelle 1300'
+    year: 1966
+    price: '150.00'
+    fuelType: 'essence'
+    mileage: 143600
+    availability: true
+    defaultImage: '/uploads/vehicles/fleet/vw-coccinelle.jpg'
+    categories: ['@category_5']
+    vehicleOptions: ['@option_1', '@option_2', '@option_3', '@option_4', '@option_5']
+    nbSeats: 4
+    nbDoors: 2
+    trunkSize: 140
+    transmission: 'Manuelle'
+  vehicle_car_8:
+    brand: 'Austin'
+    model: 'Mini Cooper S'
+    year: 1966
+    price: '170.00'
+    fuelType: 'essence'
+    mileage: 101300
+    availability: true
+    defaultImage: '/uploads/vehicles/fleet/mini-cooper.jpg'
+    categories: ['@category_1', '@category_2']
+    vehicleOptions: ['@option_1', '@option_2', '@option_3', '@option_4', '@option_5']
+    nbSeats: 4
+    nbDoors: 2
+    trunkSize: 100
+    transmission: 'Manuelle'
+  vehicle_car_9:
+    brand: 'Citroën'
+    model: '2CV 6 Spécial'
+    year: 1978
+    price: '110.00'
+    fuelType: 'essence'
+    mileage: 156200
+    availability: true
+    defaultImage: '/uploads/vehicles/fleet/citroen-2cv.jpg'
+    categories: ['@category_2', '@category_5']
+    vehicleOptions: ['@option_2', '@option_3', '@option_4', '@option_5']
+    nbSeats: 4
+    nbDoors: 4
+    trunkSize: 224
+    transmission: 'Manuelle'
+  vehicle_car_10:
+    brand: 'Chevrolet'
+    model: 'Bel Air Sport Coupé'
+    year: 1957
+    price: '350.00'
+    fuelType: 'essence'
+    mileage: 167400
+    availability: true
+    defaultImage: '/uploads/vehicles/fleet/chevrolet-belair.jpg'
+    categories: ['@category_3', '@category_5']
+    vehicleOptions: ['@option_1', '@option_2', '@option_3', '@option_4', '@option_5']
+    nbSeats: 6
+    nbDoors: 2
+    trunkSize: 450
+    transmission: 'Automatique'
+  vehicle_car_11:
+    brand: 'Rolls-Royce'
+    model: 'Silver Shadow'
+    year: 1971
+    price: '550.00'
+    fuelType: 'essence'
+    mileage: 89700
+    availability: true
+    defaultImage: '/uploads/vehicles/fleet/rolls-silver-shadow.jpg'
+    categories: ['@category_2']
+    vehicleOptions: ['@option_1', '@option_2', '@option_3', '@option_4', '@option_5']
+    nbSeats: 5
+    nbDoors: 4
+    trunkSize: 490
+    transmission: 'Automatique'
+  vehicle_car_12:
+    brand: 'Peugeot'
+    model: '404 Berline'
+    year: 1965
+    price: '160.00'
+    fuelType: 'essence'
+    mileage: 119800
+    availability: true
+    defaultImage: '/uploads/vehicles/fleet/peugeot-404.jpg'
+    categories: ['@category_2', '@category_5']
+    vehicleOptions: ['@option_1', '@option_2', '@option_3', '@option_4', '@option_5']
+    nbSeats: 5
+    nbDoors: 4
+    trunkSize: 480
+    transmission: 'Manuelle'
+  vehicle_car_13:
+    brand: 'Jaguar'
+    model: 'Mk2 3.8'
+    year: 1962
+    price: '280.00'
+    fuelType: 'essence'
+    mileage: 132100
+    availability: true
+    defaultImage: '/uploads/vehicles/fleet/jaguar-mk2.jpg'
+    categories: ['@category_2', '@category_5']
+    vehicleOptions: ['@option_1', '@option_2', '@option_3', '@option_4', '@option_5']
+    nbSeats: 5
+    nbDoors: 4
+    trunkSize: 380
+    transmission: 'Manuelle'
+  vehicle_car_14:
+    brand: 'Alpine'
+    model: 'A110 1600 S'
+    year: 1971
+    price: '420.00'
+    fuelType: 'essence'
+    mileage: 64900
+    availability: true
+    defaultImage: '/uploads/vehicles/fleet/alpine-a110.jpg'
+    categories: ['@category_1', '@category_3']
+    vehicleOptions: ['@option_1', '@option_2', '@option_3', '@option_4', '@option_5']
+    nbSeats: 2
+    nbDoors: 2
+    trunkSize: 100
+    transmission: 'Manuelle'
+  vehicle_car_15:
+    brand: 'Fiat'
+    model: '500 F'
+    year: 1968
+    price: '110.00'
+    fuelType: 'essence'
+    mileage: 138500
+    availability: true
+    defaultImage: '/uploads/vehicles/fleet/fiat-500.jpg'
+    categories: ['@category_5']
+    vehicleOptions: ['@option_2', '@option_3', '@option_4', '@option_5']
+    nbSeats: 4
+    nbDoors: 2
+    trunkSize: 70
+    transmission: 'Manuelle'
+  vehicle_car_16:
+    brand: 'Triumph'
+    model: 'TR6'
+    year: 1972
+    price: '230.00'
+    fuelType: 'essence'
+    mileage: 107600
+    availability: true
+    defaultImage: '/uploads/vehicles/fleet/triumph-tr6.jpg'
+    categories: ['@category_1', '@category_4']
+    vehicleOptions: ['@option_1', '@option_2', '@option_3', '@option_4', '@option_5']
+    nbSeats: 2
+    nbDoors: 2
+    trunkSize: 180
+    transmission: 'Manuelle'
+
+App\Entity\Motorcycle:
+  vehicle_motorcycle_1:
+    brand: 'Triumph'
+    model: 'Bonneville T120'
+    year: 1969
+    price: '160.00'
+    fuelType: 'essence'
+    mileage: 48300
+    availability: true
+    defaultImage: '/uploads/vehicles/fleet/triumph-bonneville.jpg'
+    categories: ['@category_2', '@category_5']
+    vehicleOptions: ['@option_4', '@option_5', '@option_6']
+    engineCapacity: 649
+    type: 'Roadster'
+  vehicle_motorcycle_2:
+    brand: 'BMW'
+    model: 'R 75/5'
+    year: 1971
+    price: '150.00'
+    fuelType: 'essence'
+    mileage: 73800
+    availability: true
+    defaultImage: '/uploads/vehicles/fleet/bmw-r75.jpg'
+    categories: ['@category_2']
+    vehicleOptions: ['@option_4', '@option_5', '@option_6']
+    engineCapacity: 745
+    type: 'Routière'
+  vehicle_motorcycle_3:
+    brand: 'Norton'
+    model: 'Commando 850'
+    year: 1974
+    price: '180.00'
+    fuelType: 'essence'
+    mileage: 39600
+    availability: true
+    defaultImage: '/uploads/vehicles/fleet/norton-commando.jpg'
+    categories: ['@category_1', '@category_2']
+    vehicleOptions: ['@option_4', '@option_5', '@option_6']
+    engineCapacity: 828
+    type: 'Roadster'
+  vehicle_motorcycle_4:
+    brand: 'Moto Guzzi'
+    model: 'V7 Sport'
+    year: 1972
+    price: '190.00'
+    fuelType: 'essence'
+    mileage: 52800
+    availability: true
+    defaultImage: '/uploads/vehicles/fleet/moto-guzzi-v7.jpg'
+    categories: ['@category_1', '@category_2']
+    vehicleOptions: ['@option_4', '@option_5', '@option_6']
+    engineCapacity: 748
+    type: 'Sportive'
+  vehicle_motorcycle_5:
+    brand: 'Honda'
+    model: 'CB750 Four'
+    year: 1970
+    price: '150.00'
+    fuelType: 'essence'
+    mileage: 56400
+    availability: true
+    defaultImage: '/uploads/vehicles/fleet/honda-cb750.jpg'
+    categories: ['@category_2', '@category_6']
+    vehicleOptions: ['@option_4', '@option_5', '@option_6']
+    engineCapacity: 736
+    type: 'Roadster'
+  vehicle_motorcycle_6:
+    brand: 'Vespa'
+    model: '150 GS'
+    year: 1958
+    price: '90.00'
+    fuelType: 'essence'
+    mileage: 31200
+    availability: true
+    defaultImage: '/uploads/vehicles/fleet/vespa-gs.jpg'
+    categories: ['@category_5']
+    vehicleOptions: ['@option_4', '@option_5', '@option_6']
+    engineCapacity: 146
+    type: 'Scooter'
+  vehicle_motorcycle_7:
+    brand: 'Ducati'
+    model: '750 GT'
+    year: 1972
+    price: '220.00'
+    fuelType: 'essence'
+    mileage: 44700
+    availability: true
+    defaultImage: '/uploads/vehicles/fleet/ducati-750gt.jpg'
+    categories: ['@category_1']
+    vehicleOptions: ['@option_4', '@option_5', '@option_6']
+    engineCapacity: 748
+    type: 'Sportive'
+  vehicle_motorcycle_8:
+    brand: 'Royal Enfield'
+    model: 'Bullet 350'
+    year: 1965
+    price: '90.00'
+    fuelType: 'essence'
+    mileage: 61900
+    availability: true
+    defaultImage: '/uploads/vehicles/fleet/royal-enfield-bullet.jpg'
+    categories: ['@category_5']
+    vehicleOptions: ['@option_4', '@option_5', '@option_6']
+    engineCapacity: 346
+    type: 'Classique'
+
 App\Entity\Van:
- vehicle_van_{1..50} (extends vehicle):
-    cargoVolume: 12000
+  vehicle_van_1:
+    brand: 'Volkswagen'
+    model: 'Combi T1 Samba'
+    year: 1963
+    price: '260.00'
+    fuelType: 'essence'
+    mileage: 121400
+    availability: true
+    defaultImage: '/uploads/vehicles/fleet/vw-t1-samba.jpg'
+    categories: ['@category_5']
+    vehicleOptions: ['@option_3', '@option_4', '@option_5']
+    cargoVolume: 4.0
+    nbSeats: 9
+    nbDoors: 4
+  vehicle_van_2:
+    brand: 'Volkswagen'
+    model: 'Combi T1 Westfalia'
+    year: 1965
+    price: '230.00'
+    fuelType: 'essence'
+    mileage: 148700
+    availability: true
+    defaultImage: '/uploads/vehicles/fleet/vw-t2-westfalia.jpg'
+    categories: ['@category_5']
+    vehicleOptions: ['@option_3', '@option_4', '@option_5']
+    cargoVolume: 3.5
+    nbSeats: 4
+    nbDoors: 4
+  vehicle_van_3:
+    brand: 'Citroën'
+    model: 'Type HY'
+    year: 1968
+    price: '210.00'
+    fuelType: 'essence'
+    mileage: 134900
+    availability: true
+    defaultImage: '/uploads/vehicles/fleet/citroen-hy.jpg'
+    categories: ['@category_2', '@category_5']
+    vehicleOptions: ['@option_3', '@option_4', '@option_5']
+    cargoVolume: 7.5
     nbSeats: 3
     nbDoors: 3
-    defaultImage: 'https://picsum.photos/400/550?random=<numberBetween(1, 100)>'
-    categories:
-      - '@category_*'  
-    favorites:
-      - '@favorite_*'  
-    vehicleOptions:
-      - '@option_*'  
-    reservations:
-      - '@reservation_*' 
-    reviews:
-      - '@review_*' 
-    vehicleImages:
-      - '@vehicle_image_*' 
-
-App\Entity\Motorcycle (extends vehicle):
-  vehicle_motorcycle_{1..50}:
-    engineCapacity: 883
-    defaultImage: 'https://picsum.photos/400/550?random=<numberBetween(1, 100)>'
-    type: "Cruiser"
-    categories:
-      - '@category_*'  
-    favorites:
-      - '@favorite_*'  
-    vehicleOptions:
-      - '@option_*'  
-    reservations:
-      - '@reservation_*' 
-    reviews:
-      - '@review_*' 
-    vehicleImages:
-      - '@vehicle_image_*' 
-
-
-App\Entity\VehicleImage:
-  vehicle_image_{1..5}:
-    url: 'https://picsum.photos/400/550?random=<numberBetween(1, 100)>'
-    vehicle: '@vehicle_car_1'
+  vehicle_van_4:
+    brand: 'Renault'
+    model: 'Estafette'
+    year: 1972
+    price: '170.00'
+    fuelType: 'essence'
+    mileage: 115300
+    availability: true
+    defaultImage: '/uploads/vehicles/fleet/renault-estafette.jpg'
+    categories: ['@category_5']
+    vehicleOptions: ['@option_3', '@option_4', '@option_5']
+    cargoVolume: 6.0
+    nbSeats: 3
+    nbDoors: 4
+  vehicle_van_5:
+    brand: 'Peugeot'
+    model: 'J7'
+    year: 1974
+    price: '160.00'
+    fuelType: 'diesel'
+    mileage: 162800
+    availability: true
+    defaultImage: '/uploads/vehicles/fleet/peugeot-j7.jpg'
+    categories: ['@category_5']
+    vehicleOptions: ['@option_3', '@option_4', '@option_5']
+    cargoVolume: 7.0
+    nbSeats: 3
+    nbDoors: 3
+  vehicle_van_6:
+    brand: 'Fiat'
+    model: '238 Camping'
+    year: 1978
+    price: '150.00'
+    fuelType: 'essence'
+    mileage: 126400
+    availability: true
+    defaultImage: '/uploads/vehicles/fleet/fiat-238.jpg'
+    categories: ['@category_5', '@category_6']
+    vehicleOptions: ['@option_3', '@option_4', '@option_5']
+    cargoVolume: 5.0
+    nbSeats: 4
+    nbDoors: 3
 
 App\Entity\Favorite:
   favorite_1:
-    vehicles:
-      - "@vehicle_car_*"
-      - "@vehicle_van_*"
-    client: "@user_with_favorites_*"
-
+    vehicles: ['@vehicle_car_1', '@vehicle_van_1']
+    client: '@user_with_favorites_1'
   favorite_2:
-    vehicles:
-      - "@vehicle_car_*"
-      - "@vehicle_motorcycle_*"
-    client: "@user_with_favorites_*"
-
+    vehicles: ['@vehicle_car_2', '@vehicle_motorcycle_1']
+    client: '@user_with_favorites_2'
   favorite_3:
-    vehicles:
-      - "@vehicle_car_*"
-      - "@vehicle_motorcycle_*"
-    client: "@user_with_favorites_*"
-
+    vehicles: ['@vehicle_car_11', '@vehicle_motorcycle_6']
+    client: '@user_with_favorites_3'
   favorite_4:
-    vehicles: 
-      - "@vehicle_car_*"
-    client: "@user_with_favorites_*"
-
+    vehicles: ['@vehicle_car_3']
+    client: '@user_with_favorites_4'
   favorite_5:
-    vehicles: 
-      - "@vehicle_van_*"
-    client: "@user_with_favorites_*"
+    vehicles: ['@vehicle_van_2']
+    client: '@user_with_favorites_5'

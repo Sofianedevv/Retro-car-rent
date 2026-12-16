@@ -1,10 +1,9 @@
-# @group category
 App\Entity\Category:
   category_1:
     name: "Sport"
 
   category_2:
-    name: "Classic"
+    name: "Grand classique"
 
   category_3:
     name: "Coupé"
@@ -16,4 +15,4 @@ App\Entity\Category:
     name: "Vintage"
 
   category_6:
-    name: "Modern Classic"
+    name: "Youngtimer"

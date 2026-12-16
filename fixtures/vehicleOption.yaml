@@ -1,6 +1,31 @@
 App\Entity\VehicleOption:
-    option_{1..5}:
-        name: '<randomElement(["GPS", "Chauffeur", "Assurance premium", "Kit picnic", "Service photos"])>'
-        description: '<sentence()>'
-        price: '<randomFloat(2, 10, 100)>'
-        singleChoice: '<boolean()>'
+    option_1:
+        name: 'Chauffeur en livrée'
+        description: 'Un chauffeur en tenue prend le volant pour la journée, idéal pour un mariage.'
+        price: 180.00
+        singleChoice: true
+    option_2:
+        name: 'Décoration de mariage'
+        description: 'Rubans, bouquet de capot et plaque « Just Married », posés avant la remise des clés.'
+        price: 90.00
+        singleChoice: true
+    option_3:
+        name: "Panier pique-nique d'époque"
+        description: 'Panier en osier garni pour deux personnes, vaisselle et plaid en laine.'
+        price: 45.00
+        singleChoice: false
+    option_4:
+        name: 'Livraison à domicile'
+        description: 'Véhicule livré et repris à votre adresse, Paris et petite couronne.'
+        price: 60.00
+        singleChoice: true
+    option_5:
+        name: 'Séance photo'
+        description: 'Une heure avec un photographe professionnel, 30 photos retouchées.'
+        price: 250.00
+        singleChoice: true
+    option_6:
+        name: 'Casque jet vintage'
+        description: 'Casque homologué en cuir et fibre, taille au choix.'
+        price: 15.00
+        singleChoice: false
