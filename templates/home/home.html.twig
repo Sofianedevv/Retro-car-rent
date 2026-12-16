@@ -5,7 +5,7 @@
     {# ---------- Hero : la photo porte la couleur, le texte se pose sur le ciel calme ---------- #}
     <section id="banner" class="relative min-h-[100svh] flex flex-col bg-night text-[#efe9de] on-night overflow-hidden">
         <img src="{{ asset('template-html/assets/images/ban19.png') }}" alt=""
-             class="absolute inset-0 w-full h-full object-cover object-[70%_center]">
+             class="absolute inset-0 w-full h-full object-cover object-[70%_center] rcr-archive">
         {# voile neutre, uniquement pour la lisibilité du titre #}
         <div class="absolute inset-0 bg-gradient-to-r from-[#161513]/80 via-[#161513]/40 to-transparent"></div>
         <div class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[#161513]/85 to-transparent"></div>
@@ -64,13 +64,13 @@
 
             <ol class="grid grid-cols-1 md:grid-cols-3 gap-x-8 gap-y-16">
                 {% for step in [
-                    {n: '01', img: 'b5.jpg', title: 'Réservez en ligne', desc: 'Choisissez vos dates et votre véhicule pour un mariage, un événement ou une séance photo.'},
-                    {n: '02', img: 'b7.jpg', title: 'Choisissez votre modèle', desc: 'Chaque véhicule est sélectionné pour son état, son histoire et son caractère.'},
-                    {n: '03', img: 'b4.jpg', title: 'Prenez la route', desc: 'Retrouvez les sensations d\'une conduite d\'époque, sans les soucis d\'entretien.'},
+                    {n: '01', img: 'jaguar-etype-3.jpg', pos: '50% 50%', title: 'Réservez en ligne', desc: 'Choisissez vos dates et votre véhicule pour un mariage, un événement ou une séance photo.'},
+                    {n: '02', img: 'citroen-ds21-2.jpg', pos: '45% 60%', title: 'Choisissez votre modèle', desc: 'Chaque véhicule est sélectionné pour son état, son histoire et son caractère.'},
+                    {n: '03', img: 'triumph-tr6-2.jpg', pos: '50% 55%', title: 'Prenez la route', desc: 'Retrouvez les sensations d\'une conduite d\'époque, sans les soucis d\'entretien.'},
                 ] %}
                     <li class="flex flex-col">
-                        <div class="aspect-[4/5] rounded-xl overflow-hidden bg-gray-200">
-                            <img src="{{ asset('template-html/assets/images/' ~ step.img) }}" alt="" class="w-full h-full object-cover">
+                        <div class="aspect-[4/3] rounded-2xl overflow-hidden bg-gray-200">
+                            <img src="{{ asset('uploads/vehicles/fleet/' ~ step.img) }}" alt="" loading="lazy" class="w-full h-full object-cover rcr-archive" style="object-position: {{ step.pos }}">
                         </div>
                         <div class="mt-6 flex gap-4 border-t border-gray-900/10 pt-4">
                             <span class="font-mono text-[13px] text-cognac pt-1">{{ step.n }}</span>
@@ -101,8 +101,8 @@
                     <a href="{{ path('app_about') }}" class="rcr-btn border-white/20 text-[#efe9de] hover:bg-white/5">Notre histoire</a>
                 </div>
             </div>
-            <div class="order-1 lg:order-2 aspect-[3/2] rounded-xl overflow-hidden">
-                <img src="{{ asset('template-html/assets/images/b1.jpg') }}" alt="Calandre d'une voiture américaine des années 1950" class="w-full h-full object-cover">
+            <div class="order-1 lg:order-2 aspect-[3/2] rounded-2xl overflow-hidden">
+                <img src="{{ asset('uploads/vehicles/fleet/jaguar-mk2.jpg') }}" alt="Jaguar Mk2 de la collection" loading="lazy" class="w-full h-full object-cover rcr-archive">
             </div>
         </div>
     </section>
@@ -118,21 +118,19 @@
                 <a href="{{ path('app_collections') }}" class="rcr-link text-[15px]">Toute la collection</a>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                 {% for cat in [
-                    {route: 'app_car', img: 'b6.jpg', title: 'Voitures', desc: 'Berlines, cabriolets et coupés, des années 1930 aux années 1970. Pour les mariages, les tournages et les balades.'},
-                    {route: 'app_motorcycle', img: 'moto1.jpg', title: 'Motos', desc: 'Des modèles rétro pour les amateurs de sensations, de la routière au side-car.'},
-                    {route: 'app_van', img: 'van1.jpg', title: 'Vans', desc: 'Des combis d\'époque pour les escapades entre amis, les événements et les voyages.'},
+                    {route: 'app_car', img: 'porsche-911.jpg', pos: '55% 50%', title: 'Voitures', desc: 'Berlines, cabriolets et coupés, des années 1950 aux années 1970.'},
+                    {route: 'app_motorcycle', img: 'norton-commando.jpg', pos: '48% 60%', title: 'Motos', desc: 'Routières et sportives d\'époque, pour les amateurs de sensations.'},
+                    {route: 'app_van', img: 'vw-t1-samba.jpg', pos: '45% 50%', title: 'Vans', desc: 'Des combis d\'époque pour les escapades entre amis et les événements.'},
                 ] %}
-                    <a href="{{ path(cat.route) }}" class="group flex flex-col">
-                        <div class="aspect-[4/5] rounded-xl overflow-hidden bg-gray-200">
-                            <img src="{{ asset('template-html/assets/images/' ~ cat.img) }}" alt="" class="w-full h-full object-cover transition-opacity duration-200 group-hover:opacity-90">
+                    <a href="{{ path(cat.route) }}" class="rcr-cat group">
+                        <img src="{{ asset('uploads/vehicles/fleet/' ~ cat.img) }}" alt="" loading="lazy" class="rcr-archive rcr-archive--reveal" style="object-position: {{ cat.pos }}">
+                        <div class="rcr-cat__text">
+                            <h3 class="font-display text-[32px] leading-none text-[#f7f4ee]">{{ cat.title }}</h3>
+                            <p class="mt-3 text-[15px] leading-6 text-[#efe9de]/80">{{ cat.desc }}</p>
+                            <span class="mt-5 inline-flex items-center gap-2 text-[14px] text-[#f7f4ee]">Explorer<i class="fas fa-arrow-right text-[11px] transition-transform duration-200 group-hover:translate-x-1"></i></span>
                         </div>
-                        <div class="mt-6 flex items-baseline justify-between gap-4">
-                            <h3 class="text-[28px] leading-none text-ink">{{ cat.title }}</h3>
-                            <span class="text-[14px] text-gray-500 group-hover:text-cognac transition-colors">Explorer <i class="fas fa-arrow-right text-[11px] ml-1"></i></span>
-                        </div>
-                        <p class="mt-3 text-[15px] leading-6 text-gray-600">{{ cat.desc }}</p>
                     </a>
                 {% endfor %}
             </div>
@@ -150,7 +148,7 @@
                 </div>
                 <p class="rcr-lede md:text-right md:max-w-sm text-[15px] leading-6">Les modèles que nos clients ont le mieux notés après leur location.</p>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 {% for vehicle in bestRatedVehicles %}
                     {% include 'parts/_vehicle_card.html.twig' with {v: vehicle, specs: [
                         {label: 'Carburant', value: vehicle.fuelType|capitalize},
